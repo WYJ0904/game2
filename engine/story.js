@@ -95,5 +95,6 @@ export function createStory(scenes, spec) {
     }
     return './media/desks.svg'
   }
-  return {byId, memory, original, point, start, step, rewind, restore, background, matches}
+  const albumId = c => ending(c) === 'E1' && !original(c) ? 'E1-alt' : ending(c)
+  return {byId, options:spec.choices, albumId, memory, original, point, start, step, rewind, restore, background, matches}
 }
