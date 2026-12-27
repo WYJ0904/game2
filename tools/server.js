@@ -2,15 +2,23 @@ import {createServer} from 'node:http'
 import {readFileSync,createReadStream,statSync} from 'node:fs'
 import {extname,resolve} from 'node:path'
 const dual=process.argv.includes('--dual')
+function activeSite() {
 const site=dual?readFileSync('out/active.txt','utf8').trim():'dist'
 if (dual && !/^out\/site-\d+$/.test(site)) throw Error('Invalid preview selection')
-const root=resolve(site)
+return resolve(site)
+}
 const port=Number(process.env.PORT || (dual?4173:4174))
 const api=dual?(await import('../out/legacy/functions/_lib/handlers.mjs')).handleGameApiRequest:null
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.md':'text/plain'}
-const routes=dual?new Map(readFileSync(root+'/_redirects','utf8').trim().split('\n').map(row=>row.split(' '))):new Map()
+let root=activeSite()
+function readRoutes() { return dual?new Map(readFileSync(root+'/_redirects','utf8').trim().split('\n').map(row=>row.split(' '))):new Map() }
+let routes=readRoutes()
 const server=createServer(async(req,res)=>{
   try {
+    if (dual) {
+      const selected=activeSite()
+      if (root!==selected) { root=selected; routes=readRoutes() }
+    }
     const url=new URL(req.url,'http://127.0.0.1:'+port)
     let path=decodeURIComponent(url.pathname)
     res.setHeader('Cache-Control','no-store')

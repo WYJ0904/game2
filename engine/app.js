@@ -1,7 +1,8 @@
 import {createStory} from './story.js'
 import {openLibrary, validSettings} from './storage.js'
 import {render} from '../ui/index.js'
-import {play} from '../media/sound.js'
+import * as sound from '../media/sound.js'
+import {illustrations} from './illustrations.js'
 
 async function json(path) {
   const r = await fetch(path)
@@ -10,8 +11,13 @@ async function json(path) {
 }
 
 export async function boot(root) {
-  const [spec,...years] = await Promise.all(['./contract.json', ...[1,2,3].map(y=>'./story/y'+y+'/scenes.json')].map(json))
+  const [spec,shots,...years] = await Promise.all([
+    json('./contract.json'), json('./illustrations.json').catch(()=>[]),
+    ...[1,2,3].map(y=>json('./story/y'+y+'/scenes.json'))
+  ])
   const story = createStory(years.flat(),spec)
+  const selectArt=illustrations(shots,story.matches)
+  let art, stopAmbient, ambientKey
   let state, stopSound, notice='', replay=false, read=false
   const warn = text => { notice=text }
   const {slots,profile,save,persist} = openLibrary(story,warn)
@@ -21,6 +27,21 @@ export async function boot(root) {
   function pause() {
     stopSound?.()
     stopSound=null
+  }
+  function syncAudio() {
+    const {volume,muted}=profile.settings
+    const quiet=!state || state.screen!=='play' || muted || !volume || document.hidden ||
+      current().choice==='D06' || (state.scene==='C08' && state.line>=33 && state.line<=37)
+    const bg=state && story.background(state).split('/').pop().split('.')[0]
+    const key=quiet?'':[state.scene,bg,volume].join('/')
+    if (key===ambientKey) return
+    stopAmbient?.()
+    stopAmbient=null
+    ambientKey=key
+    if (!quiet) {
+      try { stopAmbient=sound.ambience?.(state.scene,bg,volume) }
+      catch { warn('环境声暂时不可用，可继续阅读。') }
+    }
   }
   function autosave() {
     if (state && !replay) save(0,state)
@@ -32,7 +53,7 @@ export async function boot(root) {
     render(root,{
       screen:state?.screen ?? 'title', line,
       scene:state ? {id:state.scene,lineIndex:state.line,title:story.byId.get(state.scene).title} : {},
-      bg:state ? story.background(state) : './sunset.png',
+      art, bg:state ? story.background(state) : './sunset.png',
       choices:Object.entries(spec.choices[line.choice] ?? {}).map(([id,label])=>({id,label,memory:story.memory[line.choice]===id})),
       settings:profile.settings,read,notice,replay,canExit:canExit(),
       original:!!state && story.original(state.choices),
@@ -54,7 +75,7 @@ export async function boot(root) {
       const {sfx}=current()
       const {volume,muted}=profile.settings
       if (state.screen==='play' && sfx && !muted && volume && !document.hidden) {
-        try { stopSound=play(sfx,volume) } catch { warn('声音暂时不可用，可继续阅读。') }
+        try { stopSound=sound.play(sfx,volume) } catch { warn('声音暂时不可用，可继续阅读。') }
       }
       if (state.screen==='credits' && !replay) {
         const id=state.scene==='E7'?'E7':story.albumId(state.choices)
@@ -63,6 +84,8 @@ export async function boot(root) {
       }
       autosave()
     }
+    syncAudio()
+    art=selectArt(state,path=>{ art=path; draw() })
     draw()
   }
   function act(action,value) {
@@ -75,6 +98,7 @@ export async function boot(root) {
         if (!validSettings(settings)) return
         if (settings.muted || settings.volume!==profile.settings.volume) pause()
         profile.settings=settings
+        syncAudio()
         persist()
         autosave()
         return draw()
@@ -112,8 +136,8 @@ export async function boot(root) {
     }
     enter()
   }
-  function background() { pause(); autosave() }
+  function background() { pause(); stopAmbient?.(); stopAmbient=null; ambientKey=''; autosave() }
   window.addEventListener('pagehide',background)
-  document.addEventListener('visibilitychange',()=>{ if (document.hidden) background() })
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) background(); else syncAudio() })
   draw()
 }
