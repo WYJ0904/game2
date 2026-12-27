@@ -1,0 +1,19 @@
+{
+ "bg":["desks","classroom","yard","dorm","corridor","street","hospital","window","phone","canteen","lab","messages","steak","banquet","photo","empty","reality"],
+ "sfx":["bell","desk","glasses","shutter","steps","tap","crowd","rain"],
+ "choices":{
+ "D01":{"argue":"争执","check":"一起问价"},
+ "D02":{"bin":"丢掉","wear":"穿上"},
+ "D03":{"clash":"顶回去","look":"再看看"},
+ "D04":{"strike":"冲动还手","ask":"找另一人处理"},
+ "D05":{"play":"接着玩","listen":"先听讲"},
+ "D06":{"no":"没有","some":"有，不说","guess":"你猜","you":"是你"},
+ "D07":{"refuse":"拒绝","mediate":"请老师到场"},
+ "D08":{"silent":"沉默","speak":"说明亲见部分","care":"私下关心"},
+ "D09":{"usual":"照旧","walk":"约一次散步"},
+ "D10":{"leave":"脱产","stay":"留校"},
+ "D11":{"dinner":"约生日饭","text":"只发祝福"},
+ "D12":{"quiet":"保持现状","talk":"坦诚交谈","space":"退开"},
+ "D13":{"hear":"听完","help":"问她需要什么","away":"回避"},
+ "D14":{"pair":"合影","keep":"保持联系","group":"只拍集体照"}
+ }}

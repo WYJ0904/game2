@@ -1,0 +1,6 @@
+[{"id":"C02","title":"五块钱","lines":[
+ {"bg":"yard","text":"走廊那头传来脚步。","sfx":"steps"},
+ {"choice":"D01","text":"这五块钱怎么办？"},
+ {"when":{"D01":"check"},"who":"林远","text":"走，咱俩再问一遍。"},
+ {"when":{"D01":"argue"},"text":"我攥紧了那张纸币。"}
+]}]
