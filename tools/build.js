@@ -1,10 +1,11 @@
 import {execFileSync} from 'node:child_process'
-import {copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs'
+import {existsSync, mkdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs'
 import {dirname,resolve} from 'node:path'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {audit,readScenes,exercise} from '../qa/routes.mjs'
 import {createStory} from '../engine/story.js'
+import {encodeArt} from './webp.js'
 import {stageArt} from './cel.js'
 import spec from '../contract.json' with {type:'json'}
 
@@ -23,24 +24,26 @@ for (const s of Object.values(scenes)) {
   }
 }
 const art=stageArt(scenes)
-const sources=new Map(art.assets.map(a=>[a.file,a.source]))
+
 const stamp=Date.now()
 const tmp='out/build-'+stamp
 mkdirSync(tmp,{recursive:true})
 const files=['index.html','start.js','bell.svg','contract.json','ui/style.css','ui/index.js',
-  'engine/app.js','engine/illustrations.js',...sources.keys(),'engine/story.js','engine/storage.js','media/sound.js','media/after-the-bell.mp3','media/open-window.mp3',
+  'engine/app.js','engine/illustrations.js','engine/story.js','engine/storage.js','media/sound.js','media/after-the-bell.mp3','media/open-window.mp3',
   ...[1,2,3].map(y=>'story/y'+y+'/scenes.json')]
-const manifest={}
-for (const path of [...files,'sunset.png']) {
-  const src=path==='sunset.png'?'hub/'+path:(sources.get(path) ?? path)
-  const bytes=readFileSync(src)
+const manifest=await encodeArt(art,tmp)
+for (const path of files) {
+  const src=path
+  const bytes=path==='index.html'
+    ? Buffer.from(readFileSync(src,'utf8').replace('id="root"', 'id="root" data-prologue="'+art.active[0].path+'"'))
+    : readFileSync(src)
   if (path.endsWith('.svg')) {
     assert.match(bytes.toString(),/<svg\b/)
     assert.doesNotMatch(bytes.toString(),/<script|<foreignObject|\bon\w+\s*=|href=["'](?:http|\/)/i)
   }
   const dest=tmp+'/'+path
   mkdirSync(dirname(dest),{recursive:true})
-  copyFileSync(src,dest)
+  writeFileSync(dest,bytes)
   manifest[path]=createHash('sha256').update(bytes).digest('hex')
 }
 const index=JSON.stringify(art.active)
@@ -48,7 +51,7 @@ writeFileSync(tmp+'/illustrations.json',index)
 manifest['illustrations.json']=createHash('sha256').update(index).digest('hex')
 writeFileSync('out/cel-manifest.json',JSON.stringify(art,null,2))
 const zip=resolve('out/after-the-bell-v1.0.zip')
-execFileSync('tar',['-a','-cf',zip,'-C',tmp,'index.html','illustrations.json','bell.svg','start.js','contract.json','ui','engine','story','media','sunset.png'])
+execFileSync('tar',['-a','-cf',zip,'-C',tmp,'index.html','illustrations.json','bell.svg','start.js','contract.json','ui','engine','story','media','sunset.webp'])
 if (existsSync('dist')) renameSync('dist','out/previous-'+stamp)
 renameSync(tmp,'dist')
 writeFileSync('out/game-manifest.json',JSON.stringify(manifest,null,2))

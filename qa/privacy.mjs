@@ -17,7 +17,7 @@ const expected = new Set([
   'engine/app.js','engine/illustrations.js','engine/storage.js','engine/story.js','media/sound.js',
   'story/y1/scenes.json','story/y2/scenes.json','story/y3/scenes.json',
 ])
-const media = /^(?:sunset\.(?:webp|png)|media\/(?:after-the-bell|open-window)\.mp3|media\/(?:cel|gemini)\/[\w-]+\/[\w-]+\.(?:webp|png))$/
+const media = /^(?:sunset\.webp|media\/(?:after-the-bell|open-window)\.mp3|media\/cel\/[\w-]+\/[\w-]+\.[a-f0-9]{16}\.webp)$/
 const fail = (at,category)=>problems.push({at,category})
 const network = /(?:https?|wss?|ftp):\/\/|(?:['"(=]\s*\/\/)[\w.-]+\.[a-z]{2,}|\/api\/|mailto:|tel:|\b(?:XMLHttpRequest|WebSocket|WebTransport|EventSource|sendBeacon|RTCPeerConnection|geolocation|getUserMedia|serviceWorker|postMessage)\b|document\.cookie/i
 const identifiers = /[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:^|\D)(?:1[3-9](?:[ -]?\d){9}|0\d{2,3}-?\d{7,8}|\d{17}[\dX])(?:$|\D)|(?:微信号?|QQ号?|学号|身份证号?|手机号|账号|群号|姓名)\s*[:：=]\s*[\w\u4e00-\u9fff-]{2,}|(?:[a-z]:[\\/]+Users[\\/]|\/Users\/|\/home\/)|(?:api[_-]?key|access[_-]?token|password|secret)\s*[:=]\s*["'][^"']+/i
@@ -46,7 +46,7 @@ for (const entry of readdirSync(root,{recursive:true,withFileTypes:true})) {
   for (const [i,line] of body.split('\n').entries()) {
     if (!/\bfetch\s*\(/.test(line)) continue
     review.fetchSites.push(p+':'+(i+1))
-    if (p!=='engine/app.js' && p!=='media/sound.js') fail(p,'new fetch site')
+    if (p!=='start.js' && p!=='media/sound.js') fail(p,'new fetch site')
   }
 }
 for (const p of expected) if (!texts.has(p)) fail(p,'missing required text')
@@ -81,7 +81,7 @@ if (counts.scenes!==23) fail('story','incomplete scene list')
 for (const shot of JSON.parse(texts.get('illustrations.json') || '[]')) {
   counts.shots++
   for (const path of [shot.path,shot.sprite].filter(Boolean)) {
-    if (!/^\.\/media\/(?:cel|gemini)\/[\w-]+\/[\w-]+\.(?:webp|png)$/.test(path) || !files.has(path.slice(2)))
+    if (!/^\.\/media\/cel\/[\w-]+\/[\w-]+\.[a-f0-9]{16}\.webp$/.test(path) || !files.has(path.slice(2)))
       fail('shot #'+counts.shots,'missing or nonlocal illustration')
   }
   if (!shot.path || !seen.has(shot.scene)) fail('shot #'+counts.shots,'invalid shot')

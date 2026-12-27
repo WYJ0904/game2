@@ -1,0 +1,56 @@
+import sharp from 'sharp'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {dirname} from 'node:path'
+import {composeDesk,deskSource,groupSource,corners} from './photo.js'
+
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
+const qualityByName={
+  'graduation/group':94,'graduation/reality':94,'graduation/pair':92,
+  'approved/C08-01':92,'approved/C08-02':92,'approved/C08-03':92
+}
+export async function encodeArt(art,dir) {
+  const input=[...art.assets,{source:'hub/sunset.png',file:'sunset.png'}]
+  const remap=new Map()
+  const reports=[]
+  const composite=await composeDesk()
+  writeFileSync('out/desk-composite.png',composite)
+  const photo={groupSHA256:hash(readFileSync(groupSource)),deskSHA256:hash(readFileSync(deskSource)),compositeSHA256:hash(composite),corners}
+  async function encode(asset) {
+    const master=readFileSync(asset.source)
+    const raw=asset.source===deskSource?composite:master
+    const key=asset.source.replace(/^art-source\//,'').replace(/\.png$/,'')
+    const quality=qualityByName[key] ?? 87
+    const original=await sharp(raw).metadata()
+    const bytes=await sharp(raw).webp({quality,alphaQuality:100,effort:5,smartSubsample:true}).toBuffer()
+    const meta=await sharp(bytes).metadata()
+    assert.deepEqual([meta.format,meta.width,meta.height,meta.hasAlpha],['webp',original.width,original.height,original.hasAlpha],key)
+    assert.ok(!meta.exif && !meta.xmp && !meta.iptc && !meta.icc)
+    if(asset.portrait || original.hasAlpha) {
+      const alpha=src=>sharp(src).extractChannel('alpha').raw().toBuffer()
+      assert.ok((await alpha(raw)).equals(await alpha(bytes)),key+' alpha changed')
+    }
+    const sha256=hash(bytes)
+    const file=asset.file==='sunset.png'?'sunset.webp':asset.file.replace(/\.png$/,'.'+sha256.slice(0,16)+'.webp')
+    remap.set('./'+asset.file,'./'+file)
+    mkdirSync(dirname(dir+'/'+file),{recursive:true})
+    writeFileSync(dir+'/'+file,bytes)
+    const info={source:asset.source,sourceSHA256:hash(master),file,sha256,quality,width:meta.width,height:meta.height,alpha:meta.hasAlpha,
+      originalBytes:master.length,bytes:bytes.length,reduction:Math.round(10000*(1-bytes.length/master.length))/100}
+    reports.push(info)
+    Object.assign(asset,info)
+  }
+  for(let i=0;i<input.length;i+=4)await Promise.all(input.slice(i,i+4).map(encode))
+  for(const shot of art.active) {
+    shot.path=remap.get(shot.path)
+    if(shot.sprite)shot.sprite=remap.get(shot.sprite)
+    assert.ok(shot.path)
+  }
+  assert.equal(art.active.length,662)
+  for(let n=1;n<=7;n++)assert.ok(art.active.some(s=>s.scene==='E'+n && s.path.includes('/graduation/reality.')))
+  const sum=k=>reports.reduce((n,r)=>n+r[k],0)
+  const result={codec:sharp.versions.webp,sharp:sharp.versions.sharp,photo,sourceBytes:sum('originalBytes'),webpBytes:sum('bytes'),files:reports.sort((a,b)=>a.file.localeCompare(b.file))}
+  writeFileSync('out/compression.json',JSON.stringify(result,null,2))
+  return Object.fromEntries(reports.map(r=>[r.file,r.sha256]))
+}

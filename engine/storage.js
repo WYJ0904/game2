@@ -7,6 +7,28 @@ export function validSettings(s) {
     typeof s.muted === 'boolean' && typeof s.hints === 'boolean' && [0,0.5,1,2].includes(s.speed)
 }
 
+function validVersion(data) {
+  return data?.schemaVersion===version.schemaVersion && data.contentVersion===version.contentVersion && validSettings(data.settings)
+}
+
+// Title only needs to know whether to show Continue. Rebuild the full path on load.
+export function titleSlots(warn) {
+  const slots=[]
+  try {
+    const store=window.localStorage
+    for(let i=0;i<=6;i++) {
+      const raw=store.getItem(prefix+'slot:'+i)
+      if(raw===null) continue
+      try {
+        const data=JSON.parse(raw)
+        if(!validVersion(data) || !Array.isArray(data.history)) throw Error('incompatible')
+        slots[i]=true
+      } catch { warn('发现损坏或版本不兼容的旧档，原数据已保留。') }
+    }
+  } catch { warn('本机存储不可用，进度暂存在内存中。关闭页面后将丢失。') }
+  return slots
+}
+
 export function openLibrary(story, warn) {
   const protectedKeys = new Set()
   let storage
@@ -21,8 +43,7 @@ export function openLibrary(story, warn) {
     if (raw == null) return null
     try {
       const data = JSON.parse(raw)
-      if (data.schemaVersion!==version.schemaVersion || data.contentVersion!==version.contentVersion ||
-          !validSettings(data.settings)) throw Error('version')
+      if (!validVersion(data)) throw Error('version')
       return parse(data)
     } catch {
       protectedKeys.add(key)

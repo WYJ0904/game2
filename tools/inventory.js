@@ -12,7 +12,7 @@ for (const [path,expected] of Object.entries(sums)) {
   assert.equal(sha(active+'/after-the-bell/'+path),expected,path)
   assert.ok(!/^media\/.*\.svg$/.test(path))
 }
-assert.equal(sha('dist/media/cel/approved/C08-02.png'),'d854787c974ec71102a99a1a04765d307047d0fd5377cb0845438ed1b43384a3')
+assert.equal(sha('art-source/approved/C08-02.png'),'d854787c974ec71102a99a1a04765d307047d0fd5377cb0845438ed1b43384a3')
 const rows=[['资源类型','运行文件','原始像素','场号','来源','字节','SHA256']]
 for (const [path,info] of byPath) {
   const {file,width,height,sha256,portrait}=info
@@ -20,9 +20,9 @@ for (const [path,info] of byPath) {
   assert.equal(sha256,sums[file])
   assert.ok(uses.length)
   rows.push([portrait?'人物立绘':file.includes('/endings/')?'结局画面':'场景与事件',file,width+'×'+height,
-    [...new Set(uses.map(s=>s.scene))].join(' '),file.endsWith('/C08-02.png')?'用户指定 Drive 原件':'内置 imagegen',statSync('dist/'+file).size,sha256])
+    [...new Set(uses.map(s=>s.scene))].join(' '),file.includes('/C08-02.')?'用户指定 Drive 原件':'内置 imagegen',statSync('dist/'+file).size,sha256])
 }
-for(const [name,kind,source] of [['sunset.png','标题图与门户右图','原项目封面，内置 imagegen'],['bell.svg','网页图标','项目原有图标'],['media/after-the-bell.mp3','原创配乐','OpenAI Sound'],['media/open-window.mp3','环境循环','OpenAI Sound'],['media/sound.js','合成音效','本地 Web Audio']]) {
+for(const [name,kind,source] of [['sunset.webp','标题图与门户右图','原项目封面，内置 imagegen'],['bell.svg','网页图标','项目原有图标'],['media/after-the-bell.mp3','原创配乐','OpenAI Sound'],['media/open-window.mp3','环境循环','OpenAI Sound'],['media/sound.js','合成音效','本地 Web Audio']]) {
   rows.push([kind,name,'',name.endsWith('sound.js')?spec.sfx.join(' '):'',source,statSync('dist/'+name).size,sums[name]])
 }
 rows.push(['门户左图','assets/hero-opening.webp','','门户','裂痕档案本地副本，仅用于双游戏入口',statSync(active+'/assets/hero-opening.webp').size,sha(active+'/assets/hero-opening.webp')])

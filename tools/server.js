@@ -42,6 +42,9 @@ const server=createServer(async(req,res)=>{
     if (!stat?.isFile()) return missing()
     const type=mime[extname(path)] || 'application/octet-stream'
     res.setHeader('Content-Type',type)
+    if (/\.[0-9a-f]{16}\.webp$/.test(path)) res.setHeader('Cache-Control','public, max-age=31536000, immutable')
+    else if (path.endsWith('/sunset.webp')) res.setHeader('Cache-Control','public, max-age=3600')
+    else if (type==='audio/mpeg') res.setHeader('Cache-Control','private, max-age=300')
     res.setHeader('Accept-Ranges','bytes')
     const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'')
     let start=0,end=stat.size-1

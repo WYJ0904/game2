@@ -32,17 +32,19 @@ assert.deepEqual(result.errors,[])
 const shots=result.active.filter(s=>ids.includes(s.id))
 assert.deepEqual(shots.map(s=>s.id),ids)
 for(const [i,shot] of shots.entries()) assert.ok(readFileSync(join(base,shot.path)).equals(readFileSync(files[i])))
-writeFileSync(join(base,'illustrations.json'),JSON.stringify(shots))
+const web=JSON.parse(readFileSync(join(base,'illustrations.json')))
+const urlFor=id=>web.find(x=>x.id===id && x.path.includes('/approved/'+id+'.')).path.slice(1)
+const links=ids.map(urlFor)
 const report={source:'Isolated copies of pre-existing local files. No new art, no approval.',shots:[],requests:[],errors:[]}
 let omit=false
 const server=createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname
   if(!/^\/[\w./-]*$/.test(path) || path.includes('..'))return res.writeHead(400).end()
-  if(path.includes('gemini')) report.requests.push(path)
-  const type={js:'text/javascript',svg:'image/svg+xml',png:'image/png',json:'application/json'}[path.split('.').at(-1)] || 'text/html'
+  if(links.includes(path)) report.requests.push(path)
+  const type={js:'text/javascript',svg:'image/svg+xml',webp:'image/webp',css:'text/css',json:'application/json'}[path.split('.').at(-1)] || 'text/html'
   try{
     const bytes=await readFile(join(base,path==='/'?'index.html':path))
-    if(omit && path.endsWith('C08-02.png')) return res.writeHead(404).end()
+    if(omit && path===links[1]) return res.writeHead(404).end()
     res.writeHead(200,{'Content-Type':type,'Cache-Control':'max-age=60'}).end(bytes)
   }catch {res.writeHead(404).end()}
 })
@@ -61,7 +63,7 @@ try {
     await p.goto('http://127.0.0.1:'+server.address().port+'/')
     await p.locator('[data-action=load][data-value="0"]').click()
     await p.waitForLoadState('networkidle')
-    assert.ok(report.requests.slice(offset).some(r=>r.endsWith('C08-01.png')))
+    assert.ok(report.requests.slice(offset).some(r=>r===links[0]))
     await p.evaluate(()=>{
       window.framesWithoutPicture=0
       const tick=()=>{
@@ -74,7 +76,7 @@ try {
       await p.locator('[data-action=next]').last().click()
       if (![26,27,35,36].includes(i)) continue
       const id=i===26?ids[0]:i===27?ids[1]:ids[2]
-      const target=omit && i===27?'sunset.png':id+'.png'
+      const target=omit && i===27?'/sunset.webp':urlFor(id)
       await p.waitForFunction(x=>[...document.querySelectorAll('img.backdrop')].some(el=>el.naturalWidth && el.src.includes(x)),target)
       await p.waitForTimeout(480)
       const actual=await p.locator('.backdrop').getAttribute('src')
@@ -82,7 +84,7 @@ try {
     }
     const gaps=await p.evaluate(()=>framesWithoutPicture)
     assert.equal(gaps,0)
-    assert.equal(report.requests.slice(offset).filter(p=>p.endsWith('C08-02.png')).length,1)
+    assert.equal(report.requests.slice(offset).filter(p=>p===links[1]).length,1)
     await p.close()
   }
   assert.deepEqual(report.errors,[])

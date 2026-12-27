@@ -139,7 +139,7 @@ export function play(id, volume) {
 function loadTrack(file) {
   if (!tracks.has(file)) {
     // One request per file, even if the player changes scenes during decoding.
-    const result = fetch(new URL(file, import.meta.url))
+    const result = fetch(new URL(file, import.meta.url),{priority:'low'})
       .then(response => {
         if (!response.ok) throw Error('Audio unavailable')
         return response.arrayBuffer()

@@ -362,6 +362,8 @@ function project(state, v, changed) {
     const next = el('img', 'backdrop')
     next.alt = ''
     next.draggable = false
+    next.decoding = 'async'
+    next.fetchPriority = 'high'
     next.src = cue.src
     const previous = cinema.querySelector('.outgoing-frame')
     if (previous && !photo.naturalWidth) photo.remove()
@@ -372,7 +374,7 @@ function project(state, v, changed) {
     const old = cinema.querySelector('.outgoing-frame')
     state.photo = next
     cinema.prepend(next)
-    if (!old.naturalWidth) old.remove()
+    if (!old?.naturalWidth) old?.remove()
     else next.decode().then(() => {
       if (next !== state.photo || !old.isConnected) return
       if (!animate || state.hidden) return old.remove()
@@ -514,6 +516,7 @@ export function render(root, v, act) {
   const redraw = () => render(root, state.view, act)
 
   function dispatch(action, value) {
+    if (v.prepare && !['staff','close','dismiss'].includes(action)) return v.prepare(action,value)
     if (action === 'hide' || action === 'restore') {
       state.hidden = action === 'hide'
       state.shown = true
@@ -602,4 +605,5 @@ export function render(root, v, act) {
     }
   }, { signal })
   timing(main, v, state, act)
+  return dispatch
 }

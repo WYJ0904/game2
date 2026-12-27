@@ -513,3 +513,6 @@ body { margin: 0; background: #eec398; }
     object-position: var(--cut-left) center;
   }
 }
+
+.truth[aria-busy="true"] {cursor:progress}
+.truth[aria-busy="true"] .cover .primary {opacity:.66}

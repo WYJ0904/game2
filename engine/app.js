@@ -4,17 +4,7 @@ import {render} from '../ui/index.js'
 import * as sound from '../media/sound.js'
 import {illustrations} from './illustrations.js'
 
-async function json(path) {
-  const r = await fetch(path)
-  if (!r.ok || !r.headers.get('content-type')?.includes('json')) throw Error(path)
-  return r.json()
-}
-
-export async function boot(root) {
-  const [spec,shots,...years] = await Promise.all([
-    json('./contract.json'), json('./illustrations.json').catch(()=>[]),
-    ...[1,2,3].map(y=>json('./story/y'+y+'/scenes.json'))
-  ])
+export function boot(root,action,value,spec,shots,...years) {
   const story = createStory(years.flat(),spec)
   const selectArt=illustrations(shots,story.matches)
   let art, frame, stopAmbient, ambientKey
@@ -50,15 +40,15 @@ export async function boot(root) {
     const line = current()
     const album = ['E1','E2','E3','E4','E5','E6','E7']
     if (profile.album['E1-alt']) album.splice(1,0,'E1-alt')
-    render(root,{
+    return render(root,{
       screen:state?.screen ?? 'title', line,
       scene:state ? {id:state.scene,lineIndex:state.line,title:story.byId.get(state.scene).title} : {},
-      art, frame, bg:state ? story.background(state) : './sunset.png',
+      art, frame, bg:state ? story.background(state) : './sunset.webp',
       choices:Object.entries(spec.choices[line.choice] ?? {}).map(([id,label])=>({id,label,memory:story.memory[line.choice]===id})),
       settings:profile.settings,read,notice,replay,canExit:canExit(),
       original:!!state && story.original(state.choices),
       slots:slots.map(s=>s && ({scene:s.scene,title:story.byId.get(s.scene).title,time:s.time,
-        preview:story.point(s).warning || story.point(s).text})),
+        preview:s.scene==='C14' ? '毕业聚餐' : story.point(s).warning || story.point(s).text})),
       history:state?.history.map((row,index)=>{
         const past = story.point(row)
         const answer = past.choice && spec.choices[past.choice][state.choices[past.choice]]
@@ -87,7 +77,7 @@ export async function boot(root) {
     syncAudio()
     frame=null
     art=selectArt(state,path=>{ art=path; draw() },shot=>{ frame=shot })
-    if(state && !frame) art='./sunset.png'
+    if(state && !frame) art='./sunset.webp'
     draw()
   }
   function act(action,value) {
@@ -141,5 +131,6 @@ export async function boot(root) {
   function background() { pause(); stopAmbient?.(true); stopAmbient=null; ambientKey=''; autosave() }
   window.addEventListener('pagehide',background)
   document.addEventListener('visibilitychange',()=>{ if (document.hidden) background(); else syncAudio() })
-  draw()
+  const dispatch=draw()
+  if (action) dispatch(action,value)
 }

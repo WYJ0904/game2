@@ -18,7 +18,7 @@ const server=createServer((req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname
   const name=path==='/'?'index.html':path.slice(1)
   if(!Object.hasOwn(manifest,name))return res.writeHead(404).end()
-  const type={js:'text/javascript',html:'text/html',css:'text/css',json:'application/json',png:'image/png',svg:'image/svg+xml',mp3:'audio/mpeg'}[name.split('.').at(-1)]
+  const type={js:'text/javascript',html:'text/html',css:'text/css',json:'application/json',webp:'image/webp',svg:'image/svg+xml',mp3:'audio/mpeg'}[name.split('.').at(-1)]
   res.writeHead(200,{'Content-Type':type,'Content-Length':statSync(root+'/'+name).size})
   createReadStream(root+'/'+name).pipe(res)
 })

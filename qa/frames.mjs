@@ -21,7 +21,7 @@ for(const [id,answers] of Object.entries({...routes,alt:{...routes.E1,D06:'some'
     const matches=groups[scene].filter(r=>r.from<=line && r.to>=line && story.matches(r,s.choices))
     assert.equal(matches.length,1,scene+'.'+line)
     const frame=matches[0]
-    const name=(frame.sprite||frame.path).split('/').slice(-2).join('-').slice(0,-4)
+    const name=(frame.sprite||frame.path).split('/').slice(-2).join('-').replace(/\.[a-f0-9]{16}\.webp$/,'')
     const key=choice||seat?scene+'-'+(choice||'seat'):name
     if (!samples.has(key) || (samples.get(key).warning && !warning)) samples.set(key,{
       name:key,scene,line,warning,frame,save:{...version,...structuredClone(s),time:Date.now()}
