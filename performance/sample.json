@@ -1,0 +1,17 @@
+{
+  "C01": [
+    {
+      "bg": "campus/classroom",
+      "cast": [
+        "xj:smile:casual:center"
+      ],
+      "mode": "stage",
+      "focus": "xj",
+      "action": "徐嘉诚抬头，笑着认出同层的同学。",
+      "music": "02",
+      "ambient": "room",
+      "transition": "fade",
+      "pause": 180
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import sharp from 'sharp'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import {dirname} from 'node:path'
 import {composeDesk,deskSource,groupSource,corners} from './photo.js'
 
@@ -14,16 +14,19 @@ export async function encodeArt(art,dir) {
   const input=[...art.assets,{source:'hub/sunset.png',file:'sunset.png'}]
   const remap=new Map()
   const reports=[]
+  mkdirSync('out/encoded',{recursive:true})
   const composite=await composeDesk()
   writeFileSync('out/desk-composite.png',composite)
   const photo={groupSHA256:hash(readFileSync(groupSource)),deskSHA256:hash(readFileSync(deskSource)),compositeSHA256:hash(composite),corners}
   async function encode(asset) {
     const master=readFileSync(asset.source)
     const raw=asset.source===deskSource?composite:master
-    const key=asset.source.replace(/^art-source\//,'').replace(/\.png$/,'')
+    const key=asset.key || asset.source.replace(/^art-source\//,'').replace(/\.png$/,'')
     const quality=qualityByName[key] ?? 87
     const original=await sharp(raw).metadata()
-    const bytes=await sharp(raw).webp({quality,alphaQuality:100,effort:5,smartSubsample:true}).toBuffer()
+    const encoded='out/encoded/'+hash(raw)+'-'+sharp.versions.webp+'-'+quality+'.webp'
+    const bytes=existsSync(encoded)?readFileSync(encoded):await sharp(raw).webp({quality,alphaQuality:100,effort:5,smartSubsample:true}).toBuffer()
+    if(!existsSync(encoded))writeFileSync(encoded,bytes)
     const meta=await sharp(bytes).metadata()
     assert.deepEqual([meta.format,meta.width,meta.height,meta.hasAlpha],['webp',original.width,original.height,original.hasAlpha],key)
     assert.ok(!meta.exif && !meta.xmp && !meta.iptc && !meta.icc)
@@ -44,10 +47,10 @@ export async function encodeArt(art,dir) {
   for(let i=0;i<input.length;i+=4)await Promise.all(input.slice(i,i+4).map(encode))
   for(const shot of art.active) {
     shot.path=remap.get(shot.path)
-    if(shot.sprite)shot.sprite=remap.get(shot.sprite)
+    for(const actor of shot.actors){ actor.src=remap.get(actor.src); assert.ok(actor.src) }
     assert.ok(shot.path)
   }
-  assert.equal(art.active.length,662)
+  assert.equal(new Set(art.active.map(s=>s.scene+'.'+s.from)).size,923)
   for(let n=1;n<=7;n++)assert.ok(art.active.some(s=>s.scene==='E'+n && s.path.includes('/graduation/reality.')))
   const sum=k=>reports.reduce((n,r)=>n+r[k],0)
   const result={codec:sharp.versions.webp,sharp:sharp.versions.sharp,photo,sourceBytes:sum('originalBytes'),webpBytes:sum('bytes'),files:reports.sort((a,b)=>a.file.localeCompare(b.file))}

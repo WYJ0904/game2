@@ -5,7 +5,7 @@ const validPath=/^\.\/media\/cel\/[\w-]+\/[\w-]+\.[a-f0-9]{16}\.webp$/
 export function illustrations(shots,matches,load=decode) {
   const scenes=new Map(),cache=new Map(),failed=new Set()
   for(const s of shots) {
-    if(!validPath.test(s.path) || (s.sprite && !validPath.test(s.sprite))) throw Error('图片路径不合法')
+    if(!validPath.test(s.path) || (s.actors||[]).some(a=>!validPath.test(a.src))) throw Error('图片路径不合法')
     if(!scenes.has(s.scene)) scenes.set(s.scene,[])
     scenes.get(s.scene).push(s)
   }
@@ -23,7 +23,7 @@ export function illustrations(shots,matches,load=decode) {
     const entry={}
     entry.job=load(path,priority).then(img=>entry.img=img).catch(()=>{failed.add(path);return null})
     cache.set(path,entry)
-    if(cache.size>6) cache.delete(cache.keys().next().value)
+    if(cache.size>10) cache.delete(cache.keys().next().value)
     return entry
   }
   return function select(state,ready,stage) {
@@ -32,7 +32,8 @@ export function illustrations(shots,matches,load=decode) {
     const list=scenes.get(state.scene) || []
     const shot=list.find(s=>s.from<=state.line && s.to>=state.line && matches(s,state.choices))
     const current=shot && request(shot.path,'high')
-    if(shot?.sprite) request(shot.sprite,'high')
+    const present=new Set((shot?.actors||[]).map(a=>a.src))
+    for(const src of present)request(src,'high')
     if(shot) stage?.(shot)
     if(current && !current.img) current.job.then(img=>{
       if (turn===generation) ready(img ? shot.path : './sunset.webp')
@@ -40,8 +41,8 @@ export function illustrations(shots,matches,load=decode) {
     const next=new Set()
     function queue(s){
       if (!matches(s,state.choices)) return
-      for(const path of [s.path,s.sprite]) {
-        if(path && path!==shot?.path && path!==shot?.sprite && next.size<2) next.add(path)
+      for(const path of [s.path,...(s.actors||[]).map(a=>a.src)]) {
+        if(path && path!==shot?.path && !present.has(path) && next.size<2) next.add(path)
       }
     }
     for(const s of list) {

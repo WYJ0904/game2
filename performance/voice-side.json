@@ -1,0 +1,917 @@
+{
+  "status": "partial",
+  "files": [
+    {
+      "id": "C01-008",
+      "who": "徐嘉诚",
+      "text": "你是不是林远？",
+      "file": "C01-008.mp3",
+      "path": "performance/voice/C01-008.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "徐嘉诚啊。小学你们班隔壁的。",
+      "id": "C01-010",
+      "file": "C01-010.mp3",
+      "path": "performance/voice/C01-010.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "对呀！你天天站我们班窗口喊人，喊完就跑，你倒是往里头看一眼啊。",
+      "id": "C01-012",
+      "file": "C01-012.mp3",
+      "path": "performance/voice/C01-012.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "我的。腿也在我这儿。",
+      "id": "C01-015",
+      "file": "C01-015.mp3",
+      "path": "performance/voice/C01-015.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "这个你也认识？",
+      "id": "C01-018",
+      "file": "C01-018.mp3",
+      "path": "performance/voice/C01-018.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "那你不给他留个位子？",
+      "id": "C01-020",
+      "file": "C01-020.mp3",
+      "path": "performance/voice/C01-020.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "刚那句你喊的吧？",
+      "id": "C01-028",
+      "file": "C01-028.mp3",
+      "path": "performance/voice/C01-028.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "陈浩",
+      "text": "一桶面五块，我给你了啊。",
+      "id": "C02-015",
+      "file": "C02-015.mp3",
+      "path": "performance/voice/C02-015.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "陈浩",
+      "text": "那你咋不先说一声？我就剩这点钱了。",
+      "id": "C02-017",
+      "file": "C02-017.mp3",
+      "path": "performance/voice/C02-017.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "陈浩",
+      "text": "我又没说你赚了！你莫扯我！",
+      "id": "C02-021",
+      "file": "C02-021.mp3",
+      "path": "performance/voice/C02-021.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "陈浩",
+      "text": "我去问过了，真是十块。钱放你手里了啊，你抓紧点。",
+      "id": "C02-025",
+      "file": "C02-025.mp3",
+      "path": "performance/voice/C02-025.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "陈浩",
+      "text": "行。你别拆封啊，拆了就退不成了。",
+      "id": "C02-028",
+      "file": "C02-028.mp3",
+      "path": "performance/voice/C02-028.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "陈浩",
+      "text": "……吃。就当今天过生日。",
+      "id": "C02-030",
+      "file": "C02-030.mp3",
+      "path": "performance/voice/C02-030.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "陈浩",
+      "text": "隔壁寝室，陈浩。你喊一声就行。",
+      "id": "C02-033",
+      "file": "C02-033.mp3",
+      "path": "performance/voice/C02-033.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "陈浩",
+      "text": "还在查。哪个人回学校交不出暑假作业，哪个人嫌疑最大。",
+      "id": "C02-044",
+      "file": "C02-044.mp3",
+      "path": "performance/voice/C02-044.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "轻点，凳子一拖，咱俩都得站着听。",
+      "id": "C03-002",
+      "file": "C03-002.mp3",
+      "path": "performance/voice/C03-002.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "……医院？",
+      "id": "C03-006",
+      "file": "C03-006.mp3",
+      "path": "performance/voice/C03-006.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "你回来得正好。今天要检查。",
+      "id": "C03-009",
+      "file": "C03-009.mp3",
+      "path": "performance/voice/C03-009.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "咱俩换一下试试？我这件能装进去两个我。",
+      "id": "C03-013",
+      "file": "C03-013.mp3",
+      "path": "performance/voice/C03-013.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "刚、倒、过、的。",
+      "id": "C03-020",
+      "file": "C03-020.mp3",
+      "path": "performance/voice/C03-020.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "你这样看着好像马上要去和面。",
+      "id": "C03-024",
+      "file": "C03-024.mp3",
+      "path": "performance/voice/C03-024.mp3",
+      "review": "已试听，待复核",
+      "note": "和面读作 hé miàn，未达到 huó miàn 的要求"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "那……袖口呢？",
+      "id": "C03-035",
+      "file": "C03-035.mp3",
+      "path": "performance/voice/C03-035.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "你等下。你这边再扫一遍。",
+      "id": "C04-004",
+      "file": "C04-004.mp3",
+      "path": "performance/voice/C04-004.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "你站我这边看。",
+      "id": "C04-007",
+      "file": "C04-007.mp3",
+      "path": "performance/voice/C04-007.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "刚才桌子都没挪，我看着呢。再扫一遍。",
+      "id": "C04-012",
+      "file": "C04-012.mp3",
+      "path": "performance/voice/C04-012.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "我说了！你自己拿个扫帚在那儿唱，谁喊你你都听不见！",
+      "id": "C04-015",
+      "file": "C04-015.mp3",
+      "path": "performance/voice/C04-015.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "看，我就说吧！",
+      "id": "C04-022",
+      "file": "C04-022.mp3",
+      "path": "performance/voice/C04-022.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "那边门锁了。你刚才唱的什么？",
+      "id": "C04-029",
+      "file": "C04-029.mp3",
+      "path": "performance/voice/C04-029.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "那你擦另一包。",
+      "id": "C04-035",
+      "file": "C04-035.mp3",
+      "path": "performance/voice/C04-035.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "林远，明天出来玩不？放心，不让你扫地。",
+      "id": "C06-006",
+      "file": "C06-006.mp3",
+      "path": "performance/voice/C06-006.mp3",
+      "review": "已试听，待复核",
+      "note": "句尾“不”取自同一批录音，剪接后语气较短"
+    },
+    {
+      "who": "周子轩",
+      "text": "林远，你上次帮我找到那支笔，我还欠你个人情。明天出来喝汽水不？我请。",
+      "id": "C06-008",
+      "file": "C06-008.mp3",
+      "path": "performance/voice/C06-008.mp3",
+      "review": "已试听，待复核",
+      "note": "句尾“不”取自同一批录音，剪接后语气较短"
+    },
+    {
+      "who": "周子轩",
+      "text": "江汉路。沈亦辰喊的，顾明轩也去。",
+      "id": "C06-010",
+      "file": "C06-010.mp3",
+      "path": "performance/voice/C06-010.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "沈亦辰",
+      "text": "你看背面。",
+      "id": "C06-015",
+      "file": "C06-015.mp3",
+      "path": "performance/voice/C06-015.mp3",
+      "review": "已试听，待复核",
+      "note": "整批同声线统一降调，音色仍需验收"
+    },
+    {
+      "who": "周子轩",
+      "text": "来，坐。这个我亲自擦过的。你要不放心可以自己再擦一遍。",
+      "id": "C06-018",
+      "file": "C06-018.mp3",
+      "path": "performance/voice/C06-018.mp3",
+      "review": "已试听，待复核",
+      "note": "第一处“擦”发音近“插”"
+    },
+    {
+      "who": "周子轩",
+      "text": "欠你的。吸管在袋子里。",
+      "id": "C06-020",
+      "file": "C06-020.mp3",
+      "path": "performance/voice/C06-020.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "齐了。走吧？",
+      "id": "C06-022",
+      "file": "C06-022.mp3",
+      "path": "performance/voice/C06-022.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "那就再坐五分钟。",
+      "id": "C06-024",
+      "file": "C06-024.mp3",
+      "path": "performance/voice/C06-024.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "再说，你们三个都在外面，我在家里问谁借作业看？",
+      "id": "C06-028",
+      "file": "C06-028.mp3",
+      "path": "performance/voice/C06-028.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "你还要借我们的看？",
+      "id": "C06-029",
+      "file": "C06-029.mp3",
+      "path": "performance/voice/C06-029.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "语文啊。我作文写了一半，发现自己没去过江汉路。今天来补一下。",
+      "id": "C06-030",
+      "file": "C06-030.mp3",
+      "path": "performance/voice/C06-030.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "别，票我自己买。你要真想花钱，给我升个大杯。",
+      "id": "C06-034",
+      "file": "C06-034.mp3",
+      "path": "performance/voice/C06-034.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "沈亦辰",
+      "text": "群里有。我刚给你们建了个群。",
+      "id": "C06-038",
+      "file": "C06-038.mp3",
+      "path": "performance/voice/C06-038.mp3",
+      "review": "已试听，待复核",
+      "note": "整批同声线统一降调，音色仍需验收"
+    },
+    {
+      "who": "沈亦辰",
+      "text": "这节自习我得去趟办公室。老地方啊，下课见！",
+      "id": "C06-045",
+      "file": "C06-045.mp3",
+      "path": "performance/voice/C06-045.mp3",
+      "review": "已试听，待复核",
+      "note": "整批同声线统一降调，音色仍需验收"
+    },
+    {
+      "who": "沈亦辰",
+      "text": "探病。顾明轩踢球把脚伤了。",
+      "id": "C06-057",
+      "file": "C06-057.mp3",
+      "path": "performance/voice/C06-057.mp3",
+      "review": "已试听，待复核",
+      "note": "整批同声线统一降调，音色仍需验收"
+    },
+    {
+      "who": "顾明轩",
+      "text": "本人在群里。本人想吃藕。",
+      "id": "C06-058",
+      "file": "C06-058.mp3",
+      "path": "performance/voice/C06-058.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "幸好我没说想吃个西瓜。",
+      "id": "C06-061",
+      "file": "C06-061.mp3",
+      "path": "performance/voice/C06-061.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "跟谁报菜单呢？",
+      "id": "C06-063",
+      "file": "C06-063.mp3",
+      "path": "performance/voice/C06-063.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "沈亦辰",
+      "text": "苏雨桐。她问他脚怎么样了。",
+      "id": "C06-064",
+      "file": "C06-064.mp3",
+      "path": "performance/voice/C06-064.mp3",
+      "review": "已试听，待复核",
+      "note": "整批同声线统一降调，音色仍需验收"
+    },
+    {
+      "who": "顾明轩",
+      "text": "你俩是不是在谈啊？",
+      "id": "C06-067",
+      "file": "C06-067.mp3",
+      "path": "performance/voice/C06-067.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "沈亦辰",
+      "text": "嗯。这学期才开始的。",
+      "id": "C06-068",
+      "file": "C06-068.mp3",
+      "path": "performance/voice/C06-068.mp3",
+      "review": "已试听，待复核",
+      "note": "整批同声线统一降调，音色仍需验收"
+    },
+    {
+      "who": "顾明轩",
+      "text": "去。有个要求。",
+      "id": "C06-071",
+      "file": "C06-071.mp3",
+      "path": "performance/voice/C06-071.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "你们坐石墩子的时候，把靠边那个给我留着。好伸腿。",
+      "id": "C06-072",
+      "file": "C06-072.mp3",
+      "path": "performance/voice/C06-072.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "下学期还随便坐吗？",
+      "id": "C06-074",
+      "file": "C06-074.mp3",
+      "path": "performance/voice/C06-074.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "我爸刚进去就问，哪位老师啊？",
+      "id": "C07-030",
+      "file": "C07-030.mp3",
+      "path": "performance/voice/C07-030.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "用得着我说？他看了眼画，自己找到了。",
+      "id": "C07-032",
+      "file": "C07-032.mp3",
+      "path": "performance/voice/C07-032.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "说了。我说我喜欢她。",
+      "id": "C07-036",
+      "file": "C07-036.mp3",
+      "path": "performance/voice/C07-036.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "她说要赶车。我也要赶车啊，我俩就一起跑到车站去了。",
+      "id": "C07-038",
+      "file": "C07-038.mp3",
+      "path": "performance/voice/C07-038.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "你背着我公交卡呢！",
+      "id": "C07-040",
+      "file": "C07-040.mp3",
+      "path": "performance/voice/C07-040.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "排骨呢？",
+      "id": "C09-001",
+      "file": "C09-001.mp3",
+      "path": "performance/voice/C09-001.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "有一块。刚咬下去，生姜。",
+      "id": "C09-003",
+      "file": "C09-003.mp3",
+      "path": "performance/voice/C09-003.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "先别动。我来捡。",
+      "id": "C09-013",
+      "file": "C09-013.mp3",
+      "path": "performance/voice/C09-013.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "沈亦辰",
+      "text": "各位同学，班长今天第一项工作，统计放学吃藕汤的人数。",
+      "id": "C10-005",
+      "file": "C10-005.mp3",
+      "path": "performance/voice/C10-005.mp3",
+      "review": "已试听，待复核",
+      "note": "整批同声线统一降调，音色仍需验收"
+    },
+    {
+      "who": "沈亦辰",
+      "text": "老师，您坐主位，买单方便。",
+      "id": "C10-008",
+      "file": "C10-008.mp3",
+      "path": "performance/voice/C10-008.mp3",
+      "review": "已试听，待复核",
+      "note": "整批同声线统一降调，音色仍需验收"
+    },
+    {
+      "who": "沈亦辰",
+      "text": "你上回那股威风呢？来啊，再给大家看下子。",
+      "id": "C10-047",
+      "file": "C10-047.mp3",
+      "path": "performance/voice/C10-047.mp3",
+      "review": "已试听，待复核",
+      "note": "整批同声线统一降调，音色仍需验收"
+    },
+    {
+      "who": "赵凯",
+      "text": "一写字就扯着疼。今天的笔记能不能借我？我回去慢慢补。",
+      "id": "C10-064",
+      "file": "C10-064.mp3",
+      "path": "performance/voice/C10-064.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "沈亦辰",
+      "text": "周末还去不去吃饭？先说好，吃火锅你们得给我下菜。我这手，捏不了筷子。",
+      "id": "C10-067",
+      "file": "C10-067.mp3",
+      "path": "performance/voice/C10-067.mp3",
+      "review": "已试听，待复核",
+      "note": "整批同声线统一降调，音色仍需验收"
+    },
+    {
+      "who": "顾明轩",
+      "text": "给你带把勺。漏勺。",
+      "id": "C10-071",
+      "file": "C10-071.mp3",
+      "path": "performance/voice/C10-071.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "底下没封牢，别给我摔了！",
+      "id": "C11-003",
+      "file": "C11-003.mp3",
+      "path": "performance/voice/C11-003.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "一盏小台灯。她说寝室熄了灯，还想看两页书。",
+      "id": "C11-007",
+      "file": "C11-007.mp3",
+      "path": "performance/voice/C11-007.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "我以为你总算肯换掉你那盏了。上次去你家，写个名字它闪三下。",
+      "id": "C11-008",
+      "file": "C11-008.mp3",
+      "path": "performance/voice/C11-008.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "那是你们把插头踩松了。我自己用了三年，好得很。",
+      "id": "C11-009",
+      "file": "C11-009.mp3",
+      "path": "performance/voice/C11-009.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "沈亦辰",
+      "text": "人来了人来了。都走远点，给人家腾个位置。",
+      "id": "C11-011",
+      "file": "C11-011.mp3",
+      "path": "performance/voice/C11-011.mp3",
+      "review": "已试听，待复核",
+      "note": "整批同声线统一降调，音色仍需验收"
+    },
+    {
+      "who": "顾明轩",
+      "text": "她嫌便宜。",
+      "id": "C11-015",
+      "file": "C11-015.mp3",
+      "path": "performance/voice/C11-015.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "她说，“这么便宜的东西，你也拿来送我啊？”",
+      "id": "C11-017",
+      "file": "C11-017.mp3",
+      "path": "performance/voice/C11-017.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "我说不喜欢就算了。她就走了。",
+      "id": "C11-019",
+      "file": "C11-019.mp3",
+      "path": "performance/voice/C11-019.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "上回吃饭你请，上上回也是。再这么请下去，等我请回来的时候，你都能带小孩来了。",
+      "id": "C11-023",
+      "file": "C11-023.mp3",
+      "path": "performance/voice/C11-023.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "请问这回家里奖励几个钱？",
+      "id": "C11-027",
+      "file": "C11-027.mp3",
+      "path": "performance/voice/C11-027.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "奖励我下次也要考第一。",
+      "id": "C11-028",
+      "file": "C11-028.mp3",
+      "path": "performance/voice/C11-028.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "我爸妈的钱又不发给我。每个星期就那些零花钱，周六一天花完，礼拜天喝风啊？",
+      "id": "C11-030",
+      "file": "C11-030.mp3",
+      "path": "performance/voice/C11-030.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "你们讲的那个新片，等能在家里看了再喊我。先莫跟我讲谁赢了。",
+      "id": "C11-032",
+      "file": "C11-032.mp3",
+      "path": "performance/voice/C11-032.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "你们照旧，不用等我。记得别剧透。",
+      "id": "C11-038",
+      "file": "C11-038.mp3",
+      "path": "performance/voice/C11-038.mp3",
+      "review": "已试听，待复核",
+      "note": "“别剧透”尾音偏轻，声调待确认"
+    },
+    {
+      "who": "顾明轩",
+      "text": "那我这双脚算不算额外消费？",
+      "id": "C11-041",
+      "file": "C11-041.mp3",
+      "path": "performance/voice/C11-041.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "顾明轩",
+      "text": "今天江边没风。你那两条腿有空没？",
+      "id": "C11-055",
+      "file": "C11-055.mp3",
+      "path": "performance/voice/C11-055.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "你抽屉里那包纸，充公了啊。",
+      "id": "C12-030",
+      "file": "C12-030.mp3",
+      "path": "performance/voice/C12-030.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "中性笔要不要？我要。",
+      "id": "C12-031",
+      "file": "C12-031.mp3",
+      "path": "performance/voice/C12-031.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "报告，刚才还有三支。",
+      "id": "C12-033",
+      "file": "C12-033.mp3",
+      "path": "performance/voice/C12-033.mp3",
+      "review": "已试听，待复核",
+      "note": "同声线补录，音色较原批偏沉"
+    },
+    {
+      "who": "周子轩",
+      "text": "你先往旁边挪点。",
+      "id": "C14-003",
+      "file": "C14-003.mp3",
+      "path": "performance/voice/C14-003.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "齐了。你自己的碗呢？",
+      "id": "C14-005",
+      "file": "C14-005.mp3",
+      "path": "performance/voice/C14-005.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "苏雨桐",
+      "text": "他没来。",
+      "id": "C14-011",
+      "file": "C14-011.mp3",
+      "path": "performance/voice/C14-011.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "苏雨桐",
+      "text": "去年暑假那件事，你听说过吗？",
+      "id": "C14-014",
+      "file": "C14-014.mp3",
+      "path": "performance/voice/C14-014.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "苏雨桐",
+      "text": "那年暑假沈亦辰找我借了钱。他说过几天就还。",
+      "id": "C14-017",
+      "file": "C14-017.mp3",
+      "path": "performance/voice/C14-017.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "苏雨桐",
+      "text": "我找他要了好几次。他拿我的私密照片威胁我，说再催就发出去。",
+      "id": "C14-018",
+      "file": "C14-018.mp3",
+      "path": "performance/voice/C14-018.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "苏雨桐",
+      "text": "我连句“你在吗”都要想半天，怕他以为我又在催。",
+      "id": "C14-020",
+      "file": "C14-020.mp3",
+      "path": "performance/voice/C14-020.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "苏雨桐",
+      "text": "别拿我的事去问他。我好不容易能坐下来，跟大家吃个饭。",
+      "id": "C14-022",
+      "file": "C14-022.mp3",
+      "path": "performance/voice/C14-022.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "苏雨桐",
+      "text": "嗯。讲完了。",
+      "id": "C14-027",
+      "file": "C14-027.mp3",
+      "path": "performance/voice/C14-027.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "苏雨桐",
+      "text": "还有，别把我刚说的学给别人听啊。",
+      "id": "C14-030",
+      "file": "C14-030.mp3",
+      "path": "performance/voice/C14-030.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "苏雨桐",
+      "text": "麻烦递给可欣。她刚做了指甲，剥不开。",
+      "id": "C14-033",
+      "file": "C14-033.mp3",
+      "path": "performance/voice/C14-033.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "苏雨桐",
+      "text": "帮我个忙，待会儿他们要聊起我俩，你把话岔开。别的我跟可欣自己商量。",
+      "id": "C14-035",
+      "file": "C14-035.mp3",
+      "path": "performance/voice/C14-035.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "全班就我一个人看镜头。以后你一眼就能找到我。",
+      "id": "C15-005",
+      "file": "C15-005.mp3",
+      "path": "performance/voice/C15-005.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "那本历史书，在不在你那儿？",
+      "id": "E3-001",
+      "file": "E3-001.mp3",
+      "path": "performance/voice/E3-001.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "徐嘉诚",
+      "text": "不干净。扉页有棵水仙。我画的。",
+      "id": "E3-003",
+      "file": "E3-003.mp3",
+      "path": "performance/voice/E3-003.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "值日组长啊。今天这地，你说行就行。",
+      "id": "E5-003",
+      "file": "E5-003.mp3",
+      "path": "performance/voice/E5-003.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "就等你这句话了。来，你给我示范。",
+      "id": "E5-007",
+      "file": "E5-007.mp3",
+      "path": "performance/voice/E5-007.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "再找找，看能不能把我那块橡皮也找回来。上面有个「轩」字。",
+      "id": "E5-010",
+      "file": "E5-010.mp3",
+      "path": "performance/voice/E5-010.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "走不走？给你带了瓶冰水。",
+      "id": "E6-001",
+      "file": "E6-001.mp3",
+      "path": "performance/voice/E6-001.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "那我真喝了啊。",
+      "id": "E6-003",
+      "file": "E6-003.mp3",
+      "path": "performance/voice/E6-003.mp3",
+      "review": "已试听"
+    },
+    {
+      "who": "周子轩",
+      "text": "水又买了一瓶。往里头摸。",
+      "id": "E6-008",
+      "file": "E6-008.mp3",
+      "path": "performance/voice/E6-008.mp3",
+      "review": "已试听"
+    },
+    {
+      "id": "C15-014",
+      "who": "徐嘉诚",
+      "text": "手机给我，还想拍哪张？",
+      "file": "C15-014.mp3",
+      "path": "performance/voice/C15-014.mp3",
+      "review": "已试听"
+    },
+    {
+      "id": "C15-018",
+      "who": "徐嘉诚",
+      "text": "看这边。",
+      "file": "C15-018.mp3",
+      "path": "performance/voice/C15-018.mp3",
+      "review": "已试听"
+    }
+  ],
+  "pending": [
+    {
+      "who": "李明哲",
+      "text": "你还在用这个啊？",
+      "id": "C05-006",
+      "expectedFile": "C05-006.mp3",
+      "review": "Sound 内容政策阻止保存声线，未生成"
+    },
+    {
+      "who": "李明哲",
+      "text": "我的船沉了。",
+      "id": "C05-009",
+      "expectedFile": "C05-009.mp3",
+      "review": "Sound 内容政策阻止保存声线，未生成"
+    },
+    {
+      "who": "李明哲",
+      "text": "我知道。你这写的谁啊？",
+      "id": "C05-015",
+      "expectedFile": "C05-015.mp3",
+      "review": "Sound 内容政策阻止保存声线，未生成"
+    }
+  ]
+}

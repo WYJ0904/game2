@@ -1,0 +1,222 @@
+[
+  {
+    "id": "C03-018",
+    "who": "英语老师",
+    "text": "“你家长下午有空吗？”",
+    "path": "performance/voice/C03-018.mp3",
+    "duration": 2.334,
+    "listened": true,
+    "review": "家长后略停，询问认真。",
+    "needsReview": false,
+    "pitchRatio": 1
+  },
+  {
+    "id": "C07-001",
+    "who": "物理老师",
+    "text": "带了这么多年，没见过你们这么差的班。你们初一怎么过来的？",
+    "path": "performance/voice/C07-001.mp3",
+    "duration": 6.025,
+    "listened": true,
+    "review": "开场挖苦，末句追问。",
+    "needsReview": false,
+    "pitchRatio": 0.73
+  },
+  {
+    "id": "C07-003",
+    "who": "物理老师",
+    "text": "林远，乔宁，你俩最能闹，坐后门口去。往后我一经过就能看见你们。",
+    "path": "performance/voice/C07-003.mp3",
+    "duration": 6.684,
+    "listened": true,
+    "review": "林远声调略硬，闹的声母接近 l，需复核。",
+    "needsReview": true,
+    "pitchRatio": 0.73
+  },
+  {
+    "id": "C07-027",
+    "who": "道法老师",
+    "text": "笑什么笑？",
+    "path": "performance/voice/C07-027.mp3",
+    "duration": 1.131,
+    "listened": true,
+    "review": "突然压低声音质问。",
+    "needsReview": false,
+    "pitchRatio": 0.94
+  },
+  {
+    "id": "C08-003",
+    "who": "陆老师",
+    "text": "没走错啊。你们班主任说，进门要先等两分钟才静得下来。",
+    "path": "performance/voice/C08-003.mp3",
+    "duration": 5.515,
+    "listened": true,
+    "review": "解释没走错时带笑，升调后音色略中性。",
+    "needsReview": false,
+    "pitchRatio": 1.24
+  },
+  {
+    "id": "C08-006",
+    "who": "陆老师",
+    "text": "前头那个钟慢了五分钟。我来对下表，这儿能看见走廊上的钟。",
+    "path": "performance/voice/C08-006.mp3",
+    "duration": 5.949,
+    "listened": true,
+    "review": "对表的解释轻快，升调后音色略中性。",
+    "needsReview": false,
+    "pitchRatio": 1.24
+  },
+  {
+    "id": "C09-006",
+    "who": "体育老师",
+    "text": "腿放下来！",
+    "path": "performance/voice/C09-006.mp3",
+    "duration": 1.205,
+    "listened": true,
+    "review": "放下来语气坚决。",
+    "needsReview": false,
+    "pitchRatio": 0.74
+  },
+  {
+    "id": "C09-008",
+    "who": "体育老师",
+    "text": "哪个班的？班主任是谁？",
+    "path": "performance/voice/C09-008.mp3",
+    "duration": 2.465,
+    "listened": true,
+    "review": "哪个近似 nèi ge，需复核。",
+    "needsReview": true,
+    "pitchRatio": 1
+  },
+  {
+    "id": "C09-045",
+    "who": "爸爸",
+    "text": "还有什么话，要我带进去的？",
+    "path": "performance/voice/C09-045.mp3",
+    "duration": 3.066,
+    "listened": true,
+    "review": "带进去前有停顿。",
+    "needsReview": false,
+    "pitchRatio": 1
+  },
+  {
+    "id": "C09-051",
+    "who": "爸爸",
+    "text": "那你想上自习还是跟我去配眼镜？",
+    "path": "performance/voice/C09-051.mp3",
+    "duration": 3.471,
+    "listened": true,
+    "review": "语气放松，配眼镜一段音色较前后略跳，需复核。",
+    "needsReview": true,
+    "pitchRatio": 0.74
+  },
+  {
+    "id": "C09-053",
+    "who": "爸爸",
+    "text": "书包都不要了？",
+    "path": "performance/voice/C09-053.mp3",
+    "duration": 1.563,
+    "listened": true,
+    "review": "书包二字之后略停再问。",
+    "needsReview": false,
+    "pitchRatio": 1
+  },
+  {
+    "id": "C10-001",
+    "who": "数学老师",
+    "text": "林远，桌子往前挪一排，跟乔宁对齐。乔宁你别动，以后坐他后头。",
+    "path": "performance/voice/C10-001.mp3",
+    "duration": 6.182,
+    "listened": true,
+    "review": "点名后解释座位。",
+    "needsReview": false,
+    "pitchRatio": 1
+  },
+  {
+    "id": "C10-003",
+    "who": "数学老师",
+    "text": "班长沈亦辰，上来把这张新表贴一下。",
+    "path": "performance/voice/C10-003.mp3",
+    "duration": 3.554,
+    "listened": true,
+    "review": "沈亦辰姓名清晰。",
+    "needsReview": false,
+    "pitchRatio": 1
+  },
+  {
+    "id": "C10-007",
+    "who": "数学老师",
+    "text": "加我一个。你请客？",
+    "path": "performance/voice/C10-007.mp3",
+    "duration": 1.985,
+    "listened": true,
+    "review": "请客尾音上扬。",
+    "needsReview": false,
+    "pitchRatio": 1
+  },
+  {
+    "id": "C10-055",
+    "who": "数学老师",
+    "text": "等一下。还有谁看见他俩是怎么闹起来的？看见了的留下来，跟我讲一下。",
+    "path": "performance/voice/C10-055.mp3",
+    "duration": 7.388,
+    "listened": true,
+    "review": "等一下叫住学生后再询问，后半留停顿。",
+    "needsReview": false,
+    "pitchRatio": 1
+  },
+  {
+    "id": "C12-042",
+    "who": "陆老师",
+    "text": "听说我的作业已经多得要写到外面来啦？",
+    "path": "performance/voice/C12-042.mp3",
+    "duration": 4.049,
+    "listened": true,
+    "review": "打趣作业多，尾音抬高。",
+    "needsReview": false,
+    "pitchRatio": 1.24
+  },
+  {
+    "id": "C12-049",
+    "who": "陆老师",
+    "text": "免作业。",
+    "path": "performance/voice/C12-049.mp3",
+    "duration": 1.244,
+    "listened": true,
+    "review": "免作业说得干脆。",
+    "needsReview": false,
+    "pitchRatio": 1.24
+  },
+  {
+    "id": "C12-051",
+    "who": "陆老师",
+    "text": "哎，哪个班的！你们班又不归我教！",
+    "path": "performance/voice/C12-051.mp3",
+    "duration": 3.402,
+    "listened": true,
+    "review": "先追问，后带笑。",
+    "needsReview": false,
+    "pitchRatio": 1.24
+  },
+  {
+    "id": "C14-040",
+    "who": "方可欣",
+    "text": "走，我们去选个歌。",
+    "path": "performance/voice/C14-040.mp3",
+    "duration": 1.954,
+    "listened": true,
+    "review": "走字后短停，轻声相邀。",
+    "needsReview": false,
+    "pitchRatio": 1
+  },
+  {
+    "id": "C15-002",
+    "who": "陆老师",
+    "text": "我的左！你们都看我！",
+    "path": "performance/voice/C15-002.mp3",
+    "duration": 2.371,
+    "listened": true,
+    "review": "强调左，接着提醒看镜头。",
+    "needsReview": false,
+    "pitchRatio": 1.24
+  }
+]

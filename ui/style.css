@@ -516,3 +516,66 @@ body { margin: 0; background: #eec398; }
 
 .truth[aria-busy="true"] {cursor:progress}
 .truth[aria-busy="true"] .cover .primary {opacity:.66}
+
+/* The cast occupies the available picture row, independently of the backdrop.
+   Give each performer a lane so the speakers never cover one another. */
+.ensemble { display: none; }
+.ensemble:not([data-count="0"]) {
+  display: block;
+  grid-area: 2 / 1;
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
+  --lane: 33.333%;
+  --side: 16.667%;
+}
+.ensemble.paired { --lane: 48%; --side: 26%; }
+.ensemble .actor {
+  position: absolute;
+  bottom: 0;
+  width: var(--lane);
+  height: min(98%, 78dvh);
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%);
+  left: 50%;
+  transition: left .32s ease, width .32s ease, filter .22s ease;
+  user-select: none;
+}
+.ensemble .actor[data-pos=left] { left: var(--side); }
+.ensemble .actor[data-pos=right] { left: calc(100% - var(--side)); }
+.ensemble[data-count="1"] .actor { width: 52%; }
+.ensemble[data-count="1"] [data-pos=center] { width: 100%; }
+.ensemble[data-count="1"] [data-pos=left] { left: 26%; }
+.ensemble[data-count="1"] [data-pos=right] { left: 74%; }
+.ensemble.viewing .actor { height: 100%; }
+.ensemble .listening { filter: brightness(.83) saturate(.82); }
+.ensemble .focused { z-index: 1; }
+.cinema.viewing ~ .veil { display: none; }
+.cinema[data-mode=memory], .ensemble[data-mode=memory] { filter: sepia(.24) saturate(.8); }
+.cinema[data-mode=memory]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, transparent 48%, #ffe8c33d);
+}
+.cinema[data-mode=chat] .backdrop { filter: brightness(.65) saturate(.75); }
+.play.received .chat .line { animation: incoming .24s ease-out; }
+@keyframes incoming {
+  0% { opacity: .2; transform: translateY(9px); }
+  55% { transform: translateY(-2px); }
+  100% { opacity: 1; transform: none; }
+}
+.setting.audio-level {
+  display: grid;
+  grid-template-columns: 4em minmax(48px, 1fr) 3em 4em;
+  padding-block: 2px;
+}
+.audio-level input { width: 100%; margin: 0; }
+@media (orientation: portrait) {
+  .ensemble:not(.viewing) .actor { width: var(--lane); }
+  .ensemble:not(.viewing)[data-count="1"] .actor { width: 52%; }
+  .ensemble:not(.viewing)[data-count="1"] [data-pos=center] { width: 100%; }
+}
+.ensemble:not(.viewing) { mask-image: linear-gradient(black 0 94%, transparent); }
+.ensemble.instant .actor { transition: none; }

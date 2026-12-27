@@ -1,41 +1,75 @@
-import {readFileSync} from 'node:fs'
+import {readFileSync,existsSync,readdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import direction from '../art-source/direction.json' with {type:'json'}
-import framing from '../art-source/framing.json' with {type:'json'}
-import manifest from '../media/art-manifest.json' with {type:'json'}
 import {inspectPng} from './art.js'
 
+const retakes = new Set([
+  'approved/C08-01','approved/C08-02','approved/C08-03','approved/confession','approved/quiet',
+  'classmates/window','classmates/game','classmates/rock','classmates/chin','classmates/phone','classmates/support',
+  'extra/shopping','extra/track','extra/rain','meals/arrival','meals/talk','meals/after',
+  'graduation/group','graduation/pair','graduation/request','endings/e1','endings/e2'
+])
+const code=(scene,n)=>scene+'-'+String(n).padStart(3,'0')
+function sourceFor(key) {
+  if(key==='approved/C08-02') return 'performance/actors/short-reference.png'
+  if(retakes.has(key)) return 'performance/retake/'+key+'.png'
+  if(key.startsWith('cg/') || key.startsWith('actors/')) return 'performance/'+key+'.png'
+  return 'art-source/'+key+'.png'
+}
+
 export function stageArt(scenes) {
-  const assets=new Map()
-  const active=[]
-  function asset(name) {
-    if(!assets.has(name)) {
-      assert.match(name,/^[\w-]+\/[\w-]+$/)
-      const source='art-source/'+name+'.png'
-      const info=inspectPng(readFileSync(source))
-      const portrait=name.startsWith('portraits/')
+  const assets=new Map(),active=[],sound=new Map(),dialogue=[]
+  function asset(key) {
+    if (!assets.has(key)) {
+      assert.match(key,/^[\w-]+\/[\w-]+(?:\/[\w-]+)?$/)
+      const source=sourceFor(key)
+      assert.ok(existsSync(source),'未交付 '+source)
+      const bytes=readFileSync(source)
+      const info=inspectPng(bytes)
+      const portrait=key.startsWith('actors/')
       const ratio=info.width/info.height
-      assert.ok(portrait ? ratio<1 : Math.abs(ratio-16/9)<0.08,source)
-      assets.set(name,{source,file:'media/cel/'+name+'.png',portrait,...info})
+      assert.ok(portrait?ratio<=1.05 && bytes[25]===6:Math.abs(ratio-16/9)<.1,source+' 画幅或透明度')
+      const file='media/cel/'+(portrait?key.replace(/^(actors\/\w+)\//,'$1-'):key)+'.png'
+      assets.set(key,{key,source,file,portrait,...info})
     }
-    return './'+assets.get(name).file
+    return './'+assets.get(key).file
   }
-  for(const shot of manifest.shots) {
-    const {id,scene,when}=shot
-    const timeline=direction[scene]
-    assert.equal(timeline[0][0],0)
-    for(let i=shot.from;i<=shot.to;i++) {
-      const line=scenes[scene].lines[i]
-      assert.ok(shot.dialogue.some(d=>d.line===i && d.text===line.text),id+' stale')
-      const marker=timeline.findLast(([from])=>from<=i)
-      let [,name,actor]=marker
-      if(scene==='C13' && shot.bg==='messages') name='objects/messages'
-      const path=asset(name)
-      const sprite=actor?asset('portraits/'+actor):undefined
-      const previous=active.at(-1)
-      if(previous?.id===id && previous.path===path && previous.sprite===sprite)previous.to=i
-      else active.push({id,scene,from:i,to:i,when,path,sprite,focus:framing[name]})
-    }
+  function audio(type,name) {
+    const source='performance/'+type+'/'+name+'.mp3'
+    assert.ok(existsSync(source),source)
+    const path='media/'+type+'/'+name+'.mp3'
+    sound.set(path,source)
+    return './'+path
   }
-  return {active,assets:[...assets.values()]}
+  const boards=Object.assign({},...[1,2,3].map(y=>JSON.parse(readFileSync('performance/boards/y'+y+'.json','utf8'))))
+  for(const [scene,{lines}] of Object.entries(scenes)) {
+    const list=boards[scene]
+    assert.equal(list?.length,lines.length,scene)
+    lines.forEach((line,i)=>{
+      const {variants=[],...base}=list[i]
+      const key=code(scene,i)
+      const who=line.who || base.spoken
+      const recording=existsSync('performance/voice/'+key+'.mp3')
+      if(who) dialogue.push({id:key,who,text:base.say || line.text,available:recording})
+      assert.ok(!recording||who,'语音不对应 '+key)
+      for(const [j,v] of [...variants,{}].entries()){
+        const {when,...overrides}=v
+        const shot={...base,...overrides}
+        const id=key+(when?'-v'+j:'')
+        assert.ok(shot.action && shot.bg && Array.isArray(shot.cast),id)
+        const actors=shot.cast.map(item=>{
+          const [id,mood,outfit,pos]=item.split(':')
+          return {id,mood,outfit,pos,focus:id===shot.focus,src:asset('actors/'+id+'/'+outfit+'-'+mood)}
+        })
+        const path=asset(shot.bg)
+        if(recording)shot.voice=audio('voice',key)
+        if(!shot.sfx && line.sfx)shot.sfx=line.sfx
+        active.push({id,scene,from:i,to:i,when:{...line.when,...when},path,actors,shot})
+      }
+    })
+  }
+  for(let i=1;i<=10;i++)audio('music',String(i).padStart(2,'0'))
+  for(const id of 'room yard dorm street restaurant rain night door crack message plate page chair click'.split(' '))audio('audio',id)
+  const recordings=readdirSync('performance/voice').filter(f=>f.endsWith('.mp3'))
+  assert.equal(dialogue.filter(d=>d.available).length,recordings.length,'游离配音')
+  return {active,assets:[...assets.values()],sound:Object.fromEntries(sound),dialogue}
 }

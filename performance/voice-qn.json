@@ -1,0 +1,584 @@
+{
+  "who": "乔宁",
+  "status": "blocked",
+  "reason": "Sound 的内容政策阻止了保存该声线。",
+  "files": [],
+  "pending": [
+    {
+      "expectedFile": "C07-005.mp3",
+      "text": "让哈子，让哈子！我要靠里！",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C07-009.mp3",
+      "text": "不让就翻窗户呗。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C07-012.mp3",
+      "text": "把你那两只耳朵折进去，差不多。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C07-017.mp3",
+      "text": "你桌肚里有个钩子，借我挂下壶？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C07-019.mp3",
+      "text": "明早给你带个烧卖。就一个啊。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C07-022.mp3",
+      "text": "那是我的！留一口！",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C07-043.mp3",
+      "text": "真心话大冒险，来不来？输了选一样。猜拳！",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C07-045.mp3",
+      "text": "成交。也不许叫我翻后门上那个窗户。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C07-048.mp3",
+      "text": "你没发现他每节课都问上回最后一题？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C07-054.mp3",
+      "text": "我出布！你还真出石头啊。来，大冒险，帮我把图画完。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C07-058.mp3",
+      "text": "好。下次你想玩，你来叫我。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-011.mp3",
+      "text": "来一局？风把袋子吹跑就收摊。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-014.mp3",
+      "text": "今天别又问我早上吃的么事。我过个早，还得天天给你报菜单？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-018.mp3",
+      "text": "你睡觉的时候，晓不晓得你打呼噜？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-020.mp3",
+      "text": "不光我知道。前面两排全知道。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-023.mp3",
+      "text": "因为我后面那个男的一直踩我鞋。走最后一个舒服。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-025.mp3",
+      "text": "行。你对着玻璃说。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-031.mp3",
+      "text": "喂，回神了。看清楚，石头赢剪刀。选吧？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-034.mp3",
+      "text": "你有没有喜欢的人？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-041.mp3",
+      "text": "我问的是有没有。你急着往后头添两个字干嘛？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-044.mp3",
+      "text": "我猜啊，你想赖账。罚你一次大冒险。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-046.mp3",
+      "text": "下回跑操，离我一米远。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-051.mp3",
+      "text": "……让我想想，行吗？我现在还不知道怎么答你。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-053.mp3",
+      "text": "明天还是朋友，还是坐这儿。你别给我换位置啊。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C08-057.mp3",
+      "text": "不知道，刚还在。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C09-029.mp3",
+      "text": "让开一下！",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C09-032.mp3",
+      "text": "我又不在你们队里。再说了，在你们队里就不能讲话？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C09-033.mp3",
+      "text": "他说不去，你们都听见了吧？我听见两次了。让他上来。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C09-035.mp3",
+      "text": "他请了值班老师，你们让条路啊。老师，这边！",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C09-038.mp3",
+      "text": "看得清吗？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C09-040.mp3",
+      "text": "那你念一句。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C09-042.mp3",
+      "text": "以后要我帮忙就喊一声。上回你在楼下喊周子轩吃饭，整层楼都听得见。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-010.mp3",
+      "text": "喂，前面的同学。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-012.mp3",
+      "text": "以前一伸手就能递给你。现在还得请您老人家回个头。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-018.mp3",
+      "text": "老师好。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-022.mp3",
+      "text": "你怎么连这个都学？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-025.mp3",
+      "text": "这就是我说的那种笔，写错了能擦掉。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-027.mp3",
+      "text": "那正好，老师，作业写了，晒没了。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-030.mp3",
+      "text": "你觉得呢？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-032.mp3",
+      "text": "哎呀，人家私下问我的。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-035.mp3",
+      "text": "你上回不是说没有喜欢的人吗，怎么还分跟谁说？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-037.mp3",
+      "text": "那你跟你那个「有，不说」说过晚安没有？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-039.mp3",
+      "text": "你慢慢猜。上回你叫我猜，我到现在也没猜出来。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-041.mp3",
+      "text": "你说喜欢我那回，我记着呢。今天出来，我就想跟你逛逛街，像平常一样。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-043.mp3",
+      "text": "听出来了。隔壁卖酸梅汤的都没你酸。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C10-045.mp3",
+      "text": "我觉得，困了就去睡。第二天起来还可以说早啊。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C11-046.mp3",
+      "text": "隔那么远干嘛？过来，给我拿着。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C11-049.mp3",
+      "text": "来啊。你要来给我送烧卖？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C11-051.mp3",
+      "text": "记得垫片油饼。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C12-022.mp3",
+      "text": "这意见还交不交？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C12-026.mp3",
+      "text": "哟，这么鼓！你把家也背来了？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C12-028.mp3",
+      "text": "我准备把你那条意见交上去。来，自己签名。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C12-036.mp3",
+      "text": "陆老师把今天的作业写到走廊里了。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C12-038.mp3",
+      "text": "走廊那块小黑板上就一行，三个字，免作业。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C12-044.mp3",
+      "text": "哎，我踩着你鞋带了！这么亮的黄，我怎么就没看见呢？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C12-047.mp3",
+      "text": "你还是先担心你签的名吧。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-009.mp3",
+      "text": "真的啊！",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-010.mp3",
+      "text": "我正端着一碗藕汤。你早两分钟发，我就少盛一点。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-011.mp3",
+      "text": "几个人？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-016.mp3",
+      "text": "谢谢！你是今天第一个把我名字打对的。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-018.mp3",
+      "text": "他们全都叫我乔老板。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-020.mp3",
+      "text": "你看，两个灯罩，底下就咱俩。一人一个！",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-022.mp3",
+      "text": "分好了免得你抢。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-026.mp3",
+      "text": "还行。你要采访它啊？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-031.mp3",
+      "text": "排骨，藕，炸藕夹。猜下一个。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-033.mp3",
+      "text": "好家伙，你在我家厨房？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-045.mp3",
+      "text": "林远？你刚刚是不是有话要讲？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-050.mp3",
+      "text": "我也蛮开心。尤其是今天，有人请客。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-053.mp3",
+      "text": "听着怎么像毕业留言？我还得再上一个学期呢。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-061.mp3",
+      "text": "今天这样，我蛮开心的。可往后咱俩要不要在一起，我还想再想想。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-062.mp3",
+      "text": "我想约你的时候，我自己会开口。你别让别人来替你问，行吗？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-066.mp3",
+      "text": "好。今天这顿，谢谢你请我。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C13-069.mp3",
+      "text": "好，那你照顾好自己。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C15-017.mp3",
+      "text": "行啊。眼镜往上推一点，刚才那张都遮着眼睛了。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "C15-023.mp3",
+      "text": "好。就是别老发一句“在吗”就没下文。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E1-001.mp3",
+      "text": "你把咱俩那张照片给我发原图啊。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E1-003.mp3",
+      "text": "你发的是小图，一放大，你的眼镜跟两张麻将牌一样。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E1-005.mp3",
+      "text": "全班那张照片，你看清后排那个踮脚的是谁没？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E1-022.mp3",
+      "text": "真心话还是大冒险？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E1-025.mp3",
+      "text": "你有没有喜欢的人？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E2-001.mp3",
+      "text": "我想继续训练。开学以后我不一定天天有空，也不想每天都跟你报一遍去了哪儿。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E2-002.mp3",
+      "text": "你要是生气，能不能直接说？别发个句号，让我猜一晚上。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E2-006.mp3",
+      "text": "明天下午来江边吗？说好我想见你的时候，我来约你。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E2-008.mp3",
+      "text": "你手里怎么还捏着两根签子？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E2-011.mp3",
+      "text": "林远，我想跟你交往。你呢？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E2-013.mp3",
+      "text": "那就说好了。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E3-007.mp3",
+      "text": "在我这里。你别说，还真像颗蒜。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E3-009.mp3",
+      "text": "带上我，明早一起去吃热干面？",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E3-011.mp3",
+      "text": "明天见。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E4-001.mp3",
+      "text": "教室里你说喜欢我。后来我说，先像朋友那样一起逛逛。我想了好久，还是想把话说清楚。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E4-002.mp3",
+      "text": "吃牛排那天，你跟我谈的事，我后来认真想了。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E4-003.mp3",
+      "text": "我把生日那天咱们发的消息又读了一遍。有几句话我想跟你讲清楚。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E4-005.mp3",
+      "text": "我喜欢跟你玩，跟你说话也很开心。可是我不想跟你谈恋爱。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E4-006.mp3",
+      "text": "以后别再等我改主意了。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E4-010.mp3",
+      "text": "说好了还联系。等你想跟我聊别的了，再找我也行。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    },
+    {
+      "expectedFile": "E5-016.mp3",
+      "text": "你够了，都毕业了还吓我。",
+      "who": "乔宁",
+      "review": "未生成，未试听"
+    }
+  ]
+}

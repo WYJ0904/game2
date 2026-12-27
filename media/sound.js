@@ -1,6 +1,5 @@
 // After the Bell • one finite source per cue, generated only after user input.
 let context
-const silent = () => {}
 const rate = 22050
 const lengths = { bell: 2.1, desk: .8, glasses: 1.25, shutter: .31, steps: 2.1, tap: .14, crowd: 3, rain: 3.8 }
 
@@ -81,160 +80,171 @@ function synthesize(id, samples) {
   }
 }
 
-// Session cache is bounded to two local tracks. Cues share one AudioContext.
-const tracks = new Map()
-const layers = new Set()
-const effects = new Set()
-let current
-
-function unlock() {
-  const Audio = globalThis.AudioContext || globalThis.webkitAudioContext
-  if (!Audio) return false
-  if (!context || context.state === 'closed') context = new Audio()
-  if (context.state === 'suspended') context.resume().catch(mute)
-  return true
-}
-
-function mute() {
-  for (const stop of effects) stop()
-  for (const layer of layers) layer.stop(true)
-}
-
-export function play(id, volume) {
-  if (volume === 0) mute()
-  if (!Number.isFinite(volume) || volume <= 0 || !Object.hasOwn(lengths, id)) return silent
-  let source
-  function release() {
-    if (!source) return
-    source.onended = null
-    source.disconnect()
-    source = null
-    effects.delete(stop)
+// Four independent buses share one master. Slow decodes cannot restart an old cue.
+export function createMixer() {
+  let master,duck,settings,unlocked=false,visible=true,turn=0,voice=null
+  const bus={},loops={},cache=new Map(),activeEffects=new Set(),tails=new Set()
+  function ramp(node,value,seconds=.06){
+    const now=context.currentTime
+    const old=node.gain.value
+    node.gain.cancelScheduledValues(now)
+    node.gain.setValueAtTime(old,now)
+    node.gain.linearRampToValueAtTime(value,now+seconds)
   }
-  function stop() {
-    if (source) source.stop()
-    release()
-  }
-  try {
-    if (!unlock()) return silent
-    const buffer = context.createBuffer(1, Math.ceil(rate * lengths[id]), rate)
-    const data = buffer.getChannelData(0)
-    synthesize(id, data)
-    // Keep the short mechanical sounds level with the bell.
-    const gain = Math.min(1, volume) * ({shutter:.63, desk:.82, tap:.84, steps:.86}[id] ?? 1)
-    for (let i = 0; i < data.length; i++) data[i] *= gain
-    source = context.createBufferSource()
-    source.buffer = buffer
-    source.connect(context.destination)
-    source.onended = release
-    source.start()
-    effects.add(stop)
-    return stop
-  } catch {
-    release()
-    return silent
-  }
-}
-
-function loadTrack(file) {
-  if (!tracks.has(file)) {
-    // One request per file, even if the player changes scenes during decoding.
-    const result = fetch(new URL(file, import.meta.url),{priority:'low'})
-      .then(response => {
-        if (!response.ok) throw Error('Audio unavailable')
-        return response.arrayBuffer()
-      })
-      .then(data => context.decodeAudioData(data))
-      .catch(() => null)
-    tracks.set(file, result)
-  }
-  return tracks.get(file)
-}
-
-function layerFor(file, level, cutoff, offset) {
-  const bus = context.createGain()
-  const filter = context.createBiquadFilter()
-  filter.type = 'lowpass'
-  filter.frequency.value = cutoff
-  filter.Q.value = -.5
-  filter.connect(bus)
-  bus.connect(context.destination)
-  let source, retiring = false
-  const layer = {stop}
-  layers.add(layer)
-  function release() {
-    if (!layers.delete(layer)) return
-    if (source) {
-      source.onended = null
-      source.disconnect()
-      source = null
-    }
-    filter.disconnect()
-    bus.disconnect()
-  }
-  function stop(immediate = false) {
-    if (!layers.has(layer)) return
-    if (immediate || !source || context.state !== 'running') {
-      source?.stop()
-      release()
-    } else if (!retiring) {
-      retiring = true
-      const now = context.currentTime
-      const volume = bus.gain.value
-      bus.gain.cancelScheduledValues(now)
-      bus.gain.setValueAtTime(volume, now)
-      bus.gain.linearRampToValueAtTime(0, now + .36)
-      source.stop(now + .38)
-    }
-  }
-  loadTrack(file).then(buffer => {
-    if (!buffer || !layers.has(layer)) return release()
-    source = context.createBufferSource()
-    source.buffer = buffer
-    source.loop = true
-    source.connect(filter)
-    source.onended = release
-    const now = context.currentTime
-    bus.gain.setValueAtTime(0, now)
-    bus.gain.linearRampToValueAtTime(level, now + .55)
-    source.start(now, offset % buffer.duration)
-  }).catch(release)
-  return layer
-}
-
-export function ambience(scene, bg, volume) {
-  current?.()
-  if (!Number.isFinite(volume) || volume <= 0) {
-    mute()
-    return silent
-  }
-  // Rapid reading retains at most one fading layer and one incoming layer.
-  while (layers.size > 1) layers.values().next().value.stop(true)
-  const music = scene === 'P00' || ['E2','E3','E5'].includes(scene) && bg !== 'reality'
-  const outdoor = ['street','yard','window','corridor'].includes(bg)
-  const hushed = ['messages','reality','empty','dorm','hospital'].includes(bg)
-  // Leave the final memory answer and the exit dialogue completely dry.
-  if ((scene === 'E1' && ['desks','reality'].includes(bg)) || scene === 'E7') {
-    mute()
-    return silent
-  }
-  try {
-    if (!unlock()) return silent
-    const level = Math.min(volume, 1) * (music ? .54 : outdoor ? .49 : hushed ? .17 : .31)
-    const layer = music
-      ? layerFor('after-the-bell.mp3', level, 14500, 0)
-      : layerFor('open-window.mp3', level, outdoor ? 14500 : hushed ? 630 : 3050, context.currentTime)
-    function stop(immediate = false) {
-      if (current === stop) {
-        current = null
-        if (immediate) return mute()
+  function init(){
+    if(!unlocked || !visible || settings.muted || !settings.volume)return false
+    if(!context){
+      const Audio=globalThis.AudioContext || globalThis.webkitAudioContext
+      if(!Audio)return false
+      context=new Audio()
+      master=context.createGain()
+      master.connect(context.destination)
+      duck=context.createGain()
+      duck.connect(master)
+      for(const key of ['music','ambient','voice','sfx']){
+        bus[key]=context.createGain()
+        bus[key].connect(key==='music'?duck:master)
       }
-      layer.stop(immediate)
+      applyLevels()
     }
-    current = stop
-    return stop
-  } catch {
-    mute()
-    return silent
+    if(context.state==='suspended')context.resume().catch(()=>stopAll())
+    return true
   }
+  function applyLevels(){
+    if(!master)return
+    ramp(master,settings.muted?0:settings.volume,.025)
+    ramp(bus.music,settings.musicVolume*.68)
+    ramp(bus.ambient,settings.ambientVolume*.52)
+    ramp(bus.voice,settings.voiceVolume)
+    ramp(bus.sfx,settings.sfxVolume*.76)
+  }
+  function buffer(path){
+    if(cache.has(path)){
+      const hit=cache.get(path)
+      cache.delete(path);cache.set(path,hit)
+      return hit
+    }
+    const p=fetch(new URL(path,import.meta.url),{priority:path.startsWith('voice/')?'high':'low'})
+      .then(r=>{if(!r.ok)throw Error(path);return r.arrayBuffer()})
+      .then(bytes=>context.decodeAudioData(bytes))
+      .catch(()=>null)
+    cache.set(path,p)
+    // Long tracks are streamed through the decoder one at a time. Active nodes own their buffers.
+    if(cache.size>8)cache.delete(cache.keys().next().value)
+    return p
+  }
+  function endSource(source) {
+    source.onended=null
+    source.stop()
+    source.disconnect()
+  }
+  function retire(entry,immediate){
+    if(!entry?.source)return
+    const {source,gain}=entry
+    const release=()=>{source.disconnect();gain.disconnect();tails.delete(entry)}
+    if(immediate){endSource(source);release();return}
+    tails.add(entry)
+    source.onended=release
+    ramp(gain,0,.55)
+    source.stop(context.currentTime+.57)
+    if(tails.size>2)retire(tails.values().next().value,true)
+  }
+  async function loop(key,path){
+    if(loops[key]?.path===path)return
+    const old=loops[key]
+    const entry=loops[key]={path}
+    retire(old,false)
+    if(!path)return
+    const data=await buffer(path)
+    if(!data || loops[key]!==entry || !visible)return
+    const gain=entry.gain=context.createGain()
+    const source=entry.source=context.createBufferSource()
+    source.buffer=data
+    source.loop=true
+    source.connect(gain)
+    gain.connect(bus[key])
+    gain.gain.value=0
+    ramp(gain,1,.7)
+    source.start()
+  }
+  function stopVoice(){
+    if(!voice)return
+    const prior=voice
+    voice=null
+    if(prior.source)endSource(prior.source)
+    if(duck)ramp(duck,1,.28)
+    document.documentElement.dataset.voice='idle'
+    prior.resolve()
+  }
+  function stopLine(){
+    turn++
+    stopVoice()
+    for(const fx of activeEffects)endSource(fx)
+    activeEffects.clear()
+  }
+  function stopAll(){
+    stopLine()
+    for(const key of ['music','ambient']){
+      retire(loops[key],true)
+      delete loops[key]
+    }
+    for(const item of tails)retire(item,true)
+  }
+  async function effect(id,token){
+    if(!id || id==='none'|| !settings.sfxVolume)return
+    let data
+    if(Object.hasOwn(lengths,id)){
+      data=context.createBuffer(1,Math.ceil(rate*lengths[id]),rate)
+      synthesize(id,data.getChannelData(0))
+    }else data=await buffer('audio/'+id+'.mp3')
+    if(!data || token!==turn)return
+    const source=context.createBufferSource()
+    source.buffer=data
+    source.connect(bus.sfx)
+    activeEffects.add(source)
+    source.onended=()=>{source.disconnect();activeEffects.delete(source)}
+    source.start()
+  }
+  function update(next,shot,allow=false){
+    settings=next
+    unlocked ||= allow
+    applyLevels()
+    if(!init()){stopAll();return}
+    if(!settings.voiceVolume)stopVoice()
+    loop('music',shot.music==='00'||!settings.musicVolume?null:'music/'+shot.music+'.mp3')
+    loop('ambient',shot.ambient==='none'||!settings.ambientVolume?null:'audio/'+shot.ambient+'.mp3')
+  }
+  function line(shot,restored,warning){
+    stopLine()
+    const token=turn
+    let begun=false
+    if(!restored && !warning && init())effect(shot.sfx,token)
+    const canSpeak=shot.voice && !restored && init() && settings.voiceVolume
+    const voiceDone=canSpeak?new Promise(resolve=>{
+      voice={resolve}
+      document.documentElement.dataset.voice='pending'
+    }):Promise.resolve()
+    const textReady=async ({fast}={})=>{
+      if(begun || turn!==token)return
+      begun=true
+      if(fast || !init())return stopVoice()
+      if(warning && !restored)effect(shot.sfx,token)
+      const job=voice
+      if(!job || !canSpeak)return
+      const data=await buffer(shot.voice.replace(/^\.\/media\//,''))
+      if(voice!==job || turn!==token)return
+      if(!data || context.state!=='running')return stopVoice()
+      ramp(duck,.33,.08)
+      const src=job.source=context.createBufferSource()
+      src.buffer=data
+      src.connect(bus.voice)
+      src.onended=()=>{if(voice===job)stopVoice()}
+      document.documentElement.dataset.voice='speaking'
+      src.start()
+    }
+    return {voiceDone,textReady,stopVoice}
+  }
+  function suspend(){ visible=false;stopAll() }
+  function resume(){ visible=true }
+  return {update,line,stopAll,suspend,resume}
 }

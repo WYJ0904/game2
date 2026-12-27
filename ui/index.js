@@ -100,11 +100,11 @@ function stage(main, v, state) {
     wrap.append(el('p', 'speaker', '内容提醒'), el('p', '', line.warning), nav)
   } else {
     if (line.warning) wrap.append(button('skipWarning', '跳过本段', null, 'skip'))
-    const chatting = v.bg.endsWith('/messages.svg') && line.who && !line.warning && !choices.length
+    const chatting = (v.shot ? v.shot.mode === 'chat' : v.bg.endsWith('/messages.svg')) && line.who && !line.warning && !choices.length
     if (chatting) {
       wrap.classList.add('chat')
       const past = v.history.at(-1)
-      if (past?.who && past.scene === v.scene.id && !line.bg) {
+      if (past?.who && past.scene === v.scene.id && (v.shot ? past.mode === 'chat' : !line.bg)) {
         const prev = el('div', 'previous')
         prev.append(el('small', '', past.who), el('p', '', past.text))
         if (past.who === '林远') prev.classList.add('mine')
@@ -192,16 +192,24 @@ function historyList(body, v) {
 }
 
 function settings(body, s) {
-  const sound = el('div', 'setting')
-  const slider = el('input')
-  slider.type = 'range'
-  slider.min = 0
-  slider.max = 100
-  slider.value = Math.round(s.volume * 100)
-  slider.setAttribute('aria-label', '音量')
-  const level = el('output', '', slider.value + '%')
-  slider.oninput = () => { level.textContent = slider.value + '%' }
-  sound.append(el('span', '', '音量'), slider, level, toggle('muted', '静音', s.muted))
+  for (const [name, label] of [
+    ['volume', '总音量'], ['musicVolume', '音乐'], ['voiceVolume', '语音'],
+    ['ambientVolume', '环境声'], ['sfxVolume', '音效'],
+  ]) {
+    const sound = el('div', 'setting audio-level')
+    const slider = el('input')
+    slider.type = 'range'
+    slider.name = name
+    slider.min = 0
+    slider.max = 100
+    slider.value = Math.round((s[name] ?? 1) * 100)
+    slider.setAttribute('aria-label', label)
+    const level = el('output', '', slider.value + '%')
+    slider.oninput = () => { level.textContent = slider.value + '%' }
+    sound.append(el('span', '', label), slider, level)
+    if (name === 'volume') sound.append(toggle('muted', '静音', s.muted))
+    body.append(sound)
+  }
   const speed = el('div', 'setting')
   speed.append(el('span', '', '文字速度'))
   for (const [value, label] of [[0.5, '慢'], [1, '中'], [2, '快'], [0, '瞬显']]) {
@@ -209,7 +217,7 @@ function settings(body, s) {
   }
   const hints = el('div', 'setting')
   hints.append(el('span', '', '沿记忆走'), toggle('hints', s.hints ? '已开启' : '已关闭', s.hints))
-  body.append(sound, speed, hints, el('p', 'hint', '开启后会标出记忆中的选项，仍可自由选择。'),
+  body.append(speed, hints, el('p', 'hint', '开启后会标出记忆中的选项，仍可自由选择。'),
     el('p', 'hint keys', '空格或回车推进，数字键选择，H 隐藏或恢复界面，Esc 打开或关闭设置。'))
 }
 
@@ -280,39 +288,46 @@ function panel(dialog, v, state) {
 }
 
 function timing(main, v, state, act) {
-  if (state.hidden || state.blocked || state.menu || document.hidden || v.screen !== 'play') return
+  if (state.hidden || state.menu || document.hidden || v.screen !== 'play') return
   const text = main.querySelector('.line')
+  if (!text) return // A content warning must be accepted before speaking.
   const chars = Array.from(v.line.text || ' ')
   const fast = state.mode === 'fast'
+  const { signal } = state.events
   const finish = () => {
     text.textContent = v.line.text
     text.style.minHeight = ''
     text.removeAttribute('aria-busy')
     main.classList.remove('typing')
-    state.shown = true
     state.finish = null
-    if (state.mode) {
-      state.timer = setTimeout(() => act('next'), fast ? 150 : 1400 + chars.length * 88)
+    state.shown = true
+    if (!state.ready) {
+      state.ready = true
+      v.textReady?.({ fast })
     }
+    if (!state.mode || state.blocked) return
+    state.timer = setTimeout(async () => {
+      if (!fast) await v.voiceDone
+      if (!signal.aborted && !document.hidden) act('next')
+    }, fast ? 150 : 1400 + chars.length * 88)
   }
-  if (fast || state.shown || !v.settings.speed || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    finish()
-    return
-  }
-  // Reserve only the height this particular line needs while it types.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (fast || state.shown || state.blocked || reduced || v.restored) return finish()
+  const pause = v.shot?.pause ?? (v.scene.id === 'C08' && v.scene.lineIndex === 34 ? 540 : 0)
   text.style.minHeight = text.getBoundingClientRect().height + 'px'
   main.classList.add('typing')
   text.setAttribute('aria-busy', 'true')
   let count = 0
   const write = () => {
+    if (!v.settings.speed) return finish()
     text.textContent = chars.slice(0, ++count).join('')
     if (count >= chars.length) finish()
     else state.timer = setTimeout(write, 38 / v.settings.speed)
   }
   state.finish = () => { clearTimeout(state.timer); finish() }
-  if (v.scene.id === 'C08' && v.scene.lineIndex === 34) {
+  if (pause) {
     text.textContent = ''
-    state.timer = setTimeout(write, 540)
+    state.timer = setTimeout(write, pause)
   } else write()
 }
 
@@ -351,11 +366,66 @@ function shot(v) {
   }
 }
 
+// One image per performer. Keep its DOM identity across adjacent lines so
+// listening, changing expression and changing clothes don't cause a re-entry.
+function cast(state, v, animate) {
+  const { ensemble } = state
+  const actors = v.screen === 'play' ? (v.actors || []) : []
+  const focus = actors.find(a => a.focus || a.id === v.shot?.focus)?.id
+  ensemble.dataset.count = actors.length
+  ensemble.classList.toggle('instant', !animate)
+  ensemble.classList.toggle('paired', actors.length === 2 && !actors.some(a => a.pos === 'center'))
+  ensemble.classList.toggle('viewing', state.hidden)
+  const current = new Map([...ensemble.children].map(node => [node.dataset.id, node]))
+  for (const actor of actors) {
+    let node = current.get(actor.id)
+    const entering = !node || node.classList.contains('leaving')
+    if (!node) {
+      node = el('img', 'actor')
+      node.alt = ''
+      node.draggable = false
+      node.dataset.id = actor.id
+      ensemble.append(node)
+    }
+    current.delete(actor.id)
+    node.classList.remove('leaving')
+    node.classList.toggle('focused', actor.id === focus)
+    node.classList.toggle('listening', !!focus && actor.id !== focus)
+    node.dataset.focus = String(actor.id === focus)
+    node.dataset.pos = actor.pos
+    node.dataset.mood = actor.mood
+    node.dataset.outfit = actor.outfit
+    if (node.getAttribute('src') !== actor.src) node.src = actor.src
+    if (entering) {
+      node.getAnimations().forEach(a => a.cancel())
+      if (animate) {
+        const start = actor.pos === 'left' ? '-7% 0' : actor.pos === 'right' ? '7% 0' : '0 3%'
+        node.animate({ opacity: [0, 1], translate: [start, '0 0'] }, { duration: 280, easing: 'ease-out' })
+      }
+    }
+  }
+  for (const node of current.values()) {
+    if (!animate || !actors.length || actors.some(a => a.pos === node.dataset.pos)) {
+      node.remove()
+    } else if (!node.classList.contains('leaving')) {
+      node.classList.add('leaving')
+      const exit = node.animate({ opacity: [1, 0] }, { duration: 170, fill: 'forwards' })
+      exit.onfinish = () => { if (node.classList.contains('leaving')) node.remove() }
+    }
+  }
+}
+
 function project(state, v, changed) {
   const { cinema, photo } = state
   const cue = shot(v)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const animate = !reduced && state.mode !== 'fast'
+  const animate = !reduced && !v.restored && !state.hidden && state.mode !== 'fast'
+  const transition = v.shot?.transition
+  const mode = v.screen === 'play' ? v.shot?.mode : ''
+  cinema.dataset.mode = mode || ''
+  state.ensemble.dataset.mode = mode || ''
+  cast(state, v, animate && transition !== 'cut')
+  if (changed) state.veil.getAnimations().forEach(a => a.cancel())
   if (photo.getAttribute('src') !== cue.src) {
     // Keep one outgoing frame until the next has decoded. A rapid second
     // cut invalidates the pending decode without accumulating layers.
@@ -377,10 +447,10 @@ function project(state, v, changed) {
     if (!old?.naturalWidth) old?.remove()
     else next.decode().then(() => {
       if (next !== state.photo || !old.isConnected) return
-      if (!animate || state.hidden) return old.remove()
+      if (!animate || state.hidden || transition === 'cut') return old.remove()
       const exit = old.classList.contains('portrait') && !cue.phone
       const fade = old.animate({ opacity: [1, 0], translate: ['0 0', exit ? '2% 0' : '0 0'] },
-        { duration: cue.leave ? 760 : cue.freeze ? 130 : 390, easing: 'ease-out', fill: 'forwards' })
+        { duration: cue.leave ? 760 : cue.freeze ? 130 : transition === 'dissolve' ? 640 : 390, easing: 'ease-out', fill: 'forwards' })
       fade.onfinish = () => old.remove()
     }, () => {
       // Rapid cuts may cancel an in-flight decode. Keep the last good frame on failure.
@@ -393,7 +463,7 @@ function project(state, v, changed) {
   }
   const frame = state.photo
   frame.dataset.asset = v.frame?.id || ''
-  const focus = v.frame?.focus
+  const focus = mode ? null : v.frame?.focus
   frame.classList.toggle('reframed', !!focus)
   if (focus) {
     const [left,right] = focus
@@ -401,7 +471,7 @@ function project(state, v, changed) {
     frame.style.setProperty('--cut-left', (100*left / (1-right+left))+'%')
   }
   cinema.classList.toggle('cel', !!v.frame)
-  const sprite = v.screen==='play' && v.frame?.sprite
+  const sprite = !v.actors && !v.shot && v.screen==='play' && v.frame?.sprite
   if (sprite !== state.spritePath) {
     state.actor?.remove()
     state.spritePath=sprite
@@ -409,11 +479,12 @@ function project(state, v, changed) {
       const actor=el('img','actor')
       actor.alt=''
       actor.src=sprite
-      cinema.insertBefore(actor,state.veil)
+      cinema.append(actor)
       state.actor=actor
     }
   }
-  const protect = cue.protect && v.screen === 'play'
+  const protect = mode ? mode === 'cg' || mode === 'insert' || (mode === 'memory' && !v.actors?.length)
+    : cue.protect && v.screen === 'play'
   if (protect) {
     if (state.matte.getAttribute('src') !== cue.src) state.matte.src = cue.src
     if (cinema.firstChild !== state.matte) cinema.prepend(state.matte)
@@ -424,12 +495,19 @@ function project(state, v, changed) {
   frame.classList.toggle('print', cue.photo)
   frame.classList.toggle('blurred', !!cue.blur)
   frame.dataset.tone = cue.tone
-  frame.dataset.angle = cue.angle
+  frame.dataset.angle = mode ? '' : cue.angle
   if (state.hidden) {
+    state.ensemble.getAnimations({ subtree: true }).forEach(a => a.finish())
     cinema.getAnimations({ subtree: true }).forEach(a => a.finish())
     return
   }
   if (!changed || !animate || v.screen !== 'play') return
+  if (transition === 'black' || transition === 'fade') {
+    state.veil.style.background = transition === 'black' ? '#030509' : '#172437'
+    state.veil.animate({opacity: [transition === 'black' ? 1 : .62, 0]}, {duration: 480, easing:'ease-in'})
+    return
+  }
+  if (transition === 'cut') return
   if (cue.phone && !state.wasPhone) {
     frame.animate([{ translate: '3% 0' }, { translate: '0 0' }], { duration: 720, easing: 'ease-out' })
   }
@@ -448,14 +526,15 @@ function init(root) {
   const photo = el('img', 'backdrop')
   const matte = el('img', 'matte')
   matte.alt = ''
-  cinema.append(photo, veil)
+  const ensemble = el('div', 'ensemble')
+  cinema.append(photo)
   const main = el('div')
   const dialog = el('dialog', 'notebook')
   const notice = el('div', 'notice')
   notice.setAttribute('role', 'status')
   root.classList.add('truth')
-  root.replaceChildren(cinema, main, dialog, notice)
-  const state = { cinema, matte, veil, photo, main, dialog, notice, mode: '', menu: '', accepted: '' }
+  root.replaceChildren(cinema, ensemble, veil, main, dialog, notice)
+  const state = { cinema, ensemble, matte, veil, photo, main, dialog, notice, mode: '', menu: '', accepted: '' }
   instances.set(root, state)
   return state
 }
@@ -478,6 +557,7 @@ export function render(root, v, act) {
   state.events = new AbortController()
   const { signal } = state.events
   if (changed) {
+    state.ready = false
     state.shown = false
     state.hidden = false
   }
@@ -499,7 +579,10 @@ export function render(root, v, act) {
       restore.focus({ preventScroll: true })
     } else {
       stage(main, v, state)
-      if (changed && v.line.choice === 'D06') main.classList.add('pause')
+      if (changed && !v.restored && state.mode !== 'fast') {
+        if (v.line.choice === 'D06') main.classList.add('pause')
+        if (v.shot?.mode === 'chat' && v.shot.sfx === 'message') main.classList.add('received')
+      }
     }
   }
   if (v.screen === 'credits') credits(main, v)
@@ -537,6 +620,7 @@ export function render(root, v, act) {
       redraw()
     } else if (action === 'auto' || action === 'fast') {
       state.mode = state.mode === action ? '' : action
+      if (state.mode === 'fast') v.stopVoice?.()
       state.shown = true
       redraw()
     } else if (action === 'next' && v.line.warning && !state.accepted) {
@@ -552,6 +636,7 @@ export function render(root, v, act) {
       dialog.querySelector('[data-action="' + action + '"]' + (action === 'speed' ? '[data-value="' + value + '"]' : ''))?.focus()
     } else if (action === 'dismiss') act('dismiss')
     else {
+      if (action === 'skipWarning') v.stopVoice?.()
       if (action === 'confirm') ({ action, value } = state.pending)
       if (action !== 'next') {
         state.mode = ''
@@ -574,8 +659,9 @@ export function render(root, v, act) {
   }, { signal })
   dialog.addEventListener('change', e => {
     if (e.target.type !== 'range') return
-    act('settings', { volume: Number(e.target.value) / 100 })
-    dialog.querySelector('input')?.focus()
+    const key = e.target.name
+    act('settings', { [key]: Number(e.target.value) / 100 })
+    dialog.querySelector('input[name="' + key + '"]')?.focus({ preventScroll: true })
   }, { signal })
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) state.mode = ''

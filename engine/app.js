@@ -1,47 +1,36 @@
 import {createStory} from './story.js'
 import {openLibrary, validSettings} from './storage.js'
 import {render} from '../ui/index.js'
-import * as sound from '../media/sound.js'
+import {createMixer} from '../media/sound.js'
 import {illustrations} from './illustrations.js'
 
 export function boot(root,action,value,spec,shots,...years) {
   const story = createStory(years.flat(),spec)
   const selectArt=illustrations(shots,story.matches)
-  let art, frame, stopAmbient, ambientKey
-  let state, stopSound, notice='', replay=false, read=false
+  const mixer=createMixer()
+  const titleSound={music:'01',ambient:'none'}
+  const creditsSound={music:'10',ambient:'none'}
+  const soundScene=()=>!state?titleSound:state.screen==='credits'?creditsSound:frame.shot
+  const frameMap=Map.groupBy(shots,item=>item.scene+'.'+item.from)
+  const lookup=(row,choices)=>frameMap.get(row.scene+'.'+row.line)?.find(f=>story.matches(f,choices))?.shot
+  let art, frame, restored=false, cues={}
+  let state, notice='', replay=false, read=false
   const warn = text => { notice=text }
   const {slots,profile,save,persist} = openLibrary(story,warn)
   const canExit = () => Boolean(profile.album.E1 && ['E2','E3','E4','E5','E6'].some(id=>profile.album[id]))
   const current = () => state ? story.point(state) : {}
   const readKey = () => state.scene+'.'+state.line
-  function pause() {
-    stopSound?.()
-    stopSound=null
-  }
-  function syncAudio() {
-    const {volume,muted}=profile.settings
-    const quiet=!state || state.screen!=='play' || muted || !volume || document.hidden ||
-      current().choice==='D06' || (state.scene==='C08' && state.line>=33 && state.line<=37)
-    const bg=state && story.background(state).split('/').pop().split('.')[0]
-    const key=quiet?'':[state.scene,bg,volume].join('/')
-    if (key===ambientKey) return
-    stopAmbient?.(quiet)
-    stopAmbient=null
-    ambientKey=key
-    if (!quiet) {
-      try { stopAmbient=sound.ambience(state.scene,bg,volume) }
-      catch { warn('环境声暂时不可用，可继续阅读。') }
-    }
-  }
   function autosave() {
     if (state && !replay) save(0,state)
   }
   function draw() {
     const line = current()
+    const shot=frame?.shot
     const album = ['E1','E2','E3','E4','E5','E6','E7']
     if (profile.album['E1-alt']) album.splice(1,0,'E1-alt')
     return render(root,{
-      screen:state?.screen ?? 'title', line,
+      screen:state?.screen ?? 'title', line:shot?.rewrite?{...line,text:shot.rewrite}:line,
+      shot,actors:frame?.actors,restored,...cues,
       scene:state ? {id:state.scene,lineIndex:state.line,title:story.byId.get(state.scene).title} : {},
       art, frame, bg:state ? story.background(state) : './sunset.webp',
       choices:Object.entries(spec.choices[line.choice] ?? {}).map(([id,label])=>({id,label,memory:story.memory[line.choice]===id})),
@@ -51,22 +40,18 @@ export function boot(root,action,value,spec,shots,...years) {
         preview:s.scene==='C14' ? '毕业聚餐' : story.point(s).warning || story.point(s).text})),
       history:state?.history.map((row,index)=>{
         const past = story.point(row)
+        const shown=lookup(row,state.choices)
         const answer = past.choice && spec.choices[past.choice][state.choices[past.choice]]
-        return {index,scene:row.scene,title:story.byId.get(row.scene).title,who:row.skipped?'':past.who,
-          text:row.skipped?'已跳过相关段落':past.text+(answer?'　› '+answer:'')}
+        return {index,mode:shown?.mode,scene:row.scene,title:story.byId.get(row.scene).title,who:row.skipped?'':past.who,
+          text:row.skipped?'已跳过相关段落':(shown?.rewrite||past.text)+(answer?'　› '+answer:'')}
       }) ?? [],
       album:album.map(id=>({id,title:story.byId.get(id.slice(0,2)).title,unlocked:!!profile.album[id],original:id==='E1'}))
     },act)
   }
-  function enter() {
-    pause()
+  function enter(resume=false) {
+    restored=resume
     if (state) {
       read=profile.read.has(readKey())
-      const {sfx}=current()
-      const {volume,muted}=profile.settings
-      if (state.screen==='play' && sfx && !muted && volume && !document.hidden) {
-        try { stopSound=sound.play(sfx,volume) } catch { warn('声音暂时不可用，可继续阅读。') }
-      }
       if (state.screen==='credits' && !replay) {
         const id=state.scene==='E7'?'E7':story.albumId(state.choices)
         profile.album[id]={...state.choices}
@@ -74,10 +59,12 @@ export function boot(root,action,value,spec,shots,...years) {
       }
       autosave()
     }
-    syncAudio()
     frame=null
     art=selectArt(state,path=>{ art=path; draw() },shot=>{ frame=shot })
-    if(state && !frame) art='./sunset.webp'
+    if(state && !frame)throw Error('未配置当前演出')
+    mixer.update(profile.settings,soundScene(),true)
+    if(state?.screen==='play')cues=mixer.line(frame.shot,restored,current().warning)
+    else {mixer.stopAll();cues={};mixer.update(profile.settings,soundScene())}
     draw()
   }
   function act(action,value) {
@@ -88,9 +75,8 @@ export function boot(root,action,value,spec,shots,...years) {
       case 'settings': {
         const settings={...profile.settings,...value}
         if (!validSettings(settings)) return
-        if (settings.muted || settings.volume!==profile.settings.volume) pause()
         profile.settings=settings
-        syncAudio()
+        mixer.update(settings,soundScene(),true)
         persist()
         autosave()
         return draw()
@@ -126,11 +112,15 @@ export function boot(root,action,value,spec,shots,...years) {
         }
       }
     }
-    enter()
+    enter(action==='back'||action==='load')
   }
-  function background() { pause(); stopAmbient?.(true); stopAmbient=null; ambientKey=''; autosave() }
+  function background() { mixer.suspend(); autosave() }
   window.addEventListener('pagehide',background)
-  document.addEventListener('visibilitychange',()=>{ if (document.hidden) background(); else syncAudio() })
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)background()
+    else {mixer.resume();mixer.update(profile.settings,soundScene())}
+  })
+  if(action==='settings' || action==='album' || action==='slots')mixer.update(profile.settings,titleSound,true)
   const dispatch=draw()
   if (action) dispatch(action,value)
 }

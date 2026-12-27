@@ -1,9 +1,10 @@
 const prefix = 'after-the-bell:v1:'
 const version = {schemaVersion:1, contentVersion:'1.0.0'}
-const defaults = {volume:0.5, muted:false, hints:false, speed:1}
+const levels = {musicVolume:.62,voiceVolume:1,ambientVolume:.5,sfxVolume:.78}
+const defaults = {...levels,volume:.65, muted:false, hints:false, speed:1}
 
 export function validSettings(s) {
-  return Number.isFinite(s?.volume) && s.volume>=0 && s.volume<=1 &&
+  return Object.keys(levels).every(k=>s?.[k]===undefined || (Number.isFinite(s[k]) && s[k]>=0 && s[k]<=1)) && Number.isFinite(s?.volume) && s.volume>=0 && s.volume<=1 &&
     typeof s.muted === 'boolean' && typeof s.hints === 'boolean' && [0,0.5,1,2].includes(s.speed)
 }
 
@@ -67,7 +68,7 @@ export function openLibrary(story, warn) {
           story.albumId(c)!==id) throw Error('album')
       album[id]=c
     }
-    return {settings:data.settings,read:new Set(data.read),album}
+    return {settings:{...defaults,...data.settings},read:new Set(data.read),album}
   }) ?? {settings:{...defaults},read:new Set(),album:{}}
   const slots = Array.from({length:7},(_,i)=>read('slot:'+i,data=>{
     if (!Number.isSafeInteger(data.time)) throw Error('date')

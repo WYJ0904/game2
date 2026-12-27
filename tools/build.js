@@ -28,12 +28,13 @@ const art=stageArt(scenes)
 const stamp=Date.now()
 const tmp='out/build-'+stamp
 mkdirSync(tmp,{recursive:true})
+writeFileSync('out/dialogue.json',JSON.stringify(art.dialogue,null,2))
 const files=['index.html','start.js','bell.svg','contract.json','ui/style.css','ui/index.js',
-  'engine/app.js','engine/illustrations.js','engine/story.js','engine/storage.js','media/sound.js','media/after-the-bell.mp3','media/open-window.mp3',
+  'engine/app.js','engine/illustrations.js','engine/story.js','engine/storage.js','media/sound.js',...Object.keys(art.sound),
   ...[1,2,3].map(y=>'story/y'+y+'/scenes.json')]
 const manifest=await encodeArt(art,tmp)
 for (const path of files) {
-  const src=path
+  const src=art.sound[path]||path
   const bytes=path==='index.html'
     ? Buffer.from(readFileSync(src,'utf8').replace('id="root"', 'id="root" data-prologue="'+art.active[0].path+'"'))
     : readFileSync(src)

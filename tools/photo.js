@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 // Inside the white print border, clockwise from the upper-left, in desk pixels.
 // The fractions cover the old ink edge but leave the original paper and shadows.
 export const corners=[[309,150],[1364,148],[1379,742],[295,743]]
-export const groupSource='art-source/graduation/group.png'
+export const groupSource='performance/retake/graduation/group.png'
 export const deskSource='art-source/graduation/reality.png'
 
 // Unit square -> paper quadrilateral. Solve the inverse at the pixel being sampled.
@@ -24,7 +24,8 @@ export const photoCoordinates=inverse(corners)
 export async function composeDesk() {
   const read=path=>sharp(path).removeAlpha().raw().toBuffer({resolveWithObject:true})
   const [{data:desk,info},{data:photo,info:picture}]=await Promise.all([read(deskSource),read(groupSource)])
-  for(const m of [info,picture])assert.deepEqual([m.width,m.height,m.channels],[1672,941,3])
+  assert.deepEqual([info.width,info.height,info.channels],[1672,941,3])
+  assert.ok(picture.channels===3 && Math.abs(picture.width/picture.height-16/9)<.02)
   const w=info.width
   // Four subpixel samples avoid jagged lines along the slanted print edges.
   for(let y=148;y<743;y++)for(let x=295;x<1379;x++){
@@ -36,13 +37,13 @@ export async function composeDesk() {
         for(let k=0;k<3;k++)sum[k]+=desk[p+k]
         continue
       }
-      const sx=Math.max(0,Math.min(w-1.001,u*w-.5))
-      const sy=Math.max(0,Math.min(info.height-1.001,v*info.height-.5))
+      const sx=Math.max(0,Math.min(picture.width-1.001,u*picture.width-.5))
+      const sy=Math.max(0,Math.min(picture.height-1.001,v*picture.height-.5))
       const left=Math.floor(sx),top=Math.floor(sy)
       const a=sx-left,b=sy-top
-      const q=3*(top*w+left)
+      const q=3*(top*picture.width+left)
       for(let k=0;k<3;k++){
-        const j=q+k,t=j+3*w
+        const j=q+k,t=j+3*picture.width
         sum[k]+=(1-b)*((1-a)*photo[j]+a*photo[j+3])+b*((1-a)*photo[t]+a*photo[t+3])
       }
     }
