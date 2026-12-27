@@ -87,7 +87,7 @@ img, main a::after {
 img {
   object-fit: cover;
   object-position: center;
-  transition: transform var(--motion), filter var(--motion);
+  transition: transform var(--motion), opacity var(--motion);
 }
 
 main a::after {
@@ -150,22 +150,30 @@ small {
 /* The link itself owns the hit area. Its leading edge only moves away
    from a stationary pointer. Keep the image crop stable as the grid moves. */
 @media (orientation: landscape) {
-  img { left: 50%; width: 65vw; transform: translateX(-50%) scale(var(--push, 1)) }
+  main a { contain: layout paint; background: #06090c }
+  img, main a::after {
+    left: 50%;
+    width: 65vw;
+    transform: translateX(-50%);
+    will-change: transform;
+  }
+  img { opacity: .94; transform: translateX(-50%) scale(var(--push, 1)) }
   main:has(.case:focus-visible) { grid-template-columns: 65% 1fr }
   main:has(.bell:focus-visible) { grid-template-columns: 35% 1fr }
   main a:focus-visible { --push: 1.035 }
-  main:has(:focus-visible) a:not(:focus-visible) img { filter: brightness(.65) }
+  main a:focus-visible img { opacity: 1 }
+  main:has(:focus-visible) a:not(:focus-visible) img { opacity: .6 }
 }
 @media (orientation: landscape) and (hover: hover) and (pointer: fine) {
   main:has(.case:hover) { grid-template-columns: 65% 1fr }
   main:has(.bell:hover) { grid-template-columns: 35% 1fr }
   main a:hover { --push: 1.035 }
-  main a:hover img { filter: brightness(1.08) }
+  main:has(a:hover) a:hover img { opacity: 1 }
   main a:hover h2 { transform: scale(1.04) }
-  main:has(a:hover) a:not(:hover) img { filter: brightness(.62) }
+  main:has(a:hover) a:not(:hover) img { opacity: .6 }
 }
 @media (pointer: coarse) {
-  main a:active img { transition-duration: 80ms; filter: brightness(.82) }
+  main a:active img { transition-duration: 80ms; opacity: .79 }
   main a:active h2 { transition-duration: 80ms; transform: scale(.975) }
 }
 @media (prefers-reduced-motion: reduce) {
