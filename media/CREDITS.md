@@ -9,7 +9,7 @@
 | yard.svg、corridor.svg、dorm.svg | 操场、走廊、宿舍 |
 | street.svg | 江汉路同一机位，默认同行，#later 切换到疏远的站位 |
 | hospital.svg、canteen.svg、lab.svg | 探病、食堂、实验室 |
-| phone.svg | 关键画面二，手机与书本间的乔宁侧影 |
+| phone.svg | 关键画面二，手机与书本间的乔宁侧影，默认倾听，#smile 笑眼，#quiet 垂眸 |
 | messages.svg | 手机亮屏，图形不含真实私信 |
 | steak.svg | 关键画面三，两套餐具旁停住的手 |
 | banquet.svg | 聚餐与空椅子 |
