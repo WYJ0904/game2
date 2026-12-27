@@ -2,7 +2,9 @@ import {createServer} from 'node:http'
 import {readFileSync,createReadStream,statSync} from 'node:fs'
 import {extname,resolve} from 'node:path'
 const dual=process.argv.includes('--dual')
-const root=resolve(dual?'out/site':'dist')
+const site=dual?readFileSync('out/active.txt','utf8').trim():'dist'
+if (dual && !/^out\/site-\d+$/.test(site)) throw Error('Invalid preview selection')
+const root=resolve(site)
 const port=Number(process.env.PORT || (dual?4173:4174))
 const api=dual?(await import('../out/legacy/functions/_lib/handlers.mjs')).handleGameApiRequest:null
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.md':'text/plain'}

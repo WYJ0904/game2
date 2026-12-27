@@ -1,4 +1,4 @@
-import {cpSync,copyFileSync,mkdirSync,readFileSync,writeFileSync,renameSync,existsSync,appendFileSync} from 'node:fs'
+import {cpSync,copyFileSync,mkdirSync,readFileSync,writeFileSync,renameSync,appendFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 const hash=path=>createHash('sha256').update(readFileSync(path)).digest('hex')
@@ -26,6 +26,6 @@ const redirects=paths.flatMap(p=>['/'+p,'/'+p+'/']).map(p=>p+' /fracture-files/i
 writeFileSync(stage+'/_redirects',redirects+'\n')
 writeFileSync(stage+'/404.html','<!doctype html><meta charset="utf-8"><title>404</title><a href="/">返回选游页</a>')
 appendFileSync(stage+'/_headers','\n/after-the-bell/*\n  Cache-Control: no-cache\n/fracture-files/*\n  Cache-Control: no-cache\n')
-if (existsSync('out/site')) renameSync('out/site','out/site-previous-'+Date.now())
-renameSync(stage,'out/site')
-console.log('Local preview only: out/site, legacy '+rev)
+writeFileSync(stage+'.tmp',stage)
+renameSync(stage+'.tmp','out/active.txt')
+console.log('Local preview only: '+stage+', legacy '+rev)
