@@ -69,9 +69,10 @@ function toolbar(main, v, state) {
   review.append(heading)
   review.setAttribute('aria-label', '章节回顾 · ' + v.scene.title)
   header.append(review)
-  if (v.bg.includes('/photo.svg') || v.bg.endsWith('/reality.svg')) {
-    header.append(button('picture', '查看合影'))
-  }
+  const hide = button('hide', '隐藏界面')
+  hide.title = '查看完整画面，轻点或按 H 恢复'
+  hide.setAttribute('aria-keyshortcuts', 'H')
+  header.append(hide)
   header.append(button('title', v.replay ? '结束回放' : '返回标题'))
   const nav = el('nav', 'tools')
   const fast = toggle('fast', '已读快进', state.mode === 'fast')
@@ -79,7 +80,8 @@ function toolbar(main, v, state) {
   const auto = toggle('auto', '自动', state.mode === 'auto')
   auto.disabled = state.blocked
   nav.append(button('history', '回看'), auto, fast, button('slots', v.replay ? '读档' : '存读档'), button('settings', '设置'))
-  main.append(header, nav)
+  main.append(header)
+  return nav
 }
 
 function stage(main, v, state) {
@@ -87,8 +89,10 @@ function stage(main, v, state) {
   const prompt = !!line.warning && line.warning !== state.accepted
   state.blocked = !!(prompt || line.seat || choices.length)
   if (state.blocked || (state.mode === 'fast' && !v.read)) state.mode = ''
-  toolbar(main, v, state)
+  const tools = toolbar(main, v, state)
   const wrap = el('section', 'dialogue')
+  if (choices.length) wrap.classList.add('branch')
+  if (choices.length === 4) wrap.classList.add('four')
   if (prompt) {
     wrap.classList.add('warning')
     const nav = el('nav', 'links')
@@ -135,7 +139,9 @@ function stage(main, v, state) {
       wrap.append(el('span', 'cue', ''))
     }
   }
-  main.append(wrap)
+  const caption = el('div', 'caption')
+  caption.append(wrap, tools)
+  main.append(caption)
 }
 
 function slotList(body, v) {
@@ -204,7 +210,7 @@ function settings(body, s) {
   const hints = el('div', 'setting')
   hints.append(el('span', '', '沿记忆走'), toggle('hints', s.hints ? '已开启' : '已关闭', s.hints))
   body.append(sound, speed, hints, el('p', 'hint', '开启后会标出记忆中的选项，仍可自由选择。'),
-    el('p', 'hint keys', '空格或回车推进，数字键选择，Esc 打开或关闭设置。'))
+    el('p', 'hint keys', '空格或回车推进，数字键选择，H 隐藏或恢复界面，Esc 打开或关闭设置。'))
 }
 
 function chapters(body, v) {
@@ -229,7 +235,9 @@ function staff(body) {
     ['总控与引擎', 'A'],
     ['视觉与交互', 'B'],
     ['剧本', 'C · D · E'],
-    ['场景、人物与声音', 'F'],
+    ['声音与镜头表', 'F'],
+    ['联调插画', 'F · Codex'],
+    ['正式美术', 'Gemini（待交付）'],
     ['测试', 'G'],
   ]) {
     const row = el('p')
@@ -240,7 +248,7 @@ function staff(body) {
 
 const headings = {
   history: '回看', slots: '存读档', album: '结局相册', settings: '设置',
-  chapters: '章节回顾', staff: '制作名单', picture: '毕业合影',
+  chapters: '章节回顾', staff: '制作名单',
 }
 
 function panel(dialog, v, state) {
@@ -248,7 +256,6 @@ function panel(dialog, v, state) {
   const scroll = dialog.querySelector('.sheet')?.scrollTop
   dialog.replaceChildren()
   const top = el('div', 'panel-head')
-  dialog.classList.toggle('wide', menu === 'picture')
   const close = button('close', pending ? '取消' : '关闭')
   top.append(el('h2', '', pending?.action === 'start' ? '重新开始' : headings[menu]), close)
   const body = el('section', 'sheet ' + menu)
@@ -264,12 +271,6 @@ function panel(dialog, v, state) {
   else if (menu === 'settings') settings(body, v.settings)
   else if (menu === 'chapters') chapters(body, v)
   else if (menu === 'staff') staff(body)
-  else if (menu === 'picture') {
-    const print = el('img')
-    print.src = v.bg
-    print.alt = v.bg.endsWith('#pair') ? '这一页的双人合影' : '毕业集体照'
-    body.append(print)
-  }
   dialog.append(top, body)
   dialog.setAttribute('aria-label', top.firstChild.textContent)
   if (!dialog.open) dialog.showModal()
@@ -279,12 +280,13 @@ function panel(dialog, v, state) {
 }
 
 function timing(main, v, state, act) {
-  if (state.blocked || state.menu || document.hidden || v.screen !== 'play') return
+  if (state.hidden || state.blocked || state.menu || document.hidden || v.screen !== 'play') return
   const text = main.querySelector('.line')
   const chars = Array.from(v.line.text || ' ')
   const fast = state.mode === 'fast'
   const finish = () => {
     text.textContent = v.line.text
+    text.style.minHeight = ''
     text.removeAttribute('aria-busy')
     main.classList.remove('typing')
     state.shown = true
@@ -297,6 +299,8 @@ function timing(main, v, state, act) {
     finish()
     return
   }
+  // Reserve only the height this particular line needs while it types.
+  text.style.minHeight = text.getBoundingClientRect().height + 'px'
   main.classList.add('typing')
   text.setAttribute('aria-busy', 'true')
   let count = 0
@@ -320,8 +324,10 @@ function shot(v) {
   const year = id?.startsWith('C') ? Number(id.slice(1)) : 0
   const side = id === 'C07' || id === 'C08'
   const front = id === 'C10'
-  const phone = v.bg.endsWith('/phone.svg')
-  const photo = v.bg.includes('/photo.svg')
+  const name = v.bg.split('/').pop().split('.')[0]
+  const phone = name === 'phone'
+  const photo = name === 'photo' || name === 'reality'
+  const protect = fx.protect ?? (phone || photo || name === 'steak')
   let expression = ''
   if (phone) {
     if ((side && [26,31,44,46].includes(i)) || (front && i >= 22)) expression = 'smile'
@@ -334,7 +340,7 @@ function shot(v) {
     (id === 'C09' && i >= 12 && i <= 16)
   const close = side && phone && i >= 33 && i <= 37
   return {
-    src: v.bg + portrait, phone, photo,
+    src: v.art || v.bg + portrait, phone, photo, protect,
     tone: fx.tone ?? (virtual ? 'mono' : year >= 12 ? 'late' : year >= 7 ? 'middle' : year ? 'early' : ''),
     angle: fx.angle ?? (close ? 'close' : front ? 'front' : side ? 'side' : ''),
     blur: fx.blur ?? broken,
@@ -365,9 +371,10 @@ function project(state, v, changed) {
     const old = cinema.querySelector('.outgoing-frame')
     state.photo = next
     cinema.prepend(next)
-    if (!animate || !old.naturalWidth) old.remove()
+    if (!old.naturalWidth) old.remove()
     else next.decode().then(() => {
       if (next !== state.photo || !old.isConnected) return
+      if (!animate || state.hidden) return old.remove()
       const exit = old.classList.contains('portrait') && !cue.phone
       const fade = old.animate({ opacity: [1, 0], translate: ['0 0', exit ? '2% 0' : '0 0'] },
         { duration: cue.leave ? 760 : cue.freeze ? 130 : 390, easing: 'ease-out', fill: 'forwards' })
@@ -382,11 +389,22 @@ function project(state, v, changed) {
     })
   }
   const frame = state.photo
+  const protect = cue.protect && v.screen === 'play'
+  if (protect) {
+    if (state.matte.getAttribute('src') !== cue.src) state.matte.src = cue.src
+    if (cinema.firstChild !== state.matte) cinema.prepend(state.matte)
+  } else state.matte.remove()
+  cinema.classList.toggle('protected', protect)
+  cinema.classList.toggle('viewing', !!state.hidden)
   frame.classList.toggle('portrait', cue.phone)
   frame.classList.toggle('print', cue.photo)
   frame.classList.toggle('blurred', !!cue.blur)
   frame.dataset.tone = cue.tone
   frame.dataset.angle = cue.angle
+  if (state.hidden) {
+    cinema.getAnimations({ subtree: true }).forEach(a => a.finish())
+    return
+  }
   if (!changed || !animate || v.screen !== 'play') return
   if (cue.phone && !state.wasPhone) {
     frame.animate([{ translate: '3% 0' }, { translate: '0 0' }], { duration: 720, easing: 'ease-out' })
@@ -404,6 +422,8 @@ function init(root) {
   const cinema = el('div', 'cinema')
   const veil = el('div', 'veil')
   const photo = el('img', 'backdrop')
+  const matte = el('img', 'matte')
+  matte.alt = ''
   cinema.append(photo, veil)
   const main = el('div')
   const dialog = el('dialog', 'notebook')
@@ -411,7 +431,7 @@ function init(root) {
   notice.setAttribute('role', 'status')
   root.classList.add('truth')
   root.replaceChildren(cinema, main, dialog, notice)
-  const state = { cinema, veil, photo, main, dialog, notice, mode: '', menu: '', accepted: '' }
+  const state = { cinema, matte, veil, photo, main, dialog, notice, mode: '', menu: '', accepted: '' }
   instances.set(root, state)
   return state
 }
@@ -419,14 +439,24 @@ function init(root) {
 export function render(root, v, act) {
   const state = instances.get(root) || init(root)
   const { main, dialog, notice } = state
+  const lineKey = JSON.stringify([v.screen, v.scene.id, v.scene.lineIndex, v.history.length, v.line.text, v.replay])
+  const changed = lineKey !== state.lineKey
+  // A late illustration must not restart typing, steal focus or reset the auto timer.
+  const artArrived = !changed && v.art && !state.view?.art
+  state.view = v
+  if (artArrived) {
+    project(state, v, false)
+    return
+  }
   state.events?.abort()
   clearTimeout(state.timer)
   state.finish = null
   state.events = new AbortController()
   const { signal } = state.events
-  const lineKey = JSON.stringify([v.screen, v.scene.id, v.scene.lineIndex, v.history.length, v.line.text, v.replay])
-  const changed = lineKey !== state.lineKey
-  if (changed) state.shown = false
+  if (changed) {
+    state.shown = false
+    state.hidden = false
+  }
   state.lineKey = lineKey
   if (!v.line.warning || v.line.warning !== state.accepted) state.accepted = ''
   if (v.screen !== 'play') state.mode = ''
@@ -438,8 +468,15 @@ export function render(root, v, act) {
   main.dataset.scene = v.scene.id || ''
   if (v.screen === 'title') cover(main, v)
   if (v.screen === 'play') {
-    stage(main, v, state)
-    if (changed && v.line.choice === 'D06') main.classList.add('pause')
+    if (state.hidden) {
+      const restore = button('restore', '', null, 'restore')
+      restore.setAttribute('aria-label', '恢复界面')
+      main.append(restore)
+      restore.focus({ preventScroll: true })
+    } else {
+      stage(main, v, state)
+      if (changed && v.line.choice === 'D06') main.classList.add('pause')
+    }
   }
   if (v.screen === 'credits') credits(main, v)
   if (state.menu) panel(dialog, v, state)
@@ -448,14 +485,19 @@ export function render(root, v, act) {
     dialog.replaceChildren()
   }
   notice.replaceChildren()
-  notice.hidden = !v.notice
+  notice.hidden = !v.notice || state.hidden
   if (v.notice) notice.append(el('span', '', v.notice), button('dismiss', '知道了'))
   if (state.menu) dialog.append(notice)
   else root.append(notice)
-  const redraw = () => render(root, v, act)
+  const redraw = () => render(root, state.view, act)
 
   function dispatch(action, value) {
-    if (action === 'start' && v.slots[0]) {
+    if (action === 'hide' || action === 'restore') {
+      state.hidden = action === 'hide'
+      state.shown = true
+      redraw()
+      if (!state.hidden) main.querySelector('[data-action=hide]')?.focus({ preventScroll: true })
+    } else if (action === 'start' && v.slots[0]) {
       state.menu = 'slots'
       state.pending = { action }
       redraw()
@@ -516,6 +558,12 @@ export function render(root, v, act) {
   }, { signal })
   document.addEventListener('keydown', e => {
     if (state.menu || e.altKey || e.metaKey || e.ctrlKey || e.isComposing) return
+    if (v.screen === 'play' && (e.key.toLowerCase() === 'h' || (state.hidden && e.key === 'Escape'))) {
+      e.preventDefault()
+      if (!e.repeat) dispatch(state.hidden ? 'restore' : 'hide')
+      return
+    }
+    if (state.hidden) return
     if (e.key === 'Escape') {
       e.preventDefault()
       if (!e.repeat) dispatch('settings')
