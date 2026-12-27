@@ -31,7 +31,7 @@ export async function boot(root) {
     if (profile.album['E1-alt']) album.splice(1,0,'E1-alt')
     render(root,{
       screen:state?.screen ?? 'title', line,
-      scene:state ? {id:state.scene,title:story.byId.get(state.scene).title} : {},
+      scene:state ? {id:state.scene,lineIndex:state.line,title:story.byId.get(state.scene).title} : {},
       bg:state ? story.background(state) : './sunset.png',
       choices:Object.entries(spec.choices[line.choice] ?? {}).map(([id,label])=>({id,label,memory:story.memory[line.choice]===id})),
       settings:profile.settings,read,notice,replay,canExit:canExit(),

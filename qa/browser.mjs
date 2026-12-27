@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { chromium } from 'playwright';
+import { session } from './session.mjs';
 import { routes, project, readScenes, ids } from './routes.mjs';
 
 const url = new URL(process.argv[2] || 'http://127.0.0.1:4173/after-the-bell/');
@@ -13,20 +13,20 @@ const scenes = await readScenes(process.env.QA_DIST || 'dist');
 const paths = Object.fromEntries(Object.entries(routes).map(([e,a])=>[e,project(scenes,a,e==='E7')]));
 const desktop = {width:1366,height:768}, portrait = {width:360,height:800}, landscape = {width:800,height:360};
 const prefix = 'after-the-bell:v1:slot:';
-const browser = await chromium.launch({executablePath:process.env.CHROME_PATH || undefined});
+const {browser,context,page,touch} = await session();
 const report = {
   start:new Date().toISOString(),url:url.href,browser:browser.version(),mobile:'Chromium touch emulation',
   git:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   completed:{}, saves:[], checks:[], errors:[], screenshots:[],
 };
-const context = await browser.newContext({viewport:desktop,hasTouch:true,locale:'zh-CN'});
+await page.setViewportSize(desktop);
 await context.route('**/*',route=>{
   const target = new URL(route.request().url());
   if (target.origin===url.origin || target.protocol==='data:' || target.protocol==='blob:') return route.continue();
   report.errors.push('non-local request '+target.origin);
   return route.abort();
 });
-const page = await context.newPage();
+
 page.setDefaultTimeout(6000);
 page.on('pageerror',err=>report.errors.push(err.message));
 page.on('console',m=>{if(m.type()==='error') report.errors.push(m.text());});
@@ -35,7 +35,7 @@ const action = (name,value) => page.locator('[data-action="'+name+'"]'+(value===
 const visible = (name,value) => action(name,value).isVisible();
 const click = async (name,value) => {
   const button = action(name,value);
-  if (page.viewportSize().width<1000) await button.tap();
+  if (page.viewportSize().width<1000) await touch(button);
   else await button.click();
 };
 async function confirm() {
@@ -95,11 +95,15 @@ async function roundtrip(point,n) {
       document.addEventListener('visibilitychange',()=>window.qaVisibility.push(document.visibilityState));
     });
     const resume = position(await slot());
+    const other = await context.newPage();
+    await other.bringToFront();
+    await page.waitForFunction(()=>document.hidden,null,{polling:50});
     const session = await context.newCDPSession(page);
     await session.send('Page.setWebLifecycleState',{state:'frozen'});
     await session.send('Page.setWebLifecycleState',{state:'active'});
     await session.detach();
     await page.bringToFront();
+    await other.close();
     await page.waitForFunction(()=>window.qaVisibility.at(-1)==='visible');
     report.visibility = await page.evaluate(()=>window.qaVisibility);
     assert.deepEqual(position(await slot()),resume);
