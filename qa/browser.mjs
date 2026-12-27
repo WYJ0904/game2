@@ -13,19 +13,19 @@ const scenes = await readScenes(process.env.QA_DIST || 'dist');
 const paths = Object.fromEntries(Object.entries(routes).map(([e,a])=>[e,project(scenes,a,e==='E7')]));
 const desktop = {width:1366,height:768}, portrait = {width:360,height:800}, landscape = {width:800,height:360};
 const prefix = 'after-the-bell:v1:slot:';
-const {browser,context,page,touch} = await session();
+const git = execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const {browser,context,page,touch,close} = await session();
 const report = {
   start:new Date().toISOString(),url:url.href,browser:browser.version(),mobile:'Chromium touch emulation',
-  git:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+  git,
   completed:{}, saves:[], checks:[], errors:[], screenshots:[],
 };
-await page.setViewportSize(desktop);
-await context.route('**/*',route=>{
+const guard = route=>{
   const target = new URL(route.request().url());
   if (target.origin===url.origin || target.protocol==='data:' || target.protocol==='blob:') return route.continue();
   report.errors.push('non-local request '+target.origin);
   return route.abort();
-});
+};
 
 page.setDefaultTimeout(6000);
 page.on('pageerror',err=>report.errors.push(err.message));
@@ -48,6 +48,7 @@ async function clearOverlay() {
 const slots = () => page.evaluate(key=>Array.from({length:7},(_,i)=>localStorage.getItem(key+i)),prefix);
 const slot = async (i=0) => JSON.parse((await slots())[i]);
 const screenshot = async name => {
+  await page.waitForFunction(()=>!document.querySelector('.outgoing-frame'));
   await page.evaluate(async()=>{
     await document.fonts.ready;
     await Promise.all([...document.images].map(img=>img.decode()));
@@ -179,8 +180,21 @@ async function play(ending,index) {
     .sort((a,b)=>b.cue.text.length-a.cue.text.length)[0];
   let read = 0, skips = 0, seat = false;
   await page.setViewportSize(viewport);
+  const prior = await slots();
   await click('start');
-  await confirm();
+  if (index>0) {
+    await action('confirm').waitFor();
+    assert.deepEqual(await slots(),prior,'确认前不应覆盖自动档');
+    if (index===1) {
+      await click('close');
+      await action('start').waitFor();
+      assert.deepEqual(await slots(),prior,'取消重开破坏存档');
+      await click('start');
+    }
+    await click('confirm');
+    assert.deepEqual((await slots()).slice(1),prior.slice(1),'重新开始破坏手动档');
+  }
+  await page.locator('.play[data-scene=P00]').waitFor();
   for (let i=0;i<path.length;i++) {
     const p = path[i];
     const {cue,scene,line} = p;
@@ -209,6 +223,7 @@ async function play(ending,index) {
       await click(ending==='E7'?'exit':'seat');
       seat = true;
     } else if (cue.choice) {
+      if (cue.choice==='D06') await action('choose','you').waitFor();
       if (ending==='E1' && cue.choice==='D06') await changeMind();
       chosen[cue.choice] = answers[cue.choice];
       await click('choose',chosen[cue.choice]);
@@ -227,6 +242,8 @@ async function play(ending,index) {
   const title = await credits.innerText();
   assert.ok(norm(title).includes(norm(scenes[ending].title)),'片尾标题 '+title);
   assert.deepEqual(position(await slot()),[ending,path.at(-1).line,chosen]);
+  assert.equal(await page.locator('.credits .chapter').innerText(),
+    ending==='E7'?'退出模拟':ending==='E1'?'回忆原线':'另一种可能');
   await screenshot(ending+'-credits');
   report.completed[ending] = {title,viewport,read,skips,chosen};
   await saveReport();
@@ -236,6 +253,8 @@ async function play(ending,index) {
 }
 
 try {
+  await page.setViewportSize(desktop);
+  await context.route('**/*',guard);
   await page.goto(url.href);
   await action('start').waitFor();
   assert.match(await page.title(),/下课见/);
@@ -306,7 +325,15 @@ try {
   console.error(cursor);
   throw error;
 } finally {
-  report.finish = new Date().toISOString();
-  await saveReport();
-  await browser.close();
+  try {
+    await close();
+    report.browserClosed = true;
+  } catch (error) {
+    report.pass = false;
+    report.errors.push(error.message);
+    throw error;
+  } finally {
+    report.finish = new Date().toISOString();
+    await saveReport();
+  }
 }
