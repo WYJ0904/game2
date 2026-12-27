@@ -1,3 +1,7 @@
+## 本地发行候选交接
+
+本轮工作已合并，V1.0 正式美术以用户指定的 OpenAI 赛璐璐试稿为准。详情见 README.md、art-source/CHARACTERS.md、art-source/direction.json 与 media/CREDITS.md。保留以下早期任务分工、SVG 协议与路由变更记录供追溯。画面实际使用 view.art 和已编译的 illustrations.json，view.bg 只负责逻辑场景与音频。早期 17 张 SVG 没有进入剧情发布包。无权由任何单一 dist 覆盖门户或另一款游戏。
+
 # 下课见 · 本地 V1.0
 先读 PLAN.md 与 contract.json、sample.json。只在自己的分支与下列责任目录内写入并本地提交。不要改共享文件、切分支、部署、推送、建远端、碰生产或写 game1。不要存真人资料。若工作区根有 .owner，已有对话负责，先核对 git 状态，禁止同时写入。A 依次合并。
 B game2/b → ui/，C game2/c → story/y1/，D game2/d → story/y2/，E game2/e → story/y3/，F game2/f → media/，G game2/g → qa/。主目录 C:\Users\78252\Desktop\编程\game2，A 独占。运行时使用相对路径、原生 ES 模块与 JSON，零外部请求。
