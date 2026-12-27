@@ -39,7 +39,7 @@ function cover(main, v) {
   const heading = el('h1', '', '下课见')
   const quote = el('p', 'quote', '那年，我选了真心话，却说了谎。')
   const links = el('nav', 'links')
-  links.append(button('slots', '读档'), button('album', '结局相册'), button('settings', '设置'))
+  links.append(button('slots', '读档'), button('album', '结局相册'), button('settings', '设置'), button('staff', '制作名单'))
   const start = button('start', '开始游戏', null, 'primary')
   page.append(el('p', 'english', 'After the Bell'), heading, quote)
   if (v.slots[0]) {
@@ -55,7 +55,7 @@ function cover(main, v) {
 function credits(main, v) {
   const paper = el('section', 'finish')
   const links = el('nav', 'links')
-  links.append(button('album', '结局相册'), button('title', '返回标题'))
+  links.append(button('album', '结局相册'), button('staff', '制作名单'), button('title', '返回标题'))
   paper.append(el('p', 'chapter', route(v.scene.id, v.original)), el('h1', '', v.scene.title),
     el('p', 'signature', '下课见　·　完'), links)
   main.append(paper)
@@ -63,9 +63,16 @@ function credits(main, v) {
 
 function toolbar(main, v, state) {
   const header = el('header')
-  const heading = el('h2', 'chapter', chapter(v.scene.id))
+  const heading = el('span', 'chapter', chapter(v.scene.id))
   heading.append(el('span', '', v.scene.title))
-  header.append(heading, button('title', v.replay ? '结束回放' : '返回标题'))
+  const review = button('chapters', '', null, 'review')
+  review.append(heading)
+  review.setAttribute('aria-label', '章节回顾 · ' + v.scene.title)
+  header.append(review)
+  if (v.bg.includes('/photo.svg') || v.bg.endsWith('/reality.svg')) {
+    header.append(button('picture', '查看合影'))
+  }
+  header.append(button('title', v.replay ? '结束回放' : '返回标题'))
   const nav = el('nav', 'tools')
   const fast = toggle('fast', '已读快进', state.mode === 'fast')
   fast.disabled = !v.read || state.blocked
@@ -89,7 +96,22 @@ function stage(main, v, state) {
     wrap.append(el('p', 'speaker', '内容提醒'), el('p', '', line.warning), nav)
   } else {
     if (line.warning) wrap.append(button('skipWarning', '跳过本段', null, 'skip'))
-    if (line.who) wrap.append(el('p', 'speaker', line.who))
+    const chatting = v.bg.endsWith('/messages.svg') && line.who && !line.warning && !choices.length
+    if (chatting) {
+      wrap.classList.add('chat')
+      const past = v.history.at(-1)
+      if (past?.who && past.scene === v.scene.id && !line.bg) {
+        const prev = el('div', 'previous')
+        prev.append(el('small', '', past.who), el('p', '', past.text))
+        if (past.who === '林远') prev.classList.add('mine')
+        wrap.append(prev)
+      }
+      if (line.who === '林远') wrap.classList.add('outgoing')
+    }
+    if (line.choice === 'D06' || line.choice === 'D05') {
+      wrap.classList.add('truth-game')
+      wrap.append(el('p', 'speaker', line.choice === 'D06' ? '真心话' : '真心话大冒险'))
+    } else if (line.who) wrap.append(el('p', 'speaker', line.who))
     const text = el('p', 'line', line.text)
     text.setAttribute('aria-live', 'polite')
     wrap.append(text)
@@ -101,6 +123,7 @@ function stage(main, v, state) {
       const list = el('div', 'choices')
       for (const c of choices) {
         const answer = button('choose', c.label, c.id)
+        answer.setAttribute('aria-keyshortcuts', String(list.childElementCount + 1))
         if (v.settings.hints && c.memory) answer.append(el('small', '', '沿记忆走'))
         list.append(answer)
       }
@@ -184,34 +207,81 @@ function settings(body, s) {
     el('p', 'hint keys', '空格或回车推进，数字键选择，Esc 打开或关闭设置。'))
 }
 
-const headings = { history: '回看', slots: '存读档', album: '结局相册', settings: '设置' }
+function chapters(body, v) {
+  let last
+  for (const row of [...v.history, { scene: v.scene.id, title: v.scene.title }]) {
+    if (row.scene === last) continue
+    last = row.scene
+    const label = chapter(last) + '　' + row.title
+    const link = v.replay || row.index == null
+      ? el('p', 'memory', label)
+      : button('back', label, row.index, 'memory')
+    if (last === v.scene.id) link.append(el('small', '', '阅读中'))
+    body.append(link)
+  }
+}
+
+function staff(body) {
+  body.append(el('h3', '', '下课见　After the Bell'))
+  for (const [role, name] of [
+    ['出品', 'TheWYJ'],
+    ['开发与创作', 'Codex'],
+    ['总控与引擎', 'A'],
+    ['视觉与交互', 'B'],
+    ['剧本', 'C · D · E'],
+    ['场景、人物与声音', 'F'],
+    ['测试', 'G'],
+  ]) {
+    const row = el('p')
+    row.append(el('span', '', role), el('strong', '', name))
+    body.append(row)
+  }
+}
+
+const headings = {
+  history: '回看', slots: '存读档', album: '结局相册', settings: '设置',
+  chapters: '章节回顾', staff: '制作名单', picture: '毕业合影',
+}
 
 function panel(dialog, v, state) {
   const { menu, pending } = state
+  const scroll = dialog.querySelector('.sheet')?.scrollTop
   dialog.replaceChildren()
   const top = el('div', 'panel-head')
+  dialog.classList.toggle('wide', menu === 'picture')
   const close = button('close', pending ? '取消' : '关闭')
-  top.append(el('h2', '', headings[menu]), close)
+  top.append(el('h2', '', pending?.action === 'start' ? '重新开始' : headings[menu]), close)
   const body = el('section', 'sheet ' + menu)
   if (pending) {
-    body.append(el('p', '', pending.action === 'back'
+    body.append(el('p', '', pending.action === 'start'
+      ? '重新开始会替换自动档。手动档和已收录的结局会保留。'
+      : pending.action === 'back'
       ? '回到这句话？之后的选择会从当前进度中移除。'
       : '覆盖第 ' + pending.value + ' 个手动档？'), button('confirm', '确认', null, 'primary'))
   } else if (menu === 'slots') slotList(body, v)
   else if (menu === 'album') album(body, v)
   else if (menu === 'history') historyList(body, v)
   else if (menu === 'settings') settings(body, v.settings)
+  else if (menu === 'chapters') chapters(body, v)
+  else if (menu === 'staff') staff(body)
+  else if (menu === 'picture') {
+    const print = el('img')
+    print.src = v.bg
+    print.alt = v.bg.endsWith('#pair') ? '这一页的双人合影' : '毕业集体照'
+    body.append(print)
+  }
   dialog.append(top, body)
-  dialog.setAttribute('aria-label', headings[menu])
+  dialog.setAttribute('aria-label', top.firstChild.textContent)
   if (!dialog.open) dialog.showModal()
   close.focus({ preventScroll: true })
   if (menu === 'history' && !pending) body.scrollTop = body.scrollHeight
+  else if (scroll && !pending) body.scrollTop = scroll
 }
 
 function timing(main, v, state, act) {
   if (state.blocked || state.menu || document.hidden || v.screen !== 'play') return
   const text = main.querySelector('.line')
-  const chars = Array.from(v.line.text || " ")
+  const chars = Array.from(v.line.text || ' ')
   const fast = state.mode === 'fast'
   const finish = () => {
     text.textContent = v.line.text
@@ -236,49 +306,141 @@ function timing(main, v, state, act) {
     else state.timer = setTimeout(write, 38 / v.settings.speed)
   }
   state.finish = () => { clearTimeout(state.timer); finish() }
-  write()
+  if (v.scene.id === 'C08' && v.scene.lineIndex === 34) {
+    text.textContent = ''
+    state.timer = setTimeout(write, 540)
+  } else write()
+}
+
+// Original script indices survive conditional branches, rewind and saves.
+// A cue on the line can override this staging without changing story state.
+function shot(v) {
+  const { id, lineIndex: i } = v.scene
+  const fx = v.line.fx ?? {}
+  const year = id?.startsWith('C') ? Number(id.slice(1)) : 0
+  const side = id === 'C07' || id === 'C08'
+  const front = id === 'C10'
+  const phone = v.bg.endsWith('/phone.svg')
+  const photo = v.bg.includes('/photo.svg')
+  let expression = ''
+  if (phone) {
+    if ((side && [26,31,44,46].includes(i)) || (front && i >= 22)) expression = 'smile'
+    if (side && (i === 33 || i === 35 || i >= 47 && i <= 51)) expression = 'quiet'
+  }
+  expression = fx.expression ?? expression
+  const portrait = phone && ['quiet','smile'].includes(expression) ? '#' + expression : ''
+  const virtual = id === 'P00' || (id === 'E7' && i < 10) || (id === 'E1' && i >= 20 && i < 26)
+  const broken = v.line.sfx === 'glasses' || (id === 'C02' && i >= 23 && i <= 26) ||
+    (id === 'C09' && i >= 12 && i <= 16)
+  const close = side && phone && i >= 33 && i <= 37
+  return {
+    src: v.bg + portrait, phone, photo,
+    tone: fx.tone ?? (virtual ? 'mono' : year >= 12 ? 'late' : year >= 7 ? 'middle' : year ? 'early' : ''),
+    angle: fx.angle ?? (close ? 'close' : front ? 'front' : side ? 'side' : ''),
+    blur: fx.blur ?? broken,
+    time: fx.time ?? ((id === 'C02' && i === 34) || (year && i === 0)),
+    freeze: fx.freeze ?? v.line.sfx === 'shutter',
+    leave: fx.leave ?? ((id === 'E7' && i === 10) || (id === 'E1' && i === 26)),
+  }
+}
+
+function project(state, v, changed) {
+  const { cinema, photo } = state
+  const cue = shot(v)
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const animate = !reduced && state.mode !== 'fast'
+  if (photo.getAttribute('src') !== cue.src) {
+    // Keep one outgoing frame until the next has decoded. A rapid second
+    // cut invalidates the pending decode without accumulating layers.
+    const next = el('img', 'backdrop')
+    next.alt = ''
+    next.draggable = false
+    next.src = cue.src
+    const previous = cinema.querySelector('.outgoing-frame')
+    if (previous && !photo.naturalWidth) photo.remove()
+    else {
+      previous?.remove()
+      photo.classList.replace('backdrop', 'outgoing-frame')
+    }
+    const old = cinema.querySelector('.outgoing-frame')
+    state.photo = next
+    cinema.prepend(next)
+    if (!animate || !old.naturalWidth) old.remove()
+    else next.decode().then(() => {
+      if (next !== state.photo || !old.isConnected) return
+      const exit = old.classList.contains('portrait') && !cue.phone
+      const fade = old.animate({ opacity: [1, 0], translate: ['0 0', exit ? '2% 0' : '0 0'] },
+        { duration: cue.leave ? 760 : cue.freeze ? 130 : 390, easing: 'ease-out', fill: 'forwards' })
+      fade.onfinish = () => old.remove()
+    }, () => {
+      // Rapid cuts may cancel an in-flight decode. Keep the last good frame on failure.
+      if (next === state.photo) {
+        next.remove()
+        old.classList.replace('outgoing-frame', 'backdrop')
+        state.photo = old
+      }
+    })
+  }
+  const frame = state.photo
+  frame.classList.toggle('portrait', cue.phone)
+  frame.classList.toggle('print', cue.photo)
+  frame.classList.toggle('blurred', !!cue.blur)
+  frame.dataset.tone = cue.tone
+  frame.dataset.angle = cue.angle
+  if (!changed || !animate || v.screen !== 'play') return
+  if (cue.phone && !state.wasPhone) {
+    frame.animate([{ translate: '3% 0' }, { translate: '0 0' }], { duration: 720, easing: 'ease-out' })
+  }
+  if (cue.time || cue.freeze || cue.leave) {
+    const veil = state.veil
+    veil.getAnimations().forEach(a => a.cancel())
+    veil.style.background = cue.leave ? '#10161d' : cue.freeze ? 'white' : '#ffe4b2'
+    veil.animate([{ opacity: 0 }, { opacity: cue.time ? .32 : .86, offset: .18 }, { opacity: 0 }],
+      { duration: cue.leave ? 960 : cue.time ? 1150 : 460, easing: 'ease-out' })
+  }
 }
 
 function init(root) {
+  const cinema = el('div', 'cinema')
+  const veil = el('div', 'veil')
   const photo = el('img', 'backdrop')
-  photo.alt = ''
-  photo.draggable = false
+  cinema.append(photo, veil)
   const main = el('div')
   const dialog = el('dialog', 'notebook')
   const notice = el('div', 'notice')
   notice.setAttribute('role', 'status')
   root.classList.add('truth')
-  root.replaceChildren(photo, main, dialog, notice)
-  const state = { photo, main, dialog, notice, mode: '', menu: '', accepted: '' }
+  root.replaceChildren(cinema, main, dialog, notice)
+  const state = { cinema, veil, photo, main, dialog, notice, mode: '', menu: '', accepted: '' }
   instances.set(root, state)
   return state
 }
 
 export function render(root, v, act) {
   const state = instances.get(root) || init(root)
-  const { photo, main, dialog, notice } = state
+  const { main, dialog, notice } = state
   state.events?.abort()
   clearTimeout(state.timer)
   state.finish = null
   state.events = new AbortController()
   const { signal } = state.events
-  const lineKey = JSON.stringify([v.screen, v.scene.id, v.history.length, v.line.text, v.replay])
-  if (lineKey !== state.lineKey) state.shown = false
+  const lineKey = JSON.stringify([v.screen, v.scene.id, v.scene.lineIndex, v.history.length, v.line.text, v.replay])
+  const changed = lineKey !== state.lineKey
+  if (changed) state.shown = false
   state.lineKey = lineKey
   if (!v.line.warning || v.line.warning !== state.accepted) state.accepted = ''
   if (v.screen !== 'play') state.mode = ''
   if (v.screen !== 'play' && state.menu === 'history') state.menu = ''
-  if (photo.getAttribute('src') !== v.bg) {
-    photo.src = v.bg
-    photo.animate?.([{ opacity: 0.65 }, { opacity: 1 }], {
-      duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 360,
-    })
-  }
+  project(state, v, changed)
+  state.wasPhone = state.photo.classList.contains('portrait')
   main.replaceChildren()
   main.className = 'screen ' + v.screen
   main.dataset.scene = v.scene.id || ''
   if (v.screen === 'title') cover(main, v)
-  if (v.screen === 'play') stage(main, v, state)
+  if (v.screen === 'play') {
+    stage(main, v, state)
+    if (changed && v.line.choice === 'D06') main.classList.add('pause')
+  }
   if (v.screen === 'credits') credits(main, v)
   if (state.menu) panel(dialog, v, state)
   else if (dialog.open) {
@@ -293,10 +455,16 @@ export function render(root, v, act) {
   const redraw = () => render(root, v, act)
 
   function dispatch(action, value) {
-    if (action === 'close') {
-      if (!state.pending) state.menu = ''
+    if (action === 'start' && v.slots[0]) {
+      state.menu = 'slots'
+      state.pending = { action }
+      redraw()
+    } else if (action === 'close') {
+      const restore = state.pending?.action === 'start' ? 'start' : !state.pending && state.menu
+      if (restore) state.menu = ''
       state.pending = null
       redraw()
+      if (restore) main.querySelector('[data-action="' + restore + '"]')?.focus({ preventScroll: true })
     } else if (Object.hasOwn(headings, action)) {
       state.menu = action
       redraw()
@@ -359,7 +527,8 @@ export function render(root, v, act) {
       e.preventDefault()
       main.querySelector('.primary, [data-action="next"], .seat, .finish [data-action="title"]')?.click()
     } else if (/^[1-4]$/.test(e.key) && !e.repeat) {
-      main.querySelectorAll('[data-action="choose"]')[Number(e.key) - 1]?.click()
+      const option = main.querySelectorAll('[data-action="choose"]')[Number(e.key) - 1]
+      if (option?.getClientRects().length && getComputedStyle(option).visibility === 'visible') option.click()
     }
   }, { signal })
   timing(main, v, state, act)
