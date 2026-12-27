@@ -236,8 +236,8 @@ function staff(body) {
     ['视觉与交互', 'B'],
     ['剧本', 'C · D · E'],
     ['声音与镜头表', 'F'],
-    ['联调插画', 'F · Codex'],
-    ['正式美术', 'Gemini（待交付）'],
+    ['角色与场景', 'ChatGPT Images · Codex'],
+    ['美术基准', '《下课见》C08-02'],
     ['测试', 'G'],
   ]) {
     const row = el('p')
@@ -340,7 +340,8 @@ function shot(v) {
     (id === 'C09' && i >= 12 && i <= 16)
   const close = side && phone && i >= 33 && i <= 37
   return {
-    src: v.art || v.bg + portrait, phone, photo, protect,
+    src: v.art || v.frame?.path || v.bg + portrait, phone, photo,
+    protect: protect || !!(v.frame && !v.frame.sprite && !v.frame.path.includes('/campus/')),
     tone: fx.tone ?? (virtual ? 'mono' : year >= 12 ? 'late' : year >= 7 ? 'middle' : year ? 'early' : ''),
     angle: fx.angle ?? (close ? 'close' : front ? 'front' : side ? 'side' : ''),
     blur: fx.blur ?? broken,
@@ -389,6 +390,20 @@ function project(state, v, changed) {
     })
   }
   const frame = state.photo
+  frame.dataset.asset = v.frame?.id || ''
+  cinema.classList.toggle('cel', !!v.frame)
+  const sprite = v.screen==='play' && v.frame?.sprite
+  if (sprite !== state.spritePath) {
+    state.actor?.remove()
+    state.spritePath=sprite
+    if (sprite) {
+      const actor=el('img','actor')
+      actor.alt=''
+      actor.src=sprite
+      cinema.insertBefore(actor,state.veil)
+      state.actor=actor
+    }
+  }
   const protect = cue.protect && v.screen === 'play'
   if (protect) {
     if (state.matte.getAttribute('src') !== cue.src) state.matte.src = cue.src
@@ -442,7 +457,7 @@ export function render(root, v, act) {
   const lineKey = JSON.stringify([v.screen, v.scene.id, v.scene.lineIndex, v.history.length, v.line.text, v.replay])
   const changed = lineKey !== state.lineKey
   // A late illustration must not restart typing, steal focus or reset the auto timer.
-  const artArrived = !changed && v.art && !state.view?.art
+  const artArrived = !changed && v.art && v.art !== state.view?.art
   state.view = v
   if (artArrived) {
     project(state, v, false)

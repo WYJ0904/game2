@@ -25,7 +25,7 @@ mkdirSync(originals)
 const ids=['C08-01','C08-02','C08-03']
 const base=join(root,'dist')
 cpSync('dist',base,{recursive:true})
-const files=['hub/sunset.png','media/art/phone.png','media/art/classroom.png']
+const files=ids.map(id=>'art-source/approved/'+id+'.png')
 for (const [i,id] of ids.entries()) copyFileSync(files[i],join(originals,id+'.png'))
 const result=collectArt(manifest,scenes,base,originals)
 assert.deepEqual(result.errors,[])
@@ -74,7 +74,7 @@ try {
       await p.locator('[data-action=next]').last().click()
       if (![26,27,35,36].includes(i)) continue
       const id=i===26?ids[0]:i===27?ids[1]:ids[2]
-      const target=omit && i===27?'phone.svg':id+'.png'
+      const target=omit && i===27?'sunset.png':id+'.png'
       await p.waitForFunction(x=>[...document.querySelectorAll('img.backdrop')].some(el=>el.naturalWidth && el.src.includes(x)),target)
       await p.waitForTimeout(480)
       const actual=await p.locator('.backdrop').getAttribute('src')

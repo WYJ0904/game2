@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { session } from './session.mjs';
@@ -10,6 +10,15 @@ assert.ok(url.protocol==='http:' && ['localhost','127.0.0.1','[::1]'].includes(u
 const out = resolve(process.argv[3] || 'qa/evidence');
 await mkdir(out,{recursive:true});
 const scenes = await readScenes(process.env.QA_DIST || 'dist');
+const art=JSON.parse(await readFile(resolve(process.env.QA_DIST || 'dist','illustrations.json'),'utf8'))
+const expectedFrames=Object.groupBy(art,frame=>frame.scene)
+function artFor(scene,line,chosen) {
+  const route=ids.every(id=>chosen[id]===routes.E1[id])?'original':'rewrite'
+  const matches=expectedFrames[scene].filter(f=>f.from<=line && f.to>=line &&
+    Object.entries(f.when||{}).every(([key,value])=>[value].flat().includes(key==='route'?route:chosen[key])))
+  assert.equal(matches.length,1,scene+'.'+line)
+  return matches[0]
+}
 const paths = Object.fromEntries(Object.entries(routes).map(([e,a])=>[e,project(scenes,a,e==='E7')]));
 const desktop = {width:1366,height:768}, portrait = {width:360,height:800}, landscape = {width:800,height:360};
 const prefix = 'after-the-bell:v1:slot:';
@@ -147,6 +156,7 @@ async function inspect() {
       scene:state?.scene,line:state?.line,choices:state?.choices,
       stage:document.querySelector('.play')?.dataset.scene,
       text:el?.innerText,
+      sprite:document.querySelector('.actor')?.getAttribute('src'),
       bg:[...document.querySelectorAll('img.backdrop')].map(img=>new URL(img.src).pathname),
       overflow:document.documentElement.scrollWidth>innerWidth+1 || document.documentElement.scrollHeight>innerHeight+1 ||
         (box && (box.left < -1 || box.top < -1 || box.right>innerWidth+1 || box.bottom>innerHeight+1 ||
@@ -211,7 +221,13 @@ async function play(ending,index) {
     const got = await inspect();
     assert.deepEqual([got.stage,got.scene,got.line,got.choices],[scene,scene,line,chosen]);
     assert.equal(norm(got.text||''),norm(cue.text),'台词与独立路线不符 '+JSON.stringify(cursor));
-    assert.ok(got.bg.some(src=>src.endsWith('/'+p.bg+'.svg')),'场景不符 '+JSON.stringify([p.bg,got.bg]));
+    const frame=artFor(scene,line,chosen)
+    assert.ok(got.bg.some(src=>src===new URL(frame.path,url).pathname),'原画不符 '+JSON.stringify([frame.path,got.bg]))
+    assert.equal(got.sprite,frame.sprite)
+    if (frame.path!==report.lastImage) {
+      await page.locator('img.backdrop').evaluate(img=>img.decode())
+      report.lastImage=frame.path
+    }
     assert.ok(!got.overflow,'画面或台词溢出 '+JSON.stringify(cursor));
     read++;
     if (mid.has(p)) await roundtrip(p,report.saves.length%6+1);

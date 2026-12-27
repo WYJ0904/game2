@@ -17,7 +17,7 @@ export async function boot(root) {
   ])
   const story = createStory(years.flat(),spec)
   const selectArt=illustrations(shots,story.matches)
-  let art, stopAmbient, ambientKey
+  let art, frame, stopAmbient, ambientKey
   let state, stopSound, notice='', replay=false, read=false
   const warn = text => { notice=text }
   const {slots,profile,save,persist} = openLibrary(story,warn)
@@ -53,7 +53,7 @@ export async function boot(root) {
     render(root,{
       screen:state?.screen ?? 'title', line,
       scene:state ? {id:state.scene,lineIndex:state.line,title:story.byId.get(state.scene).title} : {},
-      art, bg:state ? story.background(state) : './sunset.png',
+      art, frame, bg:state ? story.background(state) : './sunset.png',
       choices:Object.entries(spec.choices[line.choice] ?? {}).map(([id,label])=>({id,label,memory:story.memory[line.choice]===id})),
       settings:profile.settings,read,notice,replay,canExit:canExit(),
       original:!!state && story.original(state.choices),
@@ -85,7 +85,9 @@ export async function boot(root) {
       autosave()
     }
     syncAudio()
-    art=selectArt(state,path=>{ art=path; draw() })
+    frame=null
+    art=selectArt(state,path=>{ art=path; draw() },shot=>{ frame=shot })
+    if(state && !frame) art='./sunset.png'
     draw()
   }
   function act(action,value) {

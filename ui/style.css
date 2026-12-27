@@ -480,3 +480,27 @@ body { margin: 0; background: #eec398; }
 @media (prefers-reduced-motion: reduce) {
   .truth *, .truth *::before, .truth *::after { animation: none !important; transition: none !important; }
 }
+
+/* The cel masters carry their own colour and framing. Keep hands, faces and props in frame. */
+.cinema.cel.protected:not(.viewing) .backdrop:not(.blurred),
+.cinema.cel.protected:not(.viewing) .outgoing-frame:not(.blurred) {
+  object-fit: contain;
+  object-position: center;
+  height: 100%;
+  transform: none;
+  filter: none;
+}
+.cinema.cel img.actor {
+  object-fit: contain;
+  object-position: center bottom;
+  top: auto;
+  bottom: 0;
+  height: 91%;
+  width: 100%;
+  transform: none;
+  filter: none;
+}
+.cinema.cel.viewing img.actor { height: 100% }
+@media (orientation: portrait) {
+  .cinema.cel:not(.viewing) img.actor { height: 88%; bottom: 0; object-position: center bottom; }
+}

@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {audit,readScenes,exercise} from '../qa/routes.mjs'
 import {createStory} from '../engine/story.js'
-import {collectArt} from './art.js'
+import {stageArt} from './cel.js'
 import spec from '../contract.json' with {type:'json'}
 
 const scenes=await readScenes('.')
@@ -22,17 +22,17 @@ for (const s of Object.values(scenes)) {
     }
   }
 }
-const art=collectArt(JSON.parse(readFileSync('media/art-manifest.json','utf8')),scenes)
-for (const error of art.errors) console.warn('使用旧画面',error)
+const art=stageArt(scenes)
+const sources=new Map(art.assets.map(a=>[a.file,a.source]))
 const stamp=Date.now()
 const tmp='out/build-'+stamp
 mkdirSync(tmp,{recursive:true})
 const files=['index.html','start.js','bell.svg','contract.json','ui/style.css','ui/index.js',
-  'engine/app.js','engine/illustrations.js',...Object.keys(art.files),'engine/story.js','engine/storage.js','media/sound.js','media/after-the-bell.mp3','media/open-window.mp3',
-  ...[1,2,3].map(y=>'story/y'+y+'/scenes.json'),...spec.bg.map(bg=>'media/'+bg+'.svg')]
+  'engine/app.js','engine/illustrations.js',...sources.keys(),'engine/story.js','engine/storage.js','media/sound.js','media/after-the-bell.mp3','media/open-window.mp3',
+  ...[1,2,3].map(y=>'story/y'+y+'/scenes.json')]
 const manifest={}
 for (const path of [...files,'sunset.png']) {
-  const src=path==='sunset.png'?'hub/'+path:path
+  const src=path==='sunset.png'?'hub/'+path:(sources.get(path) ?? path)
   const bytes=readFileSync(src)
   if (path.endsWith('.svg')) {
     assert.match(bytes.toString(),/<svg\b/)
@@ -46,11 +46,11 @@ for (const path of [...files,'sunset.png']) {
 const index=JSON.stringify(art.active)
 writeFileSync(tmp+'/illustrations.json',index)
 manifest['illustrations.json']=createHash('sha256').update(index).digest('hex')
-writeFileSync('out/art-check.json',JSON.stringify(art,null,2))
+writeFileSync('out/cel-manifest.json',JSON.stringify(art,null,2))
 const zip=resolve('out/after-the-bell-v1.0.zip')
 execFileSync('tar',['-a','-cf',zip,'-C',tmp,'index.html','illustrations.json','bell.svg','start.js','contract.json','ui','engine','story','media','sunset.png'])
 if (existsSync('dist')) renameSync('dist','out/previous-'+stamp)
 renameSync(tmp,'dist')
 writeFileSync('out/game-manifest.json',JSON.stringify(manifest,null,2))
 writeFileSync('out/routes.json',JSON.stringify(routes,null,2))
-console.log({han:routes.han,lines:routes.lines,...routes.engine,zip})
+console.log({art:art.assets.length,han:routes.han,lines:routes.lines,...routes.engine,zip})
