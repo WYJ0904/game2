@@ -32,7 +32,7 @@ export async function boot(root) {
     render(root,{
       screen:state?.screen ?? 'title', line,
       scene:state ? {id:state.scene,title:story.byId.get(state.scene).title} : {},
-      bg:state ? story.background(state) : './media/desks.svg',
+      bg:state ? story.background(state) : './sunset.png',
       choices:Object.entries(spec.choices[line.choice] ?? {}).map(([id,label])=>({id,label,memory:story.memory[line.choice]===id})),
       settings:profile.settings,read,notice,replay,canExit:canExit(),
       original:!!state && story.original(state.choices),
