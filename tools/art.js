@@ -65,7 +65,7 @@ export function collectArt(manifest,scenes,root='.',source) {
   return {active,files:Object.fromEntries(files),missing,errors,warnings}
 }
 
-if (resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const source=process.argv[2]==='import'?process.argv[3]:null
   if (source!==null && (!source || !statSync(source).isDirectory())) throw Error('请指定原图目录')
   const result=collectArt(JSON.parse(readFileSync('media/art-manifest.json','utf8')),await readScenes('.'),'.',source)
