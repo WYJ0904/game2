@@ -1,0 +1,89 @@
+* { box-sizing:border-box }
+body { margin:0; background:#0a1016 }
+main {
+  --motion:550ms cubic-bezier(.22,.68,.24,1);
+  display:grid;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:100%;
+  transition:grid-template-columns var(--motion);
+}
+a {
+  display:grid;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  position:relative;
+  place-items:end center;
+  color:#f8f9fa;
+  text-decoration:none;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  background:#080e14;
+}
+a:focus-visible { outline:3px solid ivory; outline-offset:-5px }
+img, a::after {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  pointer-events:none;
+  transition:transform var(--motion),filter var(--motion);
+}
+.case img { object-position:54% center }
+.bell { background:#965128; color:#fff8de }
+a::after {
+  content:"";
+  background:linear-gradient(transparent 43%,rgb(2 8 16 / .12) 57%,rgb(2 7 14 / .83));
+}
+.bell::after { background:linear-gradient(transparent 48%,rgb(52 18 5 / .15) 60%,rgb(37 11 5 / .76)) }
+h1 {
+  z-index:1;
+  position:relative;
+  margin:0 0 max(12dvh,env(safe-area-inset-bottom));
+  font:800 clamp(36px,min(5.1vw,9vh),108px)/1.2 "Microsoft YaHei","PingFang SC",sans-serif;
+  transition:transform var(--motion);
+  letter-spacing:.11em;
+  text-indent:.11em;
+  text-align:center;
+  white-space:nowrap;
+}
+small {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:1em;
+  margin-top:1.25em;
+  font:600 clamp(10px,1vw,18px)/1.3 Arial,sans-serif;
+  letter-spacing:.36em;
+  text-indent:.36em;
+  text-transform:uppercase;
+}
+.case small::before,.case small::after { content:""; width:2.4em; height:2px; background:#ef342a }
+.bell h1 { font-family:"STKaiti","KaiTi","Songti SC","SimSun",serif; font-size:clamp(44px,min(6.4vw,11vh),132px); font-weight:500 }
+.bell small { font-family:Georgia,serif; font-weight:400; letter-spacing:.32em; margin-top:1.1em }
+@media (orientation:portrait) {
+  main { grid-template-columns:100%; grid-template-rows:1fr 1fr }
+  h1 { font-size:min(12vw,7vh); margin-bottom:max(5.5dvh,env(safe-area-inset-bottom)) }
+  .bell h1 { font-size:min(15vw,9vh) }
+  small { font-size:clamp(9px,2.5vw,15px) }
+}
+@media (orientation:landscape) and (hover:hover) and (pointer:fine) {
+  main:has(.case:hover) { grid-template-columns:1.3fr .7fr }
+  main:has(.bell:hover) { grid-template-columns:.7fr 1.3fr }
+  a:hover img { filter:brightness(1.09); transform:scale(1.045) }
+  a:hover h1 { transform:scale(1.065) }
+  main:has(a:hover) a:not(:hover) img { filter:brightness(.62) }
+}
+@media (max-width:760px) and (orientation:landscape) {
+  h1 { font-size:6vw }
+  .bell h1 { font-size:7vw }
+  small { font-size:1.5vw }
+}
+@media (prefers-reduced-motion:reduce) {
+  main, img, h1 { transition:none }
+  a:hover img, a:hover h1 { transform:none }
+}
