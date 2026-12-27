@@ -24,7 +24,13 @@ const pressed = async (name,expected,value)=>assert.equal(await action(name,valu
 const state = ()=>page.evaluate(()=>JSON.parse(localStorage.getItem('after-the-bell:v1:slot:0')))
 const profile = ()=>page.evaluate(()=>JSON.parse(localStorage.getItem('after-the-bell:v1:profile')))
 const position = s=>[s.scene,s.line,s.choices,s.history.length]
+const waitText = ()=>page.locator('.line:not([aria-busy=true])').waitFor()
+async function nextOnce() {
+  await waitText()
+  await key('Space')
+}
 const at = async (id,index)=>{
+  await waitText()
   const s = await state()
   assert.deepEqual([s.scene,s.line],[id,index])
   assert.equal(await page.locator('.play').getAttribute('data-scene'),id)
@@ -56,6 +62,7 @@ async function timed(label,trigger,scene,line,ms) {
 }
 async function lockedAlbum() {
   await click('album')
+  await page.locator('.album .entry strong').first().waitFor()
   assert.deepEqual(await page.locator('.album .entry strong').allTextContents(),Array(7).fill('尚未抵达'))
   assert.equal(await action('replay').count(),0)
   await key('Escape')
@@ -107,22 +114,22 @@ async function run() {
   assert.equal(await state(),null)
   await lockedAlbum()
   await key('Escape')
-  const volume = page.getByRole('slider')
-  assert.equal(await volume.inputValue(),'50')
+  const volume = page.locator('input[name=volume]')
+  assert.equal(await volume.inputValue(),'65')
   await volume.press('ArrowLeft')
-  assert.equal(await volume.inputValue(),'49')
+  assert.equal(await volume.inputValue(),'64')
   await click('muted')
   await click('hints')
   await click('speed',0.5)
   await key('Escape')
-  const expected = {volume:0.49,muted:true,hints:true,speed:0.5}
+  const expected = {volume:0.64,musicVolume:.62,voiceVolume:1,ambientVolume:.5,sfxVolume:.78,muted:true,hints:true,speed:0.5}
   assert.deepEqual((await profile()).settings,expected)
   await page.reload()
   await click('settings')
   await pressed('muted',true)
   await pressed('hints',true)
   await pressed('speed',true,0.5)
-  assert.equal(await volume.inputValue(),'49')
+  assert.equal(await volume.inputValue(),'64')
   await key('Escape')
   await page.reload()
   await action('start').waitFor()
@@ -173,7 +180,7 @@ async function run() {
   await stationary('unread line not skipped',500)
   report.checks.push('automatic advance, pause, manual stop, read-only fast forward')
 
-  for (let i=3;i<seat;i++) await key('Space')
+  for (let i=3;i<seat;i++) await nextOnce()
   await at('P00',seat-1)
   await timed('auto to seat',()=>click('auto'),'P00',seat,await autoMs())
   await pressed('auto',false)
@@ -181,7 +188,7 @@ async function run() {
   assert.equal(await action('exit').count(),0)
   await key('Enter')
   await at('C01',0)
-  for (let i=0;i<lines.C01.length+question;i++) await key('Space')
+  for (let i=0;i<lines.C01.length+question;i++) await nextOnce()
   await at('C02',question)
   assert.ok(await action('auto').isDisabled())
   assert.ok(await action('fast').isDisabled())
@@ -210,8 +217,8 @@ async function run() {
   await stationary('fast stops at decision',500)
   await key('1')
   assert.deepEqual((await state()).choices,{D01:'argue'})
-  await key('Space')
-  await key('Space')
+  await nextOnce()
+  await nextOnce()
   await action('skipWarning').waitFor()
   assert.ok(await action('auto').isDisabled())
   await click('skipWarning')

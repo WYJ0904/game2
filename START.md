@@ -1,3 +1,7 @@
+# 当前为本地演出返工分支
+
+请先读 PERFORMANCE.md、performance/DIRECTION.md、performance/REFERENCE.md。当前 923 条记录逐句配置，短发乔宁以 performance/actors/short-reference.png 为准。以下为前版存档，不能用其发布授权。
+
 ## 本地发行候选交接
 
 本轮工作已合并，V1.0 正式美术以用户指定的 OpenAI 赛璐璐试稿为准。当前 WebP 发行准备以 WEBP-RELEASE.md 和 deploy/README.md 为准。详情见 README.md、art-source/CHARACTERS.md、art-source/direction.json 与 media/CREDITS.md。保留以下早期任务分工、SVG 协议与路由变更记录供追溯。画面实际使用 view.art 和已编译的 illustrations.json，view.bg 只负责逻辑场景与音频。早期 17 张 SVG 没有进入剧情发布包。无权由任何单一 dist 覆盖门户或另一款游戏。

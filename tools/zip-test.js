@@ -19,7 +19,7 @@ const server=createServer((req,res)=>{
   const name=path==='/'?'index.html':path.slice(1)
   if(!Object.hasOwn(manifest,name))return res.writeHead(404).end()
   const type={js:'text/javascript',html:'text/html',css:'text/css',json:'application/json',webp:'image/webp',svg:'image/svg+xml',mp3:'audio/mpeg'}[name.split('.').at(-1)]
-  res.writeHead(200,{'Content-Type':type,'Content-Length':statSync(root+'/'+name).size})
+  res.writeHead(200,{'Cache-Control':'private, max-age=600','Content-Type':type,'Content-Length':statSync(root+'/'+name).size})
   createReadStream(root+'/'+name).pipe(res)
 })
 await new Promise(r=>server.listen(0,'127.0.0.1',r))
@@ -67,7 +67,12 @@ try{
     await click('title')
   }
   assert.deepEqual(report.errors,[])
-  assert.equal(new Set(report.audio).size,2)
+  const loaded=new Set(report.audio)
+  const shared=Object.keys(manifest).filter(k=>/^media\/(music|audio)\/.*\.mp3$/.test(k))
+  assert.equal(shared.length,24)
+  for(const file of shared)assert.ok(loaded.has(file.split('/').at(-1)),file)
+  assert.ok(loaded.size>shared.length,'missing dialogue')
+  report.uniqueAudio=loaded.size
   report.pass=true
 }finally {
   writeFileSync(out+'/report.json',JSON.stringify(report,null,2))

@@ -8,11 +8,11 @@ import { createStory } from '../../dist/engine/story.js'
 import spec from '../../dist/contract.json' with {type:'json'}
 
 const [dir, url='http://127.0.0.1:4174/', ...requested] = process.argv.slice(2)
-assert(dir, 'node qa/capture/events.mjs OUTPUT [URL [bed xu qiao duty truth birthday | camp | smoke | choice]]')
+assert(dir, 'node qa/capture/events.mjs OUTPUT [URL [bed xu qiao duty truth birthday | street | camp | smoke | choice]]')
 const events = {
   bed:['C02',4,11], xu:['C01',0,31], qiao:['C07',0,22],
   duty:['C04',0,38], truth:['C08',8,58], birthday:['C13',0,71],
-  camp:['C02',0,44], smoke:['C02',4,6], choice:['C08',33,38]
+  street:['C06',17,38], camp:['C02',0,44], smoke:['C02',4,6], choice:['C08',33,38]
 }
 const list = requested.length ? requested : ['bed','xu','qiao','duty','truth','birthday']
 for (const name of list) assert(Object.hasOwn(events,name),name)

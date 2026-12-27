@@ -17,7 +17,7 @@ const expected = new Set([
   'engine/app.js','engine/illustrations.js','engine/storage.js','engine/story.js','media/sound.js',
   'story/y1/scenes.json','story/y2/scenes.json','story/y3/scenes.json',
 ])
-const media = /^(?:sunset\.webp|media\/(?:after-the-bell|open-window)\.mp3|media\/cel\/[\w-]+\/[\w-]+\.[a-f0-9]{16}\.webp)$/
+const media = /^(?:sunset\.webp|media\/(?:music\/(?:0[1-9]|10)|audio\/(?:chair|click|crack|door|dorm|message|night|page|plate|rain|restaurant|room|street|yard)|voice\/(?:C\d{2}|E[1-7]|P00)-\d{3})\.mp3|media\/cel\/[\w-]+\/[\w-]+\.[a-f0-9]{16}\.webp)$/
 const fail = (at,category)=>problems.push({at,category})
 const network = /(?:https?|wss?|ftp):\/\/|(?:['"(=]\s*\/\/)[\w.-]+\.[a-z]{2,}|\/api\/|mailto:|tel:|\b(?:XMLHttpRequest|WebSocket|WebTransport|EventSource|sendBeacon|RTCPeerConnection|geolocation|getUserMedia|serviceWorker|postMessage)\b|document\.cookie/i
 const identifiers = /[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:^|\D)(?:1[3-9](?:[ -]?\d){9}|0\d{2,3}-?\d{7,8}|\d{17}[\dX])(?:$|\D)|(?:微信号?|QQ号?|学号|身份证号?|手机号|账号|群号|姓名)\s*[:：=]\s*[\w\u4e00-\u9fff-]{2,}|(?:[a-z]:[\\/]+Users[\\/]|\/Users\/|\/home\/)|(?:api[_-]?key|access[_-]?token|password|secret)\s*[:=]\s*["'][^"']+/i
@@ -41,7 +41,11 @@ for (const entry of readdirSync(root,{recursive:true,withFileTypes:true})) {
   texts.set(p,text)
   const body = text.replace('xmlns="http://www.w3.org/2000/svg"','').normalize('NFKC')
   if (network.test(body)) fail(p,'network or browser data API requires review')
-  if (identifiers.test(body)) fail(p,'possible contact, credential or private file path')
+  // Only omit content digests already matched against the local inventory.
+  // Long runs of decimal digits in a WebP hash can resemble a phone number.
+  const checked=p==='illustrations.json'?body.replace(/\.\/(media\/cel\/[\w-]+\/[\w-]+\.([a-f0-9]{16})\.webp)/g,
+    (whole,file,digest)=>manifest[file]?.startsWith(digest)?whole.replace(digest,'digest'):whole):body
+  if (identifiers.test(checked)) fail(p,'possible contact, credential or private file path')
   if (/<(?:form|iframe)\b|\.innerHTML\s*=|\beval\s*\(/i.test(body)) fail(p,'active markup or evaluator requires review')
   for (const [i,line] of body.split('\n').entries()) {
     if (!/\bfetch\s*\(/.test(line)) continue
@@ -80,9 +84,13 @@ for (const year of [1,2,3]) {
 if (counts.scenes!==23) fail('story','incomplete scene list')
 for (const shot of JSON.parse(texts.get('illustrations.json') || '[]')) {
   counts.shots++
-  for (const path of [shot.path,shot.sprite].filter(Boolean)) {
+  for (const path of [shot.path,...shot.actors.map(a=>a.src)].filter(Boolean)) {
     if (!/^\.\/media\/cel\/[\w-]+\/[\w-]+\.[a-f0-9]{16}\.webp$/.test(path) || !files.has(path.slice(2)))
       fail('shot #'+counts.shots,'missing or nonlocal illustration')
+  }
+  if (shot.shot.voice) {
+    const key=shot.scene+'-'+String(shot.from).padStart(3,'0')
+    if(shot.shot.voice!=='./media/voice/'+key+'.mp3' || !files.has(shot.shot.voice.slice(2)))fail(key,'invalid voice binding')
   }
   if (!shot.path || !seen.has(shot.scene)) fail('shot #'+counts.shots,'invalid shot')
 }

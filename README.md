@@ -1,6 +1,6 @@
 # 下课见 · After the Bell
 
-V1.0 WebP 本地发行准备版。当前实测结果及发布边界见 [维护交接](WEBP-RELEASE.md)。简体中文，纯静态、无登录、无联网模型、无云档。剧情与镜头文件包含剧透。请使用本地 HTTP 服务，双击 file 协议下的 HTML 不属于支持的运行方式。
+当前分支为演出返工试玩版，禁止发布。请先阅读 [本轮演出交接](PERFORMANCE.md)，其中标明未完成的中文配音。此前的 [WebP 维护交接](WEBP-RELEASE.md) 仅供历史参考。简体中文，纯静态、无登录、无联网模型、无云档。剧情与镜头文件包含剧透。请使用本地 HTTP 服务，双击 file 协议下的 HTML 不属于支持的运行方式。
 
 ## 启动
 
@@ -41,4 +41,4 @@ npm run preview
 
 [定妆及连续性](art-source/CHARACTERS.md) · [屏幕交接](art-source/HANDOFF.md) · [素材来源](media/CREDITS.md) · [浏览器测试说明](qa/README.md)
 
-原始剧情结构为 media/art-manifest.json。正式构建按 art-source/direction.json 和 framing.json 将镜头与原画绑定，生成 out/cel-manifest.json。镜头跨多句时可复用，情节有变化则转切。正式包仅保留运行字段，原稿、清单、开发文档、旧 SVG 场景不随包发布。PNG 母版保留在 art-source 和 hub。运行包内的 WebP 带内容摘要，引用由构建器生成。历史 Gemini 接收目录仅用于旧方案核查，不能覆盖已批准原图。
+返工构建按 performance/boards 的三个逐句镜头表和角色状态绑定素材，生成 out/cel-manifest.json。镜头跨多句时可复用，情节有变化则转切。正式包仅保留运行字段，原稿、清单、开发文档、旧 SVG 场景不随包发布。PNG 母版保留在 art-source 和 hub。运行包内的 WebP 带内容摘要，引用由构建器生成。历史 Gemini 接收目录仅用于旧方案核查，不能覆盖已批准原图。
