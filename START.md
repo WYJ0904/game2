@@ -1,4 +1,4 @@
-# 那次真心话 · 本地 V1.0
+# 下课见 · 本地 V1.0
 先读 PLAN.md 与 contract.json、sample.json。只在自己的分支与下列责任目录内写入并本地提交。不要改共享文件、切分支、部署、推送、建远端、碰生产或写 game1。不要存真人资料。若工作区根有 .owner，已有对话负责，先核对 git 状态，禁止同时写入。A 依次合并。
 B game2/b → ui/，C game2/c → story/y1/，D game2/d → story/y2/，E game2/e → story/y3/，F game2/f → media/，G game2/g → qa/。主目录 C:\Users\78252\Desktop\编程\game2，A 独占。运行时使用相对路径、原生 ES 模块与 JSON，零外部请求。
 ## 剧情
@@ -8,4 +8,7 @@ media/<bg>.svg 用 contract.json 全部场景名，16:9 原创精致插画，主
 ## B 与 G
 ui/index.js 导出 render(root,view,act)，ui/style.css 由 A 链入。A 每次操作同步重绘，B 负责弹层、键盘、显示自适应、自动与快进计时、文字速度效果及事件清理。所有文本安全写入。view 如下
     {screen:'title'|'play'|'credits', scene:{id,title}, line:{text,who?,warning?,seat?,choice?}, bg:'./media/desks.svg', choices:[{id,label,memory:boolean}], settings:{volume:0.5,muted:false,hints:false,speed:1}, history:[{scene,title,who,text,index}], slots:[null|{title,scene,time,preview}], album:[{id,title,unlocked,original}], read:boolean, canExit:boolean, notice:string, replay:boolean, original:boolean}
-slots 下标 0 自动，1–6 手动，time 毫秒时间戳。speed 0.5/1/2/0 (瞬显)，音量 0–1。history 为当前行之前的记录，index 是可回退目标。album 含 E1–7，原线另标。read 是当前行此前已读。未开局 scene、line 为空对象。act(name,value?) 支持 start、next、seat、exit、choose(optionId)、skipWarning、save(1..6)、load(0..6)、back(index)、settings(部分对象)、title、replay(结局 id)、dismiss。seat 与 exit 由 B 据 line.seat 与 canExit 显示。warning 行 B 提供跳过。replay 禁止保存与回退。自动、已读快进不得代选，弹窗暂停。片尾有返回标题。关键点击元素给 data-action 属性等于上述动作名，参数放 data-value；菜单用 slots、history、album、settings，关闭用 close。G 以此写浏览器验收，A 负责启动本地服务器。G 只交测试脚本与说明，本地证据放 qa/evidence 或由 A 运行。独立包构建 npm run build，预览 npm start。存储键 truth-unspoken:v1:slot:0..6、profile。
+slots 下标 0 自动，1–6 手动，time 毫秒时间戳。speed 0.5/1/2/0 (瞬显)，音量 0–1。history 为当前行之前的记录，index 是可回退目标。album 含 E1–7，原线另标。read 是当前行此前已读。未开局 scene、line 为空对象。act(name,value?) 支持 start、next、seat、exit、choose(optionId)、skipWarning、save(1..6)、load(0..6)、back(index)、settings(部分对象)、title、replay(结局 id)、dismiss。seat 与 exit 由 B 据 line.seat 与 canExit 显示。warning 行 B 提供跳过。replay 禁止保存与回退。自动、已读快进不得代选，弹窗暂停。片尾有返回标题。关键点击元素给 data-action 属性等于上述动作名，参数放 data-value；菜单用 slots、history、album、settings，关闭用 close。G 以此写浏览器验收，A 负责启动本地服务器。G 只交测试脚本与说明，本地证据放 qa/evidence 或由 A 运行。独立包构建 npm run build，预览 npm start。存储键 after-the-bell:v1:slot:0..6、profile。
+
+## A 最新变更 · 《下课见》 After the Bell
+项目、页面标题、品牌、说明和验收统一使用《下课见》（After the Bell），独立包根 index.html，统一挂载 /after-the-bell/。剧情、E1 章节名、玩法、决策 ID 不变。存储前缀 after-the-bell:v1:。根 / 由 A 制作，无脚本无导航无按钮无简介。左侧《裂痕档案》冷暗红色悬疑主视觉，右侧《下课见》暖色校园夕阳，整幅点击，直接叠加标题。桌面及横屏左右各半，悬停渐变为 60/40，轻推镜头、调整明暗。手机竖屏上下等分。旧首页 /fracture-files/，保留旧深链、账号、API 与存档。只在独立副本本地验证。
