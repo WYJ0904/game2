@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync,readdirSync,statSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
+import {takeStatus} from './dialogue.js'
 const read=path=>JSON.parse(readFileSync(path,'utf8'))
 const hash=file=>createHash('sha256').update(readFileSync(file)).digest('hex')
 const catalog=read('out/cel-manifest.json')
@@ -24,20 +25,15 @@ for(const [id,name] of Object.entries(names)){
   }
 }
 csv('cast',cast)
-const takes=[...read('performance/voice-side.json').files,...read('performance/voice-teachers.json')]
+const describe=takeStatus()
 const speech=[['编号','角色','台词','配音状态','文件','试听备注']]
 const status={}
 for(const row of catalog.dialogue){
-  const sample=takes.find(t=>t.id===row.id)
-  assert.equal(!!sample,row.available,row.id)
-  if(sample){
-    assert.equal(sample.text.replace(/[“”]/g,''),row.text.replace(/[“”]/g,''),row.id)
-    assert.equal(sample.who==='英语老师'?'英语班主任':sample.who,row.who,row.id)
-    assert.equal(hash(sample.path),receipts['media/voice/'+row.id+'.mp3'])
-  }
-  const key=!sample?'未生成':sample.needsReview||sample.review.includes('待复核')?'已试听，待复核':'已试听'
-  status[row.id]=key
-  speech.push([row.id,row.who,row.text,key,sample?.path||'',sample?.note||sample?.review||'Sound 声线保存受阻'])
+  const {state,note}=describe(row)
+  const file=row.available?'performance/voice/'+row.id+'.mp3':''
+  if(file)assert.equal(hash(file),receipts['media/voice/'+row.id+'.mp3'])
+  status[row.id]=state
+  speech.push([row.id,row.who,row.text,state,file,note])
 }
 csv('dialogue',speech)
 const audit=read('qa/rework/report/dist/audit.json')
@@ -60,7 +56,7 @@ for(const [file,src] of Object.entries(catalog.sound))assets.push([src,file,file
 csv('inventory',assets)
 const summary={cast:cast.length-1,roles:Object.keys(names).length,actorsInGame:catalog.assets.filter(x=>x.portrait).length,
   selectedRoles:new Set(catalog.active.flatMap(f=>f.actors.map(a=>a.id))).size,backgrounds:catalog.assets.filter(x=>!x.portrait).length,
-  voices:catalog.dialogue.length,recorded:takes.length,byStatus:Object.fromEntries(Object.entries(Object.groupBy(catalog.dialogue,x=>status[x.id])).map(([k,v])=>[k,v.length])),
+  voices:catalog.dialogue.length,recorded:catalog.dialogue.filter(x=>x.available).length,byStatus:Object.fromEntries(Object.entries(Object.groupBy(catalog.dialogue,x=>status[x.id])).map(([k,v])=>[k,v.length])),
   files:Object.keys(receipts).length,zipBytes:statSync('out/after-the-bell-v1.0.zip').size,zipSHA256:hash('out/after-the-bell-v1.0.zip')}
 assert.ok(existsSync('dist/media/music/10.mp3'))
 writeFileSync('out/performance-summary.json',JSON.stringify(summary,null,2))

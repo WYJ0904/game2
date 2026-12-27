@@ -1,6 +1,7 @@
 import {readFileSync,existsSync,readdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {inspectPng} from './art.js'
+import {dialogue as collectDialogue,lineId,readBoards,readJSON,sha} from './dialogue.js'
 
 const retakes = new Set([
   'approved/C08-01','approved/C08-02','approved/C08-03','approved/confession','approved/quiet',
@@ -8,7 +9,6 @@ const retakes = new Set([
   'extra/shopping','extra/track','extra/rain','meals/arrival','meals/talk','meals/after',
   'graduation/group','graduation/pair','graduation/request','endings/e1','endings/e2'
 ])
-const code=(scene,n)=>scene+'-'+String(n).padStart(3,'0')
 function sourceFor(key) {
   if(key==='approved/C08-02') return 'performance/actors/short-reference.png'
   if(retakes.has(key)) return 'performance/retake/'+key+'.png'
@@ -17,7 +17,7 @@ function sourceFor(key) {
 }
 
 export function stageArt(scenes) {
-  const assets=new Map(),active=[],sound=new Map(),dialogue=[]
+  const assets=new Map(),active=[],sound=new Map()
   function asset(key) {
     if (!assets.has(key)) {
       assert.match(key,/^[\w-]+\/[\w-]+(?:\/[\w-]+)?$/)
@@ -40,17 +40,23 @@ export function stageArt(scenes) {
     sound.set(path,source)
     return './'+path
   }
-  const boards=Object.assign({},...[1,2,3].map(y=>JSON.parse(readFileSync('performance/boards/y'+y+'.json','utf8'))))
+  const boards=readBoards()
+  const records=collectDialogue(scenes,boards)
+  const dialogue=[...records.values()].map(({id,who,text,available})=>({id,who,text,available}))
+  if(existsSync('performance/recording/imports.json')){
+    for(const [id,take] of Object.entries(readJSON('performance/recording/imports.json'))){
+      const row=records.get(id)
+      assert(row?.available&&row.signature===take.signature,id+' 外部录音或台词已变')
+      assert.equal(sha(readFileSync('performance/voice/'+id+'.mp3')),take.sha256,id+' 外部录音内容已变')
+    }
+  }
   for(const [scene,{lines}] of Object.entries(scenes)) {
     const list=boards[scene]
     assert.equal(list?.length,lines.length,scene)
     lines.forEach((line,i)=>{
       const {variants=[],...base}=list[i]
-      const key=code(scene,i)
-      const who=line.who || base.spoken
-      const recording=existsSync('performance/voice/'+key+'.mp3')
-      if(who) dialogue.push({id:key,who,text:base.say || line.text,available:recording})
-      assert.ok(!recording||who,'语音不对应 '+key)
+      const key=lineId(scene,i)
+      const recording=records.get(key)?.available
       for(const [j,v] of [...variants,{}].entries()){
         const {when,...overrides}=v
         const shot={...base,...overrides}
