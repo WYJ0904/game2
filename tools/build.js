@@ -28,7 +28,7 @@ const stamp=Date.now()
 const tmp='out/build-'+stamp
 mkdirSync(tmp,{recursive:true})
 const files=['index.html','start.js','bell.svg','contract.json','ui/style.css','ui/index.js',
-  'engine/app.js','engine/illustrations.js',...Object.keys(art.files),'engine/story.js','engine/storage.js','media/sound.js',
+  'engine/app.js','engine/illustrations.js',...Object.keys(art.files),'engine/story.js','engine/storage.js','media/sound.js','media/after-the-bell.mp3','media/open-window.mp3',
   ...[1,2,3].map(y=>'story/y'+y+'/scenes.json'),...spec.bg.map(bg=>'media/'+bg+'.svg')]
 const manifest={}
 for (const path of [...files,'sunset.png']) {

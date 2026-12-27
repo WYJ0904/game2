@@ -9,7 +9,7 @@ return resolve(site)
 }
 const port=Number(process.env.PORT || (dual?4173:4174))
 const api=dual?(await import('../out/legacy/functions/_lib/handlers.mjs')).handleGameApiRequest:null
-const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.md':'text/plain'}
+const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.mp3':'audio/mpeg','.md':'text/plain'}
 let root=activeSite()
 function readRoutes() { return dual?new Map(readFileSync(root+'/_redirects','utf8').trim().split('\n').map(row=>row.split(' '))):new Map() }
 let routes=readRoutes()

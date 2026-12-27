@@ -35,11 +35,11 @@ export async function boot(root) {
     const bg=state && story.background(state).split('/').pop().split('.')[0]
     const key=quiet?'':[state.scene,bg,volume].join('/')
     if (key===ambientKey) return
-    stopAmbient?.()
+    stopAmbient?.(quiet)
     stopAmbient=null
     ambientKey=key
     if (!quiet) {
-      try { stopAmbient=sound.ambience?.(state.scene,bg,volume) }
+      try { stopAmbient=sound.ambience(state.scene,bg,volume) }
       catch { warn('环境声暂时不可用，可继续阅读。') }
     }
   }
@@ -136,7 +136,7 @@ export async function boot(root) {
     }
     enter()
   }
-  function background() { pause(); stopAmbient?.(); stopAmbient=null; ambientKey=''; autosave() }
+  function background() { pause(); stopAmbient?.(true); stopAmbient=null; ambientKey=''; autosave() }
   window.addEventListener('pagehide',background)
   document.addEventListener('visibilitychange',()=>{ if (document.hidden) background(); else syncAudio() })
   draw()
