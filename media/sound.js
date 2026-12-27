@@ -114,4 +114,3 @@ export function play(id, volume) {
     return silent
   }
 }
-
