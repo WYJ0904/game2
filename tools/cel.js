@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import direction from '../art-source/direction.json' with {type:'json'}
+import framing from '../art-source/framing.json' with {type:'json'}
 import manifest from '../media/art-manifest.json' with {type:'json'}
 import {inspectPng} from './art.js'
 
@@ -33,7 +34,7 @@ export function stageArt(scenes) {
       const sprite=actor?asset('portraits/'+actor):undefined
       const previous=active.at(-1)
       if(previous?.id===id && previous.path===path && previous.sprite===sprite)previous.to=i
-      else active.push({id,scene,from:i,to:i,when,path,sprite})
+      else active.push({id,scene,from:i,to:i,when,path,sprite,focus:framing[name]})
     }
   }
   return {active,assets:[...assets.values()]}

@@ -391,6 +391,13 @@ function project(state, v, changed) {
   }
   const frame = state.photo
   frame.dataset.asset = v.frame?.id || ''
+  const focus = v.frame?.focus
+  frame.classList.toggle('reframed', !!focus)
+  if (focus) {
+    const [left,right] = focus
+    frame.style.setProperty('--cut-height', (56.25 / (right-left))+'vw')
+    frame.style.setProperty('--cut-left', (100*left / (1-right+left))+'%')
+  }
   cinema.classList.toggle('cel', !!v.frame)
   const sprite = v.screen==='play' && v.frame?.sprite
   if (sprite !== state.spritePath) {
