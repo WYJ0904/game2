@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {collectArt,inspectPng} from '../tools/art.js'
 import {illustrations} from '../engine/illustrations.js'
 
-const shots=[1,2,3].map((n,i)=>({id:'C08-0'+n,scene:'C08',from:[26,27,35][i],to:[26,34,36][i],path:'./media/gemini/C08/C08-0'+n+'.png'}))
+const shots=[1,2,3].map((n,i)=>({id:'C08-0'+n,scene:'C08',from:[26,27,35][i],to:[26,34,36][i],path:'./media/cel/approved/C08-0'+n+'.1234567890abcdef.webp'}))
 test('original image validation rejects truncation and non-image responses',()=>{
   const img=readFileSync('hub/sunset.png')
   assert.ok(inspectPng(img).width>0)
@@ -16,7 +16,7 @@ test('C08 caches two upcoming frames and never paints a stale or failed request'
   const requested=[],displayed=[]
   const select=illustrations(shots,()=>true,path=>{
     requested.push(path)
-    return path.includes('02.png')?Promise.reject(Error('missing')):Promise.resolve(true)
+    return path.includes('02.')?Promise.reject(Error('missing')):Promise.resolve(true)
   })
   const show=line=>{
     const paint=path=>displayed.push(path)

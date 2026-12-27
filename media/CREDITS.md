@@ -1,12 +1,12 @@
 # 《下课见》 After the Bell · 视听素材来源
 
-## V1.0 本地发行候选
+## V1.0 WebP 发行准备版
 
-游戏剧情随包提供 72 张场景或事件 CG 与 6 张透明独立人物立绘，均按角色设定和现有剧本创作。C08-02 是用户从 Google Drive 指定的 1672×941 原始 PNG，完整 SHA-256 为 d854787c974ec71102a99a1a04765d307047d0fd5377cb0845438ed1b43384a3。其他 77 张由内置 imagegen 模型按同一基准生成。现有标题封面和门户右侧使用项目早期生成的 sunset.png，门户左侧只在本地集成预览引用原版《裂痕档案》的 hero-opening.webp。主体软件和其他素材的授权由各自权利人决定，不向第三方另授素材许可。
+游戏剧情随包提供 72 张场景或事件 CG 与 6 张透明独立人物立绘，均按角色设定和现有剧本创作。C08-02 的源文件是用户从 Google Drive 指定的 1672×941 原始 PNG，完整 SHA-256 为 d854787c974ec71102a99a1a04765d307047d0fd5377cb0845438ed1b43384a3。其他 77 张由内置 imagegen 模型按同一基准生成。现有标题封面和门户右侧使用项目早期生成的 sunset.png，门户左侧只在本地集成预览引用原版《裂痕档案》的 hero-opening.webp。主体软件和其他素材的授权由各自权利人决定，不向第三方另授素材许可。
 
 原程序署名保留为 [Original software by WYJ0904](https://www.thewyj.uk)。旧作原程序采用 AGPL-3.0-only 附带署名条款，其独立剧情、影像、品牌另有权利边界。合成预览保留完整 LICENSE、NOTICE、ATTRIBUTION.md、ASSET_LICENSE.md、THIRD_PARTY_NOTICES.md 与 Vite 生成的依赖声明。独立《下课见》ZIP 不含该游戏代码和素材。
 
-全量清单由 node tools/inventory.js 在构建并集成后输出。out/assets.csv 标明来源、使用场次、尺寸、字节和校验值，out/shots.csv 逐段列出原始行号、条件、画面文件和立绘。bell.svg 仅为网页图标，所有剧情场景均使用 PNG。
+全量清单由 node tools/inventory.js 在构建并集成后输出。out/assets.csv 标明来源、使用场次、尺寸、字节和校验值，out/shots.csv 逐段列出原始行号、条件、画面文件和立绘。bell.svg 仅为网页图标，所有剧情场景运行时均使用 WebP。源 PNG 不变，书桌相纸由 tools/photo.js 对毕业原件做透视贴合，合成中间文件不分发。角色立绘的透明度逐像素保留。
 
 ## 历史联调资产，仅保留在源码或原始位置
 

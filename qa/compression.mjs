@@ -12,9 +12,10 @@ const raw=src=>sharp(src).ensureAlpha().raw().toBuffer()
 const sha=f=>createHash('sha256').update(readFileSync(f)).digest('hex')
 const active=readFileSync('out/active.txt','utf8').trim()
 const info=JSON.parse(readFileSync('dist/illustrations.json'))
-const old=JSON.parse(readFileSync('out/webp-check/cel-manifest.json')).active
+// SHA-256 of JSON.stringify(active) from the accepted 4b3c9f6 PNG build.
+const old='6c2fb47ea86343b88cc1d682f8201545a11bf76d95531ccef2b4e050c24e7e32'
 const bindings=f=>f.map(s=>({...s,path:s.path.replace(/\.[0-9a-f]{16}\.webp$/,'.png'),sprite:s.sprite?.replace(/\.[0-9a-f]{16}\.webp$/,'.png')}))
-assert.deepEqual(bindings(info),bindings(old))
+assert.equal(createHash('sha256').update(JSON.stringify(bindings(info))).digest('hex'),old)
 const counts={alphaPlanes:0,checked:0}
 for(const f of files){
   const target='dist/'+f.file

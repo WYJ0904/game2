@@ -62,6 +62,8 @@ try {
     const offset=report.requests.length
     await p.goto('http://127.0.0.1:'+server.address().port+'/')
     await p.locator('[data-action=load][data-value="0"]').click()
+    await p.locator('.play[data-scene=C08]').waitFor()
+    await p.locator('img.backdrop').evaluate(img=>img.decode())
     await p.waitForLoadState('networkidle')
     assert.ok(report.requests.slice(offset).some(r=>r===links[0]))
     await p.evaluate(()=>{
