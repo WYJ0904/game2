@@ -1,5 +1,5 @@
 # 《下课见》演出返工规范
-主仓 rework/vn-performance，主仓目录 C:\Users\78252\Desktop\编程\game2。只写自己认领的目录，不推送、不动生产、不删除旧文件。原画不应照搬其他游戏。所有乔宁画面使用 performance/actors/short-reference.png 清爽自然黑短发，不许辫子、长发或发圈。原程序和存档的 scene 和零基 line 主键不变。旧图里有长发乔宁时由 A 统一替换，不允许引用旧版人物素材。
+主仓 rework/vn-performance，主仓目录 `game2/`。只写自己认领的目录，不推送、不动生产、不删除旧文件。原画不应照搬其他游戏。所有乔宁画面使用 performance/actors/short-reference.png 清爽自然黑短发，不许辫子、长发或发圈。原程序和存档的 scene 和零基 line 主键不变。旧图里有长发乔宁时由 A 统一替换，不允许引用旧版人物素材。
 ## 剧本组
 C、D、E 分别只写主仓 performance/boards/y1.json、y2.json、y3.json。按 story/y*/scenes.json 逐句手工审读配置，格式为 { "C01": [ {...}, ... ], ...}。每一条原始记录必须有一条独立对应记录，包含被条件过滤的行。不得增删改变原始顺序，不更改原有 who、对白或条件，必须更正文字时用单独字段 rewrite，仅限无 who 的旁白。若发现引号内完整直接台词没有 who，另加字段 spoken:"角色名"，以及 say:"仅说出的原句"。必须和我确认配音。请重视场景连续、各角色真实在场及姿态、物件的转折，避免机械重复和单纯移动。
 每条记录固定字段如下

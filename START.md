@@ -8,7 +8,7 @@
 
 # 下课见 · 本地 V1.0
 先读 PLAN.md 与 contract.json、sample.json。只在自己的分支与下列责任目录内写入并本地提交。不要改共享文件、切分支、部署、推送、建远端、碰生产或写 game1。不要存真人资料。若工作区根有 .owner，已有对话负责，先核对 git 状态，禁止同时写入。A 依次合并。
-B game2/b → ui/，C game2/c → story/y1/，D game2/d → story/y2/，E game2/e → story/y3/，F game2/f → media/，G game2/g → qa/。主目录 C:\Users\78252\Desktop\编程\game2，A 独占。运行时使用相对路径、原生 ES 模块与 JSON，零外部请求。
+B game2/b → ui/，C game2/c → story/y1/，D game2/d → story/y2/，E game2/e → story/y3/，F game2/f → media/，G game2/g → qa/。主目录 `game2/`，A 独占。运行时使用相对路径、原生 ES 模块与 JSON，零外部请求。
 ## 剧情
 每人只交本目录 scenes.json，格式同 sample.json，数组内按计划场号。每场 {id,title,lines}，第一行给 bg。每行 {text,who?,bg?,sfx?,when?,choice?,warning?}，text 纯文本，建议不超过 48 中文字，who 用化名字符串，背景沿用至切换。when 为多键 AND，每键单值或数组 OR，仅能检查已选项。条件分行，不嵌套。选项行只带 choice 编号与提示文案，选项由引擎生成；后接 when 分行实现独立即时反馈、后续回响。特殊 when 键 route 取 original 或 rewrite，限终章使用。P00 最后一行加 seat:true，由引擎生成找座位与隐藏退出。敏感段落首行加 warning:"提示内容"，连续敏感行都加同样 warning，跳过整组后给普通行必要事实，不跳过决定。E7 无选择记录。各结局最后一行后引擎自动收录并呈现片尾。D01–04 在 C02–05，D05–09 在 C07–11，D10–14 在 C12、13、13、14、15。三组目标各 5400–6800 汉字，先原线，确保原创、口语和连贯。
 ## F

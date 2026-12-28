@@ -16,7 +16,7 @@ G 构建索引为 `out/cel-manifest.json`、`out/compression.json` 与 `out/game
 
 ## 实际随包声音
 
-- 人物配音来自用户指定的 [Gemini R5 正式交付](https://drive.google.com/drive/folders/1QHF3aKrEjf45RHPpu3bJbPknzIZulNLb)，剧本版次 `44708e055632040f`。35 卷、405 条单声道 48 kHz、16 位 WAV，26 名角色。在用 405 份 MP3 对应 416 个演出状态，其中 5 份为同角色 R5 剪接。原始交付、直编码和实际剪接哈希分别登记。旧试音未另行混入。
+- 人物配音来自用户指定的 Gemini R5 正式交付，剧本版次 `44708e055632040f`。35 卷、405 条单声道 48 kHz、16 位 WAV，26 名角色。在用 405 份 MP3 对应 416 个演出状态，其中 5 份为同角色 R5 剪接。原始交付、直编码和实际剪接哈希分别登记。旧试音未另行混入。
 - 项目 [10 首原创配乐](../performance/music/README.md) 和 [环境、事件资产记录](../performance/audio/README.md) 保留早期 Sound 制作信息。随包以实际文件为准。01、06、08 来自 music，其余 7 首来自 mix。
 - 七段环境循环为 room、yard、dorm、street、restaurant、rain、night。其中 yard、street、restaurant 使用 mix 副本。
 - 十三种独立事件录音为 click、page、crack、message、chair、door、plate 以及 mix 内的 bell、desk、glasses、shutter、steps、tap。Web Audio 负责本地调度和混音。早期合成效果及仅含两条音轨的清单留作历史依据。

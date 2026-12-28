@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { readScenes, routes } from '../routes.mjs'
 import { createStory } from '../../dist/engine/story.js'
 
-const out = process.argv[2] || "C:/Users/78252/Documents/下课见-V1.0-演出返工/layout"
+const out = process.argv[2] || 'qa/rework/report/layout'
 const raw = await readFile('dist/illustrations.json')
 const frames = JSON.parse(raw)
 const story = createStory(Object.values(await readScenes('dist')),JSON.parse(await readFile('dist/contract.json')))

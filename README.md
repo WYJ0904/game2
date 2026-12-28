@@ -1,5 +1,14 @@
 # 下课见 · After the Bell
 
+[在线试玩](https://game.thewyj.uk/after-the-bell/) · [AGPL-3.0-only](LICENSE) · [署名](NOTICE) · [独立内容](ASSET_LICENSE.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+
+Original software by [WYJ0904](https://www.thewyj.uk) — [https://www.thewyj.uk](https://www.thewyj.uk)
+
+《下课见》是一部可以从十四个选择走向七个结局的中文视觉小说。WYJ0904 有权授权的原创程序代码采用 GNU AGPL 第 3 版。请按 [NOTICE](NOTICE) 保留作者及主页署名。剧情、美术、配音、音乐和品牌等独立内容的授权范围见 [ASSET_LICENSE.md](ASSET_LICENSE.md)。
+
+[当前版本与构建说明](G4.md)
+
+
 > [G4 当前维护说明](G4.md) · 下文为截至 G3 的版本记录。现行版以 G4 代码、签名清单与发行报告为准。
 
 ## 历史版本说明
