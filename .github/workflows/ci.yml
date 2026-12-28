@@ -1,0 +1,72 @@
+name: Game2 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game2-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: github.repository == 'WYJ0904/game2' && github.event.repository.private == false
+    name: G4 build, story, voices and browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Prepare the standard Linux image
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libarchive-tools ffmpeg
+          command -v bsdtar ffmpeg ffprobe
+          chrome="$(command -v google-chrome)"
+          "$chrome" --version
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+      - run: npm ci --no-fund --no-audit
+      - run: npm test
+      - name: Build the standalone ZIP and exercise all seven routes
+        run: npm run build
+      - name: Verify assets, script signatures and branches
+        run: |
+          node qa/privacy.mjs dist out/game-manifest.json
+          node qa/rework/g4-verify.mjs dist out/verified-voices.json
+          node qa/rework/audit.mjs --dist dist
+      - name: Compare each packaged file with the build manifest
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, zipfile
+          out = pathlib.Path('out')
+          manifest = json.loads((out / 'game-manifest.json').read_text(encoding='utf8'))
+          with zipfile.ZipFile(out / 'after-the-bell-v1.0.zip') as z:
+              files = [f for f in z.infolist() if not f.is_dir()]
+              if sorted(f.filename for f in files) != sorted(manifest):
+                  raise ValueError('ZIP missing, duplicate or unexpected entries')
+              for f in files:
+                  if hashlib.sha256(z.read(f)).hexdigest() != manifest[f.filename]:
+                      raise ValueError(f.filename)
+          print('Verified', len(files), 'files')
+          print('Manifest SHA-256', hashlib.sha256((out / 'game-manifest.json').read_bytes()).hexdigest())
+          PY
+      - name: Test dialogue playback, replay, choices, warnings, saves and chapters
+        env:
+          PORT: '4183'
+          QA_URL: http://127.0.0.1:4183/
+        run: |
+          node tools/server.js &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --retry 5 --retry-connrefused --silent --output /dev/null "$QA_URL"
+          node qa/rework/g4-actions.mjs "$RUNNER_TEMP/game2-browser"
