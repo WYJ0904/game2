@@ -26,7 +26,7 @@ const paths=['play','prototype','forensics','workbench']
 const redirects=paths.flatMap(p=>['/'+p,'/'+p+'/']).map(p=>p+' /fracture-files/ 200').join('\n')
 writeFileSync(stage+'/_redirects',redirects+'\n')
 writeFileSync(stage+'/404.html','<!doctype html><meta charset="utf-8"><title>404</title><a href="/">返回选游页</a>')
-const headers=['/','/selection.css','/fracture-files/','/fracture-files/index.html','/after-the-bell/','/after-the-bell/index.html','/after-the-bell/illustrations.json','/after-the-bell/start.js','/after-the-bell/ui/*','/after-the-bell/engine/*','/after-the-bell/story/*','/after-the-bell/contract.json','/after-the-bell/media/sound.js']
+const headers=['/','/selection.css','/fracture-files/','/fracture-files/index.html','/after-the-bell/','/after-the-bell/index.html','/after-the-bell/illustrations.json','/after-the-bell/start.js','/after-the-bell/ui/*','/after-the-bell/engine/*','/after-the-bell/story/*','/after-the-bell/contract.json','/after-the-bell/media/sound.js','/after-the-bell/media/voice/*']
   .map(p=>p+'\n  Cache-Control: no-cache').join('\n')
 appendFileSync(stage+'/_headers','\n'+headers+'\n/after-the-bell/media/cel/*\n  Cache-Control: public, max-age=31536000, immutable\n/after-the-bell/sunset.webp\n  Cache-Control: public, max-age=3600\n')
 writeFileSync(stage+'.tmp',stage)

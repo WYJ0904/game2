@@ -28,7 +28,8 @@ for (const [route,answers] of Object.entries({...routes, textTalk:{...routes.E3,
     const frame=frames.find(f=>f.scene===scene && f.from===line && story.matches(f,choices))
     assert(frame,scene+'.'+line)
     const key=scene+'-'+String(line).padStart(3,'0')
-    const keep=pin[scene]?.includes(line)||cue.choice||frame.shot.bg==='endings/'+scene.toLowerCase()
+    const keep=line===0||pin[scene]?.includes(line)||cue.choice||frame.shot.introPath||
+      (frame.shot.mode==='chat'&&frame.shot.bg.startsWith('event/'))||frame.shot.bg==='endings/'+scene.toLowerCase()
     if (keep && !selected.has(key)) {
       const save={...base,...structuredClone(state)}
       assert.deepEqual(story.restore(save),state)
@@ -45,52 +46,7 @@ console.log(metadata)
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--mute-audio']})
 
-function inspect(frame) {
-  const faults=[]
-  const box=el=>el.getBoundingClientRect()
-  const caption=box(document.querySelector('.caption'))
-  const header=box(document.querySelector('.play header'))
-  const bg=document.querySelector('.backdrop')
-  const nodes=[...document.querySelectorAll('.ensemble img.actor')]
-  if(nodes.length!==frame.actors.length)faults.push('cast count')
-  if(bg.getAttribute('src')!==frame.path || !bg.naturalWidth)faults.push('background')
-  for(const el of document.querySelectorAll('.play button:not(.advance),.line,.speaker,.caption,.chapter,.chat .previous')){
-    const r=box(el)
-    if(r.x<-1||r.y<-1||r.right>innerWidth+1||r.bottom>innerHeight+1||el.scrollWidth>el.clientWidth+1&&el.clientWidth)faults.push('overflow '+(el.dataset.action||el.className))
-    if(el.matches('button')&&!el.disabled&&!el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))faults.push('obscured '+el.dataset.action)
-  }
-  if(['cg','insert'].includes(frame.shot.mode) && (getComputedStyle(bg).objectFit!=='contain'||box(bg).bottom>caption.top+1||box(bg).top<header.bottom-1))faults.push('cropped CG')
-  const occupied=new Uint8Array(innerHeight*innerWidth)
-  const cast=nodes.map(node=>{
-    const {id,pos,mood,outfit}=node.dataset
-    const expected=frame.actors.find(a=>a.id===id)
-    if(!expected||expected.pos!==pos||expected.mood!==mood||expected.outfit!==outfit||
-      node.getAttribute('src')!==expected.src||expected.focus!==node.classList.contains('focused'))faults.push('cast mismatch '+id)
-    const r=box(node)
-    const scale=Math.min(r.width/node.naturalWidth,r.height/node.naturalHeight)
-    const w=node.naturalWidth*scale,h=node.naturalHeight*scale
-    const x=Math.round(r.x+(r.width-w)/2),y=Math.round(r.bottom-h)
-    const canvas=document.createElement('canvas')
-    canvas.width=Math.ceil(w);canvas.height=Math.ceil(h)
-    const ctx=canvas.getContext('2d')
-    ctx.drawImage(node,0,0,w,h)
-    const rgba=ctx.getImageData(0,0,canvas.width,canvas.height).data
-    let visible=0,overlap=0,cropped=0,top=innerHeight,bottom=0,left=innerWidth,right=0
-    for(let i=0;i<rgba.length;i+=4) {
-      if(rgba[i+3]<160)continue
-      const px=x+i/4%canvas.width,py=y+Math.floor(i/4/canvas.width)
-      visible++
-      if(px<0||px>=innerWidth||py<header.bottom-1||py>=caption.top+1){cropped++;continue}
-      const k=py*innerWidth+px
-      if(occupied[k]) overlap++
-      occupied[k]=1
-      top=Math.min(top,py);bottom=Math.max(bottom,py);left=Math.min(left,px);right=Math.max(right,px)
-    }
-    if(!visible||overlap||cropped)faults.push(id+' overlap='+overlap+' cropped='+cropped)
-    return {id,pos,mood,outfit,visible,overlap,cropped,left,right,top,bottom}
-  })
-  return {cast,faults,caption:caption.top,mode:frame.shot.mode,bg:frame.shot.bg}
-}
+import {inspect} from './inspect-layout.mjs'
 
 async function run(width,height,url) {
   const label=width+'x'+height
@@ -130,6 +86,15 @@ async function run(width,height,url) {
         await page.locator('.play[data-scene="'+save.scene+'"]').waitFor()
         if(await page.locator('.warning').count())await click('next')
         await page.waitForFunction(text=>document.querySelector('.line')?.textContent===text,frame.shot.rewrite||cue.text)
+        if(frame.shot.introPath){
+          if(contiguous){
+            const first=page.locator('.action-frame')
+            assert.equal(await first.getAttribute('src'),frame.shot.introPath,key)
+            await first.evaluate(img=>img.decode())
+            await page.screenshot({path:join(dir,key+'-intro.png')})
+          }
+          await page.locator('.action-frame').waitFor({state:'detached'})
+        }
         await page.evaluate(async()=>{
           await Promise.all([...document.images].map(i=>i.decode()))
           await Promise.all(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})))
@@ -146,7 +111,9 @@ async function run(width,height,url) {
   return {label,url,count:report.rows.length,transitions:report.transitions.length,errors:report.errors,issues:report.rows.filter(r=>r.faults.length).map(r=>r.key)}
 }
 try {
-  const sizes=[[1366,768,'http://127.0.0.1:4174/'],[360,800,'http://127.0.0.1:4174/'],[800,360,'http://127.0.0.1:4174/']]
+  const url=process.env.QA_URL||'http://127.0.0.1:4174/'
+  assert.match(url,/^http:\/\/127\.0\.0\.1:\d+\/$/)
+  const sizes=[[1366,768,url],[360,800,url],[800,360,url]]
   const selectedSizes=sizes.filter(([w,h])=>!process.argv[3]||process.argv[3]===w+'x'+h)
   assert.ok(selectedSizes.length,'Unknown viewport')
   const results=await Promise.all(selectedSizes.map(args=>run(...args)))

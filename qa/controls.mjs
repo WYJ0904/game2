@@ -27,7 +27,20 @@ const position = s=>[s.scene,s.line,s.choices,s.history.length]
 const waitText = ()=>page.locator('.line:not([aria-busy=true])').waitFor()
 async function nextOnce() {
   await waitText()
+  const before = await state()
+  const intro = page.locator('.action-frame')
+  if (before.scene==='C02' && before.line===11) {
+    await intro.waitFor({state:'visible'})
+    assert.match(await intro.getAttribute('src'),/\/y1Corner\./)
+    await intro.waitFor({state:'detached'})
+    assert.deepEqual(position(await state()),position(before))
+    assert.match(await page.locator('.backdrop').getAttribute('src'),/\/y1Repair\./)
+    report.checks.push('C02.11 finishes both shots before keyboard advance')
+  } else {
+    await intro.waitFor({state:'detached'})
+  }
   await key('Space')
+  assert.equal((await state()).history.length,before.history.length+1,before.scene+'.'+before.line)
 }
 const at = async (id,index)=>{
   await waitText()

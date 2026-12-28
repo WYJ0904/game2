@@ -1,0 +1,932 @@
+{
+  "listenSeat.png": {
+    "master": "183b5c973df9abb89b55a72cbaf8408fa64a3aacbea923f8670191b61024dd4d",
+    "mask": "87a9f6da38805086469893cb99882748b14d0976eb74f760e427634698ee4f85",
+    "lift": 25,
+    "warm": false
+  },
+  "listenQuestion.png": {
+    "master": "7339a15ab3c34f83c33ec3661b7019b19378a9dd6150a7fb76cffca85e58e686",
+    "mask": "36db04796d69f721a9ff992e68b7ed9a6e3092595dbd06d3149747e2f0c5703f",
+    "lift": 24,
+    "warm": false
+  },
+  "tightCollar.png": {
+    "master": "8ad9037f205664db10a930a00ca7ec6b97a5e9874d46d72d7b1823e01a8720ce",
+    "mask": "a3730a428c5aaa5314e2a43405f316ec90665fbfab4c0e156f979c258e1d8b58",
+    "lift": 28,
+    "warm": false
+  },
+  "y1Jacket.png": {
+    "master": "fcd0bcc49ad323b829a89dc513aae752a9010f952cea7f8b24b15d5d5aa38d5d",
+    "mask": "683e79779dec66394586b1e998b2ddf7934b5ed7f486a6d13b06b5306a361308",
+    "lift": 28,
+    "warm": false
+  },
+  "toss.png": {
+    "master": "c75c87fc09d94b3c2c804d07ab243a60be04a0689dd667f581b8364305ab3d11",
+    "mask": "282b3e7aaa8bfe62b8a0f0991a8e2b22f0d8c5767612dd504d8f3754a335f38b",
+    "lift": 26,
+    "warm": false
+  },
+  "retrieve.png": {
+    "master": "16efff26a9f56a74ea230675e6507b9ddb112cdf143df1f8380db3dff3c99c88",
+    "mask": "f42597f3503e9e2d3bc127b0007539b796d8e446f6d979681867ebfa7bdf4b8f",
+    "lift": 20,
+    "warm": false
+  },
+  "knead.png": {
+    "master": "faab29f93ec4f17a9860361a0a37a3602231573a0fccd08c12c1cde7df4290ff",
+    "mask": "00a2d0cf3b8c96f10253f2fed73e6f7993a8b49589cd9222f9b7825b7a12570e",
+    "lift": 27,
+    "warm": false
+  },
+  "y1Field.png": {
+    "master": "be2b857c9025380328f4629091da4afbfb19090eb4f210b9fe0ca7f9802844ad",
+    "mask": "7d8c23e56690fb05e8c80150962cfd4c4b8ba92e373452bfee988a41b5899167",
+    "lift": 36,
+    "warm": false
+  },
+  "y1Bottle.png": {
+    "master": "99ce437bfbb446fa1cbc22fe6942b5987504dfd86c13149abd6a3976ce079772",
+    "mask": "97d4b6ffef26d2732d90a7e3103a8b384c5b76fa3c5bfa991ee746c901a07aa1",
+    "lift": 34,
+    "warm": false
+  },
+  "y1Smile.png": {
+    "master": "5f266c2e07f481dc463c92745f19c9b56a332c75753e9154c4f36b23e860913b",
+    "mask": "ea1ef99b9ae2d471523d1edbf7c733694483aab1f6d9b0053251e57bbff2db4a",
+    "lift": 35,
+    "warm": false
+  },
+  "y1Wrist.png": {
+    "master": "e06aba876e48f2aa8d4886eec9eaec91ad05d0c5b8eb40bd13fd3e61effd49d7",
+    "mask": "ec65035793a7cb69cb9a9225736bf0e0612769aefe0f155aef0b0813cac1d9a6",
+    "lift": 26,
+    "warm": false
+  },
+  "y1Books.png": {
+    "master": "01429521f408aa866e5653bec585448f6d6ca59a3a292e7c17c720100c9362cd",
+    "mask": "c6312f7afd557307d4aacb5b91ba1e7ab497c47463007df05e0991a1c990b486",
+    "lift": 31,
+    "warm": false
+  },
+  "raceBroom.png": {
+    "master": "33bd9b8c870911f8c74a805228ab10f8dfad8485f4b115f0cd5567982b3d56e3",
+    "mask": "cd57829250bcedac8849bb71be2c1ecd8d8e0e598169c5651095630088a2d07b",
+    "lift": 32,
+    "warm": true
+  },
+  "finishSweep.png": {
+    "master": "88dd3e97fd7aa40391197951726405c4f7a7a7751d49fa2ec14c7bdc92e05458",
+    "mask": "3318c7001c675ce33ae43597d067cbe95884d2147ba30ae5647dc18bebe6d9be",
+    "lift": 36,
+    "warm": true
+  },
+  "dutyShoulder.png": {
+    "master": "c0f7ae8e248b9dd2645b586c220c9c2a2dda3a3b68ddc974272b6959725e46c1",
+    "mask": "fef0544918fb3f533f9287855bf4998478f4c00876d5e3f8dfc8d9cdde0aa580",
+    "lift": 28,
+    "warm": true
+  },
+  "checkFloor.png": {
+    "master": "98045c564bed19ed53ce3982c93b92c7f2588d9aae2479694f254739e9a2dd8c",
+    "mask": "cc74e39af8fb1486b4b741822d5ccaebda272e25ead7d80da894bb7bd7928522",
+    "lift": 28,
+    "warm": true
+  },
+  "dutyArgument.png": {
+    "master": "90d06386df657ec668d0d1d69e12c49dc8364779764a1265ba64e19fcd03e434",
+    "mask": "e195ea47d394d63f98deb4f0a4867e122a5dbd6d2d6795991b000346285ce086",
+    "lift": 26,
+    "warm": true
+  },
+  "dutyFight.png": {
+    "master": "8e75e431dcc5869fa738ffd067aeba3f4f38b2f2b96333262a9795a3ba2f01f2",
+    "mask": "ba410518ea16a1ccfa890b8ea3fc22bf9a60eebe92333a18c8521613ed976692",
+    "lift": 32,
+    "warm": true
+  },
+  "dutyBag.png": {
+    "master": "e265a9e08878aa10b62b82a3e7d172de815949a309948b91642c18961d6503ff",
+    "mask": "92a90fd2598aa5bff08dee5b760b5dfb296e6970781f5f0bdf8542deb471e634",
+    "lift": 28,
+    "warm": true
+  },
+  "y1Lift.png": {
+    "master": "6799126de2b091dc1426eaee722eb5d326506e7b121dc4937908da699aed2cd2",
+    "mask": "ca495c3a3ab1eafddea9aad342778fbb972335e17c20861fd580daa92152290a",
+    "lift": 32,
+    "warm": true
+  },
+  "trip.png": {
+    "master": "6d51bfa5d6c75fe7741d91d84840827370e0baf5ab867892ec0918ffd6002a69",
+    "mask": "4241a6c5e78ebb580f47bb83431ad7be62e141fea5a79f2540cfb60a27ab1054",
+    "lift": 34,
+    "warm": true
+  },
+  "wet.png": {
+    "master": "c8d8927e1e5e7cded7a94640e29e6431bc348e08a1f0613b1cb920bf88c2236d",
+    "mask": "42e3fbdb76871107ad915e1faf548cbac915a2b7725e6555a8b12b61bc587f7f",
+    "lift": 18,
+    "warm": false
+  },
+  "y1Running.png": {
+    "master": "d29496c57e9acaa2a92607a562c61ecf04ed9dd8a5fb9e4833bdcb492ca4352a",
+    "mask": "04e55be83d4531c86170d7cabcc29e241ece6968c145c413857a50f039d81344",
+    "lift": 35,
+    "warm": true
+  },
+  "y1Rumors.png": {
+    "master": "17b968c806080942a29eaedb5d842ba255c5e0e541e6b6ffbf579b832c821363",
+    "mask": "7391a68238d34becd3799b7ed631b7f647f1a974346fd89d0c4ba24e6cabd907",
+    "lift": 34,
+    "warm": true
+  },
+  "liPaper.png": {
+    "master": "eac7f45771db84e071b5a514bfd3e9bb36be7dee92464f7c3b243eedcc6b405d",
+    "mask": "e780342868e76d0db45efb0ba735c4b314e560d9b8628faf6478c6504f367faf",
+    "lift": 32,
+    "warm": true
+  },
+  "liPush.png": {
+    "master": "b220907d8a7fa14f10233dd30271a88680191d7a2bfc07500b9f5ca834711f36",
+    "mask": "dd740ab6d9b61a0d86f973099ff0141a06d1b1657a44b695283af48cd5b57e6e",
+    "lift": 33,
+    "warm": true
+  },
+  "liRelease.png": {
+    "master": "f448d01f3e438017c7705d4722ba4b6479c0ee004ec69f883ed8eaa96ccbf7a5",
+    "mask": "ba193812a332375714d4c99ad434194b2882455f3a7a676875ee50f3dba3f24d",
+    "lift": 35,
+    "warm": true
+  },
+  "liWalk.png": {
+    "master": "c4f4757f1156c077484cb6b8373303e07df1d2568d8c99503d21cba801369899",
+    "mask": "54869560faf5460fb85929a975c61feea82070ed21e9655a932bb3755de4c9e8",
+    "lift": 37,
+    "warm": true
+  },
+  "deanClaim.png": {
+    "master": "333f47edac536bd3540bb7cc5df96d19971a52816bd2c98262c229989ec6bc5b",
+    "mask": "80620faeb35169106f917ea493bbbdbfc1a6934ed812061232eb2324f309c043",
+    "lift": 29,
+    "warm": false
+  },
+  "deanQuestion.png": {
+    "master": "bc6332806bdc31a1b8c80896cc4bdf9cdabd5fa99698842a301bdee914df898d",
+    "mask": "5c68fa9d34c416af09b40a1ea5f7a4d435982b328ae63f834e2015e49adb41c3",
+    "lift": 29,
+    "warm": false
+  },
+  "deanAfter.png": {
+    "master": "c870935cfac57513cd7c039a4b8b87371d25d265ad14f816a62ee2273fb1e6f0",
+    "mask": "236ae216e87f79598ad660ebc9e66f167185c5c6bfe82a330d3b66ce995a81e2",
+    "lift": 25,
+    "warm": false
+  },
+  "deanSlap.png": {
+    "master": "6794fdedc1d53a3b4122091d53ce175f242e3dd3db643cb69acc104a422b2cb4",
+    "mask": "40f7294b13ef75d9c08f7e7f2fcdd4baa5aae33e9412842538997779146b1b98",
+    "lift": 28,
+    "warm": false
+  },
+  "y1Pass.png": {
+    "master": "24caf7c3b3e3c1995073f5f9a7c521498a990ac396a54cdc5bd522b1e045603b",
+    "mask": "400ce74c06e4442c10352b4b6736750e937660404788466a24d731a82e6214ee",
+    "lift": 26,
+    "warm": false
+  },
+  "y1Help.png": {
+    "master": "01b4a4a3845923a79f3b2d2fcd5430f124296196bf3b720c0cb7eee7ae6a1ca3",
+    "mask": "8ca7f593daaffa19f7e0c69170f42defd4fe4cbb2804bc28dd57781a779fb7ce",
+    "lift": 32,
+    "warm": false
+  },
+  "mathTalk.png": {
+    "master": "83112d40ed35f72d203c631ae56eb31cbf29a0a97939291b36c313ae8d0c73b9",
+    "mask": "d5ce92f10ffa83a1279e22df348eb8a6d72ad47cc8ad3a40f1524e4fb11789ea",
+    "lift": 24,
+    "warm": false
+  },
+  "mathRise.png": {
+    "master": "604503183652f37e219ee23618dca7bacb1632f1f56fa84a6f728f2813e2c816",
+    "mask": "305e8c6a06a3f4d8e5ef27c688655bc318988a834ab74ce513a781624d921f91",
+    "lift": 25,
+    "warm": false
+  },
+  "mathAnswer.png": {
+    "master": "a5581df7f27d7b9cef8f8773d5d9791b13e57bc728eb78edca37fbaf0d48def6",
+    "mask": "039c4f5d8af368f087946768184e7d0d1dd17a8e76426a78e659a16144f08cd0",
+    "lift": 26,
+    "warm": false
+  },
+  "mathFirst.png": {
+    "master": "e305528549ff06b5fc12b2da3825dbd002a9ceb2cce4174d695034ffc83094a8",
+    "mask": "c98332e82ad6536cfac72e828329a4e1ecc4bd32a7f5d68b6a9916840bcee4f5",
+    "lift": 25,
+    "warm": false
+  },
+  "mathSeparate.png": {
+    "master": "756262cecf51fda25f9fe94a548dadad317ed538fd078d338d5a8979983a783e",
+    "mask": "8479d85131027dc5dc27e45acd66df141bb8bd11c980524d978bdf9a47c94559",
+    "lift": 29,
+    "warm": false
+  },
+  "mathWait.png": {
+    "master": "f8a95933ef10b3a0e71a090f8e4880ed1b9ded7042bc70960687a5d2e0ad716d",
+    "mask": "fcaebf36f0ca99d8fe44677e3a43fe7031e29e2136d23b41879abb92e6478fbe",
+    "lift": 29,
+    "warm": false
+  },
+  "y1Flat.png": {
+    "master": "d86e82f72f28f76f42b32d4fd1fc69aa6d7b20ecf2be24cc320e56d43f3acc5b",
+    "mask": "f3b2a4bdf583b6bc89b2c49a999f1d5f360c4c48ecf4e0099ae2ce4fcb113dd8",
+    "lift": 27,
+    "warm": false
+  },
+  "liftTable.png": {
+    "master": "11c6d29edae3d658d81b45848b1cc2f6102f7a5510e5499de85d68a8098e198c",
+    "mask": "b195fd6499877e7c4f54d9cf36d7489de40bb24c3940bd66586b226c7128841d",
+    "lift": 29,
+    "warm": true
+  },
+  "windowHands.png": {
+    "master": "3eb322f222820c146355adfe3c6fc96800c89ffac3d58e4d018e5dbb67d91b8e",
+    "mask": "b7a385cc736d3817bf85a935c72d896f1f02c5ed081dbe146920c3bcca1bb07c",
+    "lift": 27,
+    "warm": false
+  },
+  "twoBags.png": {
+    "master": "94a86f8ede6f0bec4c36db9031666adb48698da8e90d4f063c05020db6c92482",
+    "mask": "4778ccae97d84f7842a0ace06ad2fd394048568f6054fdd64fb884de8684cca9",
+    "lift": 27,
+    "warm": false
+  },
+  "hangBottle.png": {
+    "master": "740499bc5929283884911a80fe4963fdd6f29b41143dbfda62bebadd4de28b03",
+    "mask": "0a89e4c60836138a91e3d7fd1b1b06b601ff9485fd3ab9968cc2f083c1a1cfb9",
+    "lift": 24,
+    "warm": false
+  },
+  "y2Breakfast.png": {
+    "master": "ae7717bb7a2714ab2e89703593bb33b3283e2cd86ec5dcb34cc9671f341e0b62",
+    "mask": "91a244cd0943e489113fefae4f0740ab6a19e7fe5a4ce137a94afb1d8219b71a",
+    "lift": 31,
+    "warm": true
+  },
+  "passBack.png": {
+    "master": "6bd8cc0b7e128508bb3f7a3edfc223b3f69fcfd7ebd35af9f80bf0b8e94ae0c3",
+    "mask": "f5fa68fbb684a003c1d0772017c1b3ab82b888836a5b5099b6b989964cd9dbc6",
+    "lift": 24,
+    "warm": false
+  },
+  "paperBack.png": {
+    "master": "0360b79634f330b727d0400c1d73224ef10a359fc75c7b11a8b4172a223d6b0d",
+    "mask": "709d0b2624b7d815e273162ccccc9bc9af2a24062874e86ae7c488932cb8509c",
+    "lift": 25,
+    "warm": false
+  },
+  "y2Collar.png": {
+    "master": "e70a108c109f84248b70fbba785b2590d7b4e9deea60cf77274f93afb85d86fd",
+    "mask": "a569e031491bdb824e234561b1631b96ef07338e6e41b366c8fc8bf4a37981cd",
+    "lift": 31,
+    "warm": true
+  },
+  "y2Return.png": {
+    "master": "778778155c97f294af9fea4c68037131d13eae9679247542a6fa1f4423ea8d69",
+    "mask": "f043d924a5b61bf366d6e7e90e0869fb4f9ba5748ac02b2227be3da88d073063",
+    "lift": 31,
+    "warm": true
+  },
+  "y2Barrier.png": {
+    "master": "7f5cfbdf61be17f045561f35174523e09a5050c36905ce5c5ea02e82d389ea29",
+    "mask": "2f3a2e3c76d5211115e35f78461f824a7642f335a73dfa46ceb52c6c3508cca6",
+    "lift": 18,
+    "warm": false
+  },
+  "emptyHook.png": {
+    "master": "31dc580e760824bd90879c6b72495ff31a364d84cdd04a5611da609fa4efdee9",
+    "mask": "ac29c77080034c266b1f3bb16213dca8fa92de308f557ec6c6dfc457f6fbad0d",
+    "lift": 28,
+    "warm": true
+  },
+  "y2Bag.png": {
+    "master": "1b0b2e5d21f8208a3eefe92b7572181fc2d5ef280141c1e391a5f9405fe0a890",
+    "mask": "0ecfa43b07582f2214d0dc769eca11e8466adbab12bb6d56d5b21fe6e682ceb7",
+    "lift": 25,
+    "warm": true
+  },
+  "y2Flat.png": {
+    "master": "f757333f3800ab1391c1e2170b1363dd7ca07ab85d45df04941009a7855b351a",
+    "mask": "f5b02e7db1161eeb27343928b299c12ad4d37a4c2f3247c93cc66f435f67447d",
+    "lift": 22,
+    "warm": false
+  },
+  "y2Nod.png": {
+    "master": "0126d42a167ac210151d7ec7a1f114fbbe1d43681d3e223b192ba8093d4c132a",
+    "mask": "7a6fb740d1d554ff80a23c3477d6a620fe9774edf50bf41dbbd2f85f985353fd",
+    "lift": 24,
+    "warm": false
+  },
+  "y2Glass.png": {
+    "master": "9789c0ae896a595099e9b7ea0da89f4fac767ce56f6597d1752096930966c1d6",
+    "mask": "034afe43a0e64c12eb7ae3dcaa8423bf7cae9c22b776612abeb51c3a8e244168",
+    "lift": 28,
+    "warm": false
+  },
+  "y2Lace.png": {
+    "master": "e109379068f34a0ec228a547c0f177ae3010c9dc86de6a306d06febf5efb2bba",
+    "mask": "a0cb9c49ad4235daef9ca8194d0139529b0d229a965ec3b04c808c8b30388881",
+    "lift": 25,
+    "warm": false
+  },
+  "y2Fist.png": {
+    "master": "0d506968f775fb9d10b51873db0d0f97a46d72d425a42d6ad165d8f6214a06fa",
+    "mask": "f518e84c945d3678c2a4e28ff659cc24933528a51edc50046572e20fcda4494c",
+    "lift": 24,
+    "warm": false
+  },
+  "y2Check.png": {
+    "master": "c972c8b45a1a03931a3584f8759b173c42e1337b133a02fe0f4f114d9adbe3a7",
+    "mask": "464cf0f832801e3e31b9b9ae23ba7fbe2aaf8118b8007e015ca096b1c6c26515",
+    "lift": 27,
+    "warm": false
+  },
+  "y2One.png": {
+    "master": "2541e19cdc2fcda47facfb466e691dda8ef16734659b9092348650ac1dab7961",
+    "mask": "fced17bbf83d896d839b902edcd82f1e93bc4679e0e72e5a8e8c4c36992827dc",
+    "lift": 27,
+    "warm": false
+  },
+  "y2Gone.png": {
+    "master": "5d481ffa386d7e45cc4d015ab76f60fe49a54f1cb80f536ab77376b39700e2fb",
+    "mask": "439f3acd2c60c6672699ce3b603aba16fffdcfe7fe06e13e3c1d0f2a2ef90f49",
+    "lift": 26,
+    "warm": false
+  },
+  "ginger.png": {
+    "master": "9e99a7ca2abf2439e97fa4d6ad2b4745dc6ba31cc0051ac3ac2effc2ec024ed1",
+    "mask": "158c1330db1ba84e4cce8750100ddc25c896f7445bfac45e5a96c82e7f565fad",
+    "lift": 30,
+    "warm": true
+  },
+  "railLunch.png": {
+    "master": "387cea41a657b964304ad591acf93009622dd0748ea58528360907a5b9410505",
+    "mask": "2f748cd39a96e14d5e5517d20951a667b0af88e29af6bc81c8f5e3922faddbb5",
+    "lift": 30,
+    "warm": false
+  },
+  "railScold.png": {
+    "master": "a8b1099daffb450a22946abd347cf1cf233a2aa93a022089f8385f859c43d1ae",
+    "mask": "e1d53af0c56fdcd9ca2737500ab0ddff9f66e655732e5f768bef073d646d62f0",
+    "lift": 31,
+    "warm": true
+  },
+  "railAnswer.png": {
+    "master": "560821510d2af1829ff10639dd8fee0ff9096079803082b198547a193d8dbf91",
+    "mask": "2e748627b16caa9c85b679632ef5b86753cad3f156446053a34bf18e579a1312",
+    "lift": 31,
+    "warm": true
+  },
+  "railStop.png": {
+    "master": "5a3a0f1a84c8b9a9157191262c6d36a2d786ae00c4c619c4e88f55b076269aef",
+    "mask": "1013feebc2bb03a63f3638051ce62836b51eb7eea43e43042f4d55ef08efbd9b",
+    "lift": 29,
+    "warm": false
+  },
+  "railHit.png": {
+    "master": "3b53caf531a2c1a00dd4054cdd62d9d37fc2758344ac53b3dae9575431f26252",
+    "mask": "4e5c817805d432493431a66116204ed503e7fa862a785b96822a33eec853e720",
+    "lift": 30,
+    "warm": true
+  },
+  "railPick.png": {
+    "master": "8946e12b906afc9ccacd4cd046e5f89cb7deba1985692762fd33f4b3b71038ba",
+    "mask": "b1d39051703ebed842fc50088e871d441cbadebf8c3f3d9a987541ef8e365098",
+    "lift": 28,
+    "warm": false
+  },
+  "railParts.png": {
+    "master": "718cdc2433791f9e1d4b3931da6df0d60790ebcae378ea2747c57ef5f0c99050",
+    "mask": "fada31fdce507b839ced7e4dfb53a6b22ba3e1046efebf01457e24af6f41700a",
+    "lift": 31,
+    "warm": true
+  },
+  "stairBlock.png": {
+    "master": "8b603a461d80f33ce6a047e7fbc45665df4262d3dd6a4d39973d7c8edff170c3",
+    "mask": "3b8c28ce1981dcba5ab18664dc619ef25c5cab959424d81d423e8084fbafa11e",
+    "lift": 23,
+    "warm": true
+  },
+  "stairCorner.png": {
+    "master": "2526f41fc213753d07fb5f43930cf48ee139404bd8d5c287d7bcdd370359622a",
+    "mask": "a28d0844a0c7cfd3aca6f72bff83a0c4eb0b0ee450f80cc6543fd0a828156c5a",
+    "lift": 32,
+    "warm": true
+  },
+  "stairDemand.png": {
+    "master": "df99a7fb412267ed6d084e340aecdf7e26b0260159574ece9f3a2db2c552a509",
+    "mask": "eb8890f12af2b0be8e55a1de3c8771a66294cecf3b168c1ed09cb7f0b4bc906e",
+    "lift": 29,
+    "warm": true
+  },
+  "stairAnswer.png": {
+    "master": "9492aeb011c7de4be249c933cd1d402e73602b2388d5532ab33cad410d5d4a78",
+    "mask": "d54501c62157c3134300b68843a0a9ae8ca129a99127e18f506690ffce9f831c",
+    "lift": 37,
+    "warm": true
+  },
+  "stairCall.png": {
+    "master": "1cdb448cba873fcfe6f4ce612249457ec93cd6f6bbfd2cfcdb49e8b03adc2f6f",
+    "mask": "af2418f10221440457b75c8e0091792aa0bc78ac33e7dc7058d40ebde81ead1e",
+    "lift": 32,
+    "warm": true
+  },
+  "stairVoice.png": {
+    "master": "fe8cabce945119917bdbdbae82753860b8a0ab37bd358c7e08e28b18b8068318",
+    "mask": "c789e565c29c7c6dbf2f473187e5bd82f10ea999e997b15f9de5b013412a7332",
+    "lift": 34,
+    "warm": true
+  },
+  "stairStand.png": {
+    "master": "f98b36c2677c42eb45fb731de1bfa97933ddb34ee75d169ece9f1acd0506f6b9",
+    "mask": "e9aff320e35e66080083ac0a294223cb8443515e3c6ee83ca61bd2f0444dba8a",
+    "lift": 31,
+    "warm": true
+  },
+  "stairFree.png": {
+    "master": "692838bb405f2ebd927407f3ad20a7e416cf2a7ed33ae429ef24f29053b14bb7",
+    "mask": "f80caa9db6e6253d146d0b053381256270c28e2bd4632646ebbda95ef13af281",
+    "lift": 31,
+    "warm": true
+  },
+  "stairDuty.png": {
+    "master": "cc398dc2acf3f22ea1ed712c69d57da8ad46ac5690aaf400ef02b1abb6305f6c",
+    "mask": "c466f4444547092cd32e0ded228e5667232d603bfc27afc9b076683f7a79a146",
+    "lift": 31,
+    "warm": true
+  },
+  "studyHelp.png": {
+    "master": "accfb7b461e6d1b685aff58a0d4d7c8bc8997756aa1961dad16b2bee51a6ed32",
+    "mask": "5f73d2024e0c6c61eeb827fc8114dde6fc1564bfed53ee19207834dfbd871e7e",
+    "lift": 34,
+    "warm": true
+  },
+  "studyRuler.png": {
+    "master": "0f3344b99ba2a5a2f022325d50f266472483ea6b4742e0f9f1a08519a6d0f319",
+    "mask": "718a3b6ead8b87fdc939b1401c8852ff9adb9f2c950077003fd0a4f33ee23475",
+    "lift": 32,
+    "warm": true
+  },
+  "y2Tap.png": {
+    "master": "ab35d369bb9dca8429990b0a51e274f33e1e6a3f776969b4b8d214a30993bc61",
+    "mask": "6ed6ad269164c3565a47a68f3f7e46e7f23effda473be4fa148c4e4107629be8",
+    "lift": 27,
+    "warm": false
+  },
+  "y2Send.png": {
+    "master": "f8f160d7d338c3084bd5bb6f52eb4384230bc1bf07f786c4c8b995529ee8b521",
+    "mask": "48a82f2d3786f91a147ff66f7d0893f62262bc63bf863c8f7d0cefe9c454635c",
+    "lift": 31,
+    "warm": true
+  },
+  "mathJoke.png": {
+    "master": "28b881640622dcb3ac453f65edd4a54d9ebd1946c0d7a7264c90342a9e476761",
+    "mask": "36ff68ccb6cabdfa36919c18dc47a32616618c9896cd644323e17b7e9390d0c0",
+    "lift": 17,
+    "warm": false
+  },
+  "y2Pen.png": {
+    "master": "45cea3041c837f4ae624e9dc7db37f30149e1686ce17d710198b99cf59557a41",
+    "mask": "e8e874333c69a6475a2596c48179ce3f79075513bf5eed20aad3455b3fb894b4",
+    "lift": 32,
+    "warm": false
+  },
+  "witness.png": {
+    "master": "e6c7b9ac0456be272e799c63bc578e3ee52b97176ec572064952bb612eb8304d",
+    "mask": "4be34d1466661b4dca9687207b0659f5ee9f2ad081d84f97cf9fdb5e8cdf38a3",
+    "lift": 29,
+    "warm": false
+  },
+  "blockWater.png": {
+    "master": "15bc936757900acc858f36e2ef48a4272a9bceb98cb4c8790ee3946ba7eddf9f",
+    "mask": "9eecd1e3200e22e538a2f9244b2eccdf94654e505b603799b2feafd997c2838d",
+    "lift": 27,
+    "warm": false
+  },
+  "separate.png": {
+    "master": "f4d85c8e07508b90d2ad928688fb2c590446029092bc809253932602b751574f",
+    "mask": "8af6a9f599970b05fd90f4cac8f078f9074d267efcb2c2a4a5e353cdff69cbc5",
+    "lift": 31,
+    "warm": false
+  },
+  "bruise.png": {
+    "master": "e57e5d75860ef1378855e7b5ba65aa8dfaa410e3329d946c14850741421a9854",
+    "mask": "d36de692563dd357ee3b0ea2a1844306a96dffdfb3e563fb7ad4157e71de4579",
+    "lift": 31,
+    "warm": true
+  },
+  "mathRead.png": {
+    "master": "9f12c745a11a50bb4acb3fb2a3da765840f562c3f6e0cad92393471b8b6fb226",
+    "mask": "3224173643cadbe69b90507997b5816289b2ea8b57219acaa8959db13e85733c",
+    "lift": 36,
+    "warm": true
+  },
+  "mathStay.png": {
+    "master": "e381076d9c96eb38dfe28240fa8d95b3de3ebadb3a5a0514c169b7092d450139",
+    "mask": "edcfe2b596ca8bd2c9d7e945199f937a0b81e9a87fbc00e5a8a1989a7fed5006",
+    "lift": 31,
+    "warm": true
+  },
+  "mathLeave.png": {
+    "master": "c71417c5c18d10b73b651bc4a958e954def7ba21a9d62bbdd059417208aa35a2",
+    "mask": "1fc4f7a5e7c171e0b2556bc245dc90d2d3185124733ce909cbbeaea695574406",
+    "lift": 30,
+    "warm": true
+  },
+  "y2Lend.png": {
+    "master": "e7bbb6c8494e6272e524c788f5a56182a88ae4f5c3e65a864d4413080fc21323",
+    "mask": "5ee70e7104b8320c3a317ab6987f86e686d178ca4c8175873d080cc9c94cf43a",
+    "lift": 33,
+    "warm": true
+  },
+  "y2Mic.png": {
+    "master": "7cd55827b5503cd868e41400f1757a1f1de6ce58647d283c2b71c2e72ec15126",
+    "mask": "e2915e465b0c34ceaf2b8b2c741feb480ba81c00549c2faa10d9a5a9924c4581",
+    "lift": 24,
+    "warm": false
+  },
+  "y2Zero.png": {
+    "master": "12b5ad3d15b556009b81d4d5a3b7efa46777d49a7b5622535b0135324d4e85a8",
+    "mask": "4eab8ecf6353f0aaffb20540dcb754b50e11b008a330ebc84414a42c375bd53e",
+    "lift": 27,
+    "warm": false
+  },
+  "y2Bottle.png": {
+    "master": "78739ea7c3f0c8dcc6b92dcca7e8c5f207c12d4b82166c2e96bd185c1ee24672",
+    "mask": "861e67a55f83237c1ee891e55d02ba9f74005b66eca1439ae7a6f1adb555af54",
+    "lift": 23,
+    "warm": false
+  },
+  "y3labor0.png": {
+    "master": "36339829b7b4a439c942077dfd07aa7514b458a39bf5eeac5a466a56419e5a90",
+    "mask": "437030d0a97f90e6683dfb3ef869b247c580304417d02eace121dda2ebb67a98",
+    "lift": 29,
+    "warm": false
+  },
+  "y3labor1.png": {
+    "master": "d72b04cbbd6bc20203feed60467e61d42ea9173ab422048c7ee3bded0d2dba1b",
+    "mask": "8139d7dcef002807da0ff8d1f93f371816e1cb541139ecfc92987ad9ae19be26",
+    "lift": 33,
+    "warm": true
+  },
+  "y3warn1.png": {
+    "master": "2cba1310253b59b7509f47a24cb41f4c319bf0534e40804b47b859e16368bc5a",
+    "mask": "646fc633cb7f6ef6914eee0c93ccca212f68b0b8e2eabbdf6c0b9be9747daf70",
+    "lift": 29,
+    "warm": false
+  },
+  "y3sign0.png": {
+    "master": "3a9a28eb1866a712f58ed56a4484d762ccb4d627f9b029298a1ffe7a4367a748",
+    "mask": "75b099494e9d26913398be4e46a6253d531b501a8779c201bb6e130f3a5a1b3b",
+    "lift": 26,
+    "warm": false
+  },
+  "y3sign1.png": {
+    "master": "f72d688fafcc98f21dc29f4e954b421aa0d88a1b343e05f3042e74b047226758",
+    "mask": "55b8a6e663109c19980a50bcafd01cbb1dedc0813466c88fdad4406a72c75312",
+    "lift": 26,
+    "warm": false
+  },
+  "y3school0.png": {
+    "master": "309071324575d25c3ef315ba385e4c5e1b63eebd6d11d3e7def02e31372dfbd2",
+    "mask": "bf214dc286622d44758ba6531f5f8fa3a1045112a3df583f0078595553608551",
+    "lift": 30,
+    "warm": false
+  },
+  "y3school1.png": {
+    "master": "64faeb840ff0547a10b8580639d3324fe987e8438bbea46bad3d285efdaf9729",
+    "mask": "c4c3fc04c5b6cce238d7cc70e2ba2816316e8c690e9108dd9621dc21f5778edd",
+    "lift": 30,
+    "warm": false
+  },
+  "y3board0.png": {
+    "master": "b0eee1a42d8022b2ff1542d5327885ee7cdf50b7eff1eed656bd72e16438171b",
+    "mask": "d8d97be4c658f2d80d6220505302bce1cd188e6afcf197a9515ab470e854b0d9",
+    "lift": 24,
+    "warm": false
+  },
+  "y3tie0.png": {
+    "master": "3f02a429cf4667fd55c35e688324e42df4ff2ba8a27f046f40605e340d07e76e",
+    "mask": "78182c49833c93b903cb43bcec0a5c5a70564c5e783853d98fa2ee25f23e2b2a",
+    "lift": 21,
+    "warm": false
+  },
+  "y3board1.png": {
+    "master": "b1a2e65acf9ff675c9b8318bbeb8d6517df9e21bb1e87b565a566e8515a101df",
+    "mask": "38903212f58f3ad3e261f8f49b1eee65fbd85f9779deaa4973632c91d4cae4d2",
+    "lift": 25,
+    "warm": false
+  },
+  "y3tie1.png": {
+    "master": "16b706d4a339434f4e59798000e2f4272a5d68689f043e466994cc47b5db8a36",
+    "mask": "bafd0dce47836f8a14c202b8c0189242e46f89bcde85f118be8a41c82e5ac830",
+    "lift": 25,
+    "warm": false
+  },
+  "y3gather0.png": {
+    "master": "adcb906e0c19aa0d1115d68d644cc8c25661d6da884c58daf74b1ddd132a389c",
+    "mask": "ac605292f8e7837598fcaf521c2367e1956fc4b1cb4d74246fcee0101e345d5a",
+    "lift": 30,
+    "warm": false
+  },
+  "y3gather1.png": {
+    "master": "b96d11a3eb9752f22704401a904eda3f8410f0db076ee62061bac5bacdb4d23e",
+    "mask": "af2775402612254f1450e7e41003cd2f10a1ebc1e1646bfd1161e70f3ecdb3a6",
+    "lift": 31,
+    "warm": true
+  },
+  "y3missing0.png": {
+    "master": "8d084665ac89484b1e4e4dc1358f1c7008ae70a6e0ea3a0a358e2783fd574b4f",
+    "mask": "fb8e6afcab542b89207bec5973c1adb3211b229c073d0e71c571df04c2223652",
+    "lift": 29,
+    "warm": false
+  },
+  "y3missing1.png": {
+    "master": "14f2f221a6f18cbfa34fe99804c30d923dc561a4932fa10ff4b2a8bb7a0f5df6",
+    "mask": "85ad0bb394c51ccbed411dc4a9e8de150c2c6d59e470c7d66e108bedcddb61cd",
+    "lift": 32,
+    "warm": true
+  },
+  "y3listen0.png": {
+    "master": "90498c0cbbe2e859a6ae2d342e4e1ef7a7a314d3ac61dffeecfe85acb2d7dffe",
+    "mask": "20bf2c2ed54fa6fda311d63f2b7d54db4336737dc7379f7470dd3c7a1502aace",
+    "lift": 32,
+    "warm": true
+  },
+  "y3listen1.png": {
+    "master": "3a0e5ba9c69c112b4579776d0dd05b205794106726ba829656b7a5153ffedf21",
+    "mask": "ee012b42f1a0c264e9a0438a4109655036743db8166e3b5be574d07e2981aa12",
+    "lift": 33,
+    "warm": false
+  },
+  "y3reply0.png": {
+    "master": "c5ab6a6aefe4a0dbe1778a59abc2399a9914cd34ce9828fef7a0745edacf9116",
+    "mask": "7cd44136a51bb56057e400ab16fe14cbe9c1bd28a3c9745da8320030d41de7ff",
+    "lift": 31,
+    "warm": false
+  },
+  "y3reply1.png": {
+    "master": "71a188684566cf3adf7df3aa542988d9c52a5251c9805b8c93b368512f3b7027",
+    "mask": "291919f1b0214886f27b75fb35b33ffb83158a32cbf91c05040ad5709574a718",
+    "lift": 30,
+    "warm": false
+  },
+  "y3plates0.png": {
+    "master": "fdc181814581ab31bf9be783078669e26e348ff194f0d0822c648fd6e0f63e2c",
+    "mask": "b812b6ffe095c0759235735c2ee46e4c7ce75b0f9ac12cfc1cb01aa4156aaaf0",
+    "lift": 29,
+    "warm": false
+  },
+  "y3quiet0.png": {
+    "master": "26b5d960e240a4d0228e81d0f72d67aef8007bda9373ea76c102fd8403430c84",
+    "mask": "87801a7b96ddbb6a8a67cf2ca3aa2c36c2d756b70ba42b68a10f7e596041b426",
+    "lift": 30,
+    "warm": false
+  },
+  "y3quiet1.png": {
+    "master": "26f36e80f52dc98a4c89b8b236e390375be1b2bb7d916401e3e2f3034d74b559",
+    "mask": "61603cd0ad7cb0e3c68f548318e13e50c6965484e298e96832da97a3f3d4893a",
+    "lift": 31,
+    "warm": true
+  },
+  "y3plates1.png": {
+    "master": "6aad95733f1758c036effa5d913bd5a5d6ff58dd44605027830318d0f105ae06",
+    "mask": "ea90cf30a23e26769da738cfb76852313073e8175f964cbca80661d77842d044",
+    "lift": 31,
+    "warm": false
+  },
+  "y3yard0.png": {
+    "master": "a188b602b4b20a9fad5f6e98f095b6616138561962b72435e45e8acfe0a1d79b",
+    "mask": "b522d0b3d0157f4116775c154c4ee4092c8494136c1b53c2aceb572ad86d3ea8",
+    "lift": 26,
+    "warm": false
+  },
+  "y3yard1.png": {
+    "master": "2b6306ca9a774cecb98ffb490fbdf5fe692b859e5d47d8fcf86089e2a85d011f",
+    "mask": "980dd683ab9695af7c382f7c2b3be34055e99836f6e952685309788aef4619f3",
+    "lift": 29,
+    "warm": true
+  },
+  "y3move0.png": {
+    "master": "b9840401d8c01fcfe9c676c2c7a8cd793617b9876bf3d625f2e8a37442980e15",
+    "mask": "f856469e73c319c79a6a12372c413381a4957faa8b88b97cc82671f4d8715f61",
+    "lift": 29,
+    "warm": false
+  },
+  "y3rung0.png": {
+    "master": "9aeac1e9aee8c9ab2d1d5588dad5d58550d7a1a3397fa5fa0aba973af971a22e",
+    "mask": "94853fbce3c2c7ef88d5b63b2705cc4be312f9a4e00b1c51b0f5b7c26ff8053c",
+    "lift": 29,
+    "warm": true
+  },
+  "y3greet0.png": {
+    "master": "e1ac935ceed68e4f5191d657ed894d754df8f732d693a67d6d93ede2c3c98fd4",
+    "mask": "fa5ae6203c817ad949a29af0f2be51858eca54cef202fc4e710ea9973ad8b698",
+    "lift": 27,
+    "warm": false
+  },
+  "y3greet1.png": {
+    "master": "b4255d023e39f75a0422cdd8ddb271865f2b3cc23f84e3d845a5c022ae7a9979",
+    "mask": "ec42eb1e14f184b9363cdcab4525c06635cbf71a1f0c5b26447ed91caac657ef",
+    "lift": 28,
+    "warm": false
+  },
+  "y3rung1.png": {
+    "master": "7f8393cb00ec18b2cf2953b8e956b6e1990801dccf9f7ea1286a6a200ab46f56",
+    "mask": "48e8ee409d257411b3b15ab2f19fee40af16451215e2a5f641bf99ad52813564",
+    "lift": 30,
+    "warm": false
+  },
+  "y3pose0.png": {
+    "master": "66cadc3efc7ea6b5cd36f6bc7d351abf2c36aaa7e8bf7e5fe8f6e51b4d2e232d",
+    "mask": "807b750bffc1e5783b751b603ceb293b99bbfcb55970a979b6c1f64ed61342c7",
+    "lift": 30,
+    "warm": true
+  },
+  "y3give0.png": {
+    "master": "3f4613bca0631bedcc0a49db315ef393b4a43f3c4f7766ab2a76856005511413",
+    "mask": "968d977536f24d47fa68c4be1e94dfb2ce0522438c14866d85aa32d96a2c9995",
+    "lift": 29,
+    "warm": true
+  },
+  "y3pose1.png": {
+    "master": "850f681d9a02a38aa514a7ea91e3498d46eddef13bd6e4a41f44a89362828fb6",
+    "mask": "bd8e2c574b16edf3f48cc33f76418f5dcedb1d47cc5e2208002548f75cd976dc",
+    "lift": 26,
+    "warm": false
+  },
+  "y3shoot1.png": {
+    "master": "56066a7a7b2f865d7318407d8e5cc95c0f2e6841d7f821d0554831b1f1c7d723",
+    "mask": "ac1c41f18f542867588c4d8c5c07e606ce0b03a1d17a7165594b2190caec90d0",
+    "lift": 28,
+    "warm": false
+  },
+  "y3give1.png": {
+    "master": "3409c1f99402e1d3ffe543e29e9a17db9e94ec11b8696caeefcbbfa01f9f3386",
+    "mask": "ad9c476001365e52d00de03fd5145360d9801831c1928fd2b8d9cf9679fe42f5",
+    "lift": 30,
+    "warm": true
+  },
+  "y3move1.png": {
+    "master": "518678c18e86e48a02c8e4ca724a3fb56b6367bd89f3d2ba4be4999864efbe12",
+    "mask": "4fcb180e780c1b59466481e0804b5cc6a5a2beea68738a5eee18ab44411bccb9",
+    "lift": 28,
+    "warm": true
+  },
+  "endChair.png": {
+    "master": "c9f809b8ebd91f7f31ec73ed08d1a6990984072664813ed5364898612978d152",
+    "mask": "2e2979b8d481c86b07ae45558e6ef02ea9de02f62cc608dc67a8f251e2a166d9",
+    "lift": 32,
+    "warm": true
+  },
+  "endBroom.png": {
+    "master": "74e18ad399fba716458728f53d465f3a4fef132889a3e61d4d2a9818abeedc0d",
+    "mask": "0844ba3829bb7eedb51ff0424872b6fdd73c7d1795586765005aec30fdbdaad1",
+    "lift": 28,
+    "warm": true
+  },
+  "endChief.png": {
+    "master": "2de2a91dfbd4daa7617bc7fd9eb6dc11aa731f2b912b25ccb5f8f87ccd8c4c1d",
+    "mask": "827a049ba7f7e22b96ad52f36020a766482240a95ba1c65d0b3a859bfce05415",
+    "lift": 29,
+    "warm": true
+  },
+  "endLook.png": {
+    "master": "6b3354178088154ba109aed4da4e339f5d48e9b35baa4b6f527f1e76268a0885",
+    "mask": "41486ff9d1a010379799a9118b0b4343e9c13729fdeb949bc367ebd71bc17579",
+    "lift": 31,
+    "warm": true
+  },
+  "endCurtains.png": {
+    "master": "1c699dbcbbbc13a9c2b2aaca3a002ea3b6ff4881b8d92995c4f2e8cdedc11a1b",
+    "mask": "58b498781638d48f0952b54c992e83f8aff2233cd2c3248f2cb98a5691dd1f91",
+    "lift": 25,
+    "warm": true
+  },
+  "endLock.png": {
+    "master": "ce368318e4871fe7dbe3a57ab447357c4516db485a538f2389aee85ec673d234",
+    "mask": "166a6278b9f5ca37f9b5e3352530d871fb85aa54132b4000b4bac8af174c3043",
+    "lift": 30,
+    "warm": true
+  },
+  "endInvite.png": {
+    "master": "6e1dd878f2e86a8fbc3d6111c55e502ac9962d1fa0553b2bc5df4dc29c90adfd",
+    "mask": "b89df83225fc4f17e3e1146bcf6b4c26511238bfef2f9d4c5e12d3c7d817f9f9",
+    "lift": 36,
+    "warm": true
+  },
+  "endReach.png": {
+    "master": "f2476e02344c3df325689b8bdb69e5410081d6ffcf587ee283821e06d674b9b4",
+    "mask": "56cbee3b76d3554fa7975c8ab44d04676ef48bba2d9ca03d107b3dad2420d3ca",
+    "lift": 30,
+    "warm": true
+  },
+  "endSnap.png": {
+    "master": "dac278ab02935cdade21f68d2a3d13f860b7e0380847097bf01844887a574470",
+    "mask": "dbe07183d37700c58b5b1f9b3ade9b359c4de263e599617a81d45ae1e5d6d3be",
+    "lift": 31,
+    "warm": true
+  },
+  "endSunset.png": {
+    "master": "94dcbae3239acb0ca8ca746bdaf05099f662fc227e03ec14f715a9e27c446a63",
+    "mask": "16e37e6348580ab202784368679cadab12d2b786b7e53486284d609da3e6f638",
+    "lift": 25,
+    "warm": true
+  },
+  "paperReach.png": {
+    "master": "d26f5611f34b681bc2cf8900381a6eae8962e623fe7bff424a93992b520e126e",
+    "mask": "5bf6982927965a39e44ed92653281266f77a1fc0502bb2ad0cd9ddf6863773bd",
+    "lift": 10,
+    "warm": false
+  },
+  "guCatch.png": {
+    "master": "bbe4dc2280732c6a3e9ab20d312115806d1862ac3f5e1469eb4abdc776118c66",
+    "mask": "8269b0bd086dbf5583e059042c8573b79a5e1b8cf608f545c2b522ab24a5d061",
+    "lift": 26,
+    "warm": true
+  },
+  "guWave.png": {
+    "master": "cec32c23c0b8716a756c350f72ea7cf0d047c262d3eded05df6f7ac3eb78c2f8",
+    "mask": "4f7de858d515b68dd6186795950d9a08a05275c749cff3ddc0d69f9fa23efcde",
+    "lift": 25,
+    "warm": true
+  },
+  "railGinger.png": {
+    "master": "56287ee230438a6b2aad48786518f305884d23c0890f4fedbf43b37784022949",
+    "mask": "65317bccbace8e3ca2354e0ececa887ea535a58f66de401c978e0340278c3620",
+    "lift": 17,
+    "warm": true
+  },
+  "railApart.png": {
+    "master": "ef48440311bcf8347091b3be558de7d1facd910e0fa340470e9b4662abc6eea6",
+    "mask": "e73992ded4049791f40dada377df7d22f5ac332eb75f9f1384c48f939cf76c19",
+    "lift": 22,
+    "warm": true
+  },
+  "railReach.png": {
+    "master": "8b2d21e494494ee5af4ad1b150991e8fa511d52d18f82289fca51a97e1aa0f64",
+    "mask": "8f77823a1d85c9a1f4f4f22bddcdc4ca59b5e02b6dbc0a8c2fa162682d3926d6",
+    "lift": 15,
+    "warm": true
+  },
+  "railAsk.png": {
+    "master": "899514c5bfe648ee439158e41f6db23680cfc9bcdaee2fa39b5e56951c20e531",
+    "mask": "91ed44a5552a9968ee9e373ddc014cfa75dce41134ab579a4705dd7557f05d38",
+    "lift": 19,
+    "warm": true
+  },
+  "windowsOpen.png": {
+    "master": "5e1ee0af6677387fc47c3dc702f3184200605812a59be78f741b46ed9096734b",
+    "mask": "17f8b108a1b5f1f1e065dba1b37438d44f040f365e487617e677fe11e7a5fae3",
+    "lift": 31,
+    "warm": true
+  },
+  "deskTicket.png": {
+    "master": "86c942c077291f749ed8a82ffe605f65c4b8a34576e0938b2a451e1c581fdec5",
+    "mask": "60b6831738ee1fd3c30734e1564d46e30ebd5a6783a20872e90c51bf08b281a2",
+    "lift": 36,
+    "warm": true
+  },
+  "deskBand.png": {
+    "master": "4b6628d698d9c7d5ecc7d8e7f5a9eafdb4af4e0a3302fd4c38568f87d3382236",
+    "mask": "29b57026d3de383c24405ce70a98f576b9d7ba44b19a6dad5e5f3135a31a0b99",
+    "lift": 19,
+    "warm": true
+  },
+  "flaskReflection.png": {
+    "master": "002b80b0e29683accb33e3aca1b8e0e627984ab0c753e559f5a09925527d264b",
+    "mask": "47f9d3e5c33fea835b360a4b507bb8a7c6fc7d4cb1b71a11224c48c824f36903",
+    "lift": 13,
+    "warm": false
+  },
+  "flaskWait.png": {
+    "master": "dc669b61c2a21a25ed9a31979eadb77a72a88f286444ed42ef3d7e6020b04bd6",
+    "mask": "a8fbecdbb77c0909eeac4ac576779a31250006320437db16495af00b7a17b73b",
+    "lift": 14,
+    "warm": false
+  },
+  "lateAsk.png": {
+    "master": "95661fa364e9e5cc200cfb14cf1a224786d905b17ba86822c1d1f1c4de8152cd",
+    "mask": "aa89d5d9c0f0f0d09eccec121827cf6c7e5f6a3969824fb52833d9cf3b6d1c88",
+    "lift": 31,
+    "warm": true
+  },
+  "sixBeans.png": {
+    "master": "812b58073c7a6aa470acb98d5b9b8c198925c958b481a791a930e4e9ba96021a",
+    "mask": "0424cda0ec90ffcd07ac449cbbd069cb071acadfd3715accd22dd2ad9a8518f2",
+    "lift": 30,
+    "warm": false
+  }
+}

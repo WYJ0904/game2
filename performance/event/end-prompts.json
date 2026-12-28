@@ -1,0 +1,280 @@
+{
+  "summer": {
+    "prompt": "Generate a production asset sheet of exactly FOUR separate wide 16:9 anime CG frames, in a clean 2 columns × 2 rows grid, overall landscape 16:9, exact equal halves edge-to-edge NO borders, no text, no UI. Each cell is an independent cinematic illustration for our original Chinese visual novel. Match the supplied character design guide precisely, warm painterly detailed Japanese animation backgrounds, sharp delicate ink outlines, luminous believable shadows, individual hair highlights, subtle sincere acting. Frame faces near center slightly high in each individual cell. Correct anatomy, no superfluous hands. Use only two characters throughout, friendly 15-year-old classmates on summer holiday. Qiao is the athletic short black pixie bob girl at top left, amber brown eyes, no accessories. Lin is the messy black hair boy with rectangular black glasses and navy T shirt, khaki trousers in the middle-left right of reference. Top left: rainstorm outside shops by zebra crossing, under eaves Qiao wears mint green short sleeve T shirt, leans toward his phone and laughs teasingly, Lin in profile left looks down, hair dry. Top right: same mint T shirt girl small figure from behind in distance across wet zebra crossing looking back from opposite sidewalk, soaked leaves, red pedestrian light, NO boy. Bottom left: new day, sunny bright blue Yangtze riverside promenade with iron rail and dappled plane trees. Qiao in white T-shirt with a light green shoulder bag strap tilts her head in amusement looking down at exactly two thin flat wooden popsicle sticks the flustered Lin holds together in one hand. Bottom right: same bright sunny promenade. Wide three-quarter back view of boy and girl walking side by side away under leafy trees, his navy T shirt and her white T shirt, green sling bag and long navy pants, she eats one white ice pop. Shadows across the path, glowing summer light.",
+    "segments": [
+      {
+        "file": "endRain.png",
+        "clip": {
+          "left": 0,
+          "top": 0,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endAcross.png",
+        "clip": {
+          "left": 839,
+          "top": 0,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endSticks.png",
+        "clip": {
+          "left": 0,
+          "top": 474,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endWalk.png",
+        "clip": {
+          "left": 839,
+          "top": 474,
+          "width": 833,
+          "height": 467
+        }
+      }
+    ]
+  },
+  "duty": {
+    "prompt": "Generate a production asset sheet of exactly FOUR separate wide 16:9 anime CG frames, in a clean 2 columns × 2 rows grid, overall landscape 16:9, exact equal halves edge-to-edge NO borders, no text, no UI. Each cell is an independent cinematic illustration for our original Chinese visual novel. Match the supplied character design guide precisely, warm painterly detailed Japanese animation backgrounds, sharp delicate ink outlines, luminous believable shadows, individual hair highlights, subtle sincere acting. Frame faces near center slightly high in each individual cell. Correct anatomy, no superfluous hands. Only the two Chinese teen boys from top right of the reference in matching white tracksuit jackets with navy stripes. Lin has rectangular glasses, messy black hair. Zhou has a dark crewcut, thick eyebrows, NO glasses. Old wooden desks, warm summer afternoon in an empty classroom. First three shots show happy friends at their last cleaning duty, NOT fighting. Upper left: medium shot from behind Lin who is lifting an upside down school chair onto a desk, sunlight, a blackboard beyond. Top right: at the door Zhou alone smiles mischievously holding one long wooden broom handle against shoulder, leaning casually on the door frame, a few upside down chairs nearby. Bottom left: both boys in rear wide view at separate open windows as a gust whips white curtains over the lectern scattering a cloud of white chalk dust in sunlight. Bottom right: another day at deep orange sunset. Lin alone in profile, tired but pleased, looks at sunset at the last window of deserted classroom, holding a plain clear cold water bottle with blue cap.",
+    "segments": [
+      {
+        "file": "endChair.png",
+        "clip": {
+          "left": 0,
+          "top": 0,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endBroom.png",
+        "clip": {
+          "left": 839,
+          "top": 0,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endCurtains.png",
+        "clip": {
+          "left": 0,
+          "top": 474,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endSunset.png",
+        "clip": {
+          "left": 839,
+          "top": 474,
+          "width": 833,
+          "height": 467
+        }
+      }
+    ]
+  },
+  "phones": {
+    "prompt": "Generate a production asset sheet of exactly FOUR separate wide 16:9 anime CG frames, in a clean 2 columns × 2 rows grid, overall landscape 16:9, exact equal halves edge-to-edge NO borders, no text, no UI. Each cell is an independent cinematic illustration for our original Chinese visual novel. Match the supplied character design guide precisely, warm painterly detailed Japanese animation backgrounds, sharp delicate ink outlines, luminous believable shadows, individual hair highlights, subtle sincere acting. Frame faces near center slightly high in each individual cell. Correct anatomy, no superfluous hands. Summer homes with two 15 year old classmates in entirely SEPARATE settings texting each other. One person alone in each image. No visible screens. The boy Lin has rectangular black glasses, messy black hair, navy short sleeve T-shirt, khaki trousers. Girl Qiao is the short black pixie bob sporty girl top left in reference in a loose plain white T-shirt. Top left: evening in her study, close profile of Qiao sitting by window with blurred city night lights, thoughtful and serious, holding black smartphone, quietly composing a message. Top right: boy Lin in the cool blue light of his own summer evening bedroom with a small pale desk fan and billowing white curtain looking down at a phone, sits upright contemplating a reply. Bottom left: daytime, girl Qiao at home studying an open illustrated history book with a small doodle of a garlic bulb inside and a smartphone resting on a wooden desk, she cracks up with laughter and eyes closed, dappled light. Bottom right: boy Lin at desk with open schoolbooks, broad cheerful laughing smile reading his phone in brilliant daylight.",
+    "segments": [
+      {
+        "file": "endDraft.png",
+        "clip": {
+          "left": 0,
+          "top": 0,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endRead.png",
+        "clip": {
+          "left": 839,
+          "top": 0,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endGarlic.png",
+        "clip": {
+          "left": 50,
+          "top": 474,
+          "width": 734,
+          "height": 351
+        }
+      },
+      {
+        "file": "endLaugh.png",
+        "clip": {
+          "left": 839,
+          "top": 474,
+          "width": 833,
+          "height": 467
+        }
+      }
+    ]
+  },
+  "return": {
+    "prompt": "Generate a production asset sheet of exactly FOUR separate wide 16:9 anime CG frames, in a clean 2 columns × 2 rows grid, overall landscape 16:9, exact equal halves edge-to-edge NO borders, no text, no UI. Each cell is an independent cinematic illustration for our original Chinese visual novel. Match the supplied character design guide precisely, warm painterly detailed Japanese animation backgrounds, sharp delicate ink outlines, luminous believable shadows, individual hair highlights, subtle sincere acting. Frame faces near center slightly high in each individual cell. Correct anatomy, no superfluous hands. Follow original attached art. Top left: ONLY the rectangular observation window in the blue classroom door with half a single faint greasy fingerprint smudge highlighted against a blurred empty classroom beyond. Close up glass NO hand, no people. Top right: an adult man age 30 with rectangular black glasses and messy short black hair, pale blue collared office shirt, sits alone at a pair of adjacent wooden student desks by the rear door in an empty sunny Chinese school classroom, seen in side view contemplating a thin green album in front of him. Bottom left: same 30 year old in tight closeup looking down, glasses reflect the empty classroom, resolute. Bottom right: a very close macro of the corner of the clear glossy plastic sleeve over the graduation photograph in the wooden drawer (lower left reference), warm oblique sunlight reveals one small half fingerprint smudge on sleeve in sharp focus. The photo of classmates in tracksuits underneath is COMPLETELY out of focus abstract color blobs, no legible faces. No hands.",
+    "segments": [
+      {
+        "file": "endPane.png",
+        "clip": {
+          "left": 0,
+          "top": 0,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endAlone.png",
+        "clip": {
+          "left": 839,
+          "top": 0,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endAnswer.png",
+        "clip": {
+          "left": 0,
+          "top": 474,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endPrint.png",
+        "clip": {
+          "left": 839,
+          "top": 474,
+          "width": 833,
+          "height": 467
+        }
+      }
+    ]
+  },
+  "details": {
+    "prompt": "Generate a production asset sheet of exactly FOUR separate wide 16:9 anime CG frames, in a clean 2 columns × 2 rows grid, overall landscape 16:9, exact equal halves edge-to-edge NO borders, no text, no UI. Each cell is an independent cinematic illustration for our original Chinese visual novel. Match the supplied character design guide precisely, warm painterly detailed Japanese animation backgrounds, sharp delicate ink outlines, luminous believable shadows, individual hair highlights, subtle sincere acting. Frame faces near center slightly high in each individual cell. Correct anatomy, no superfluous hands. Top left and top right are sequels to the second reference bottom left, same girl with cropped black hair white tee pale green diagonal crossbody strap and boy black rectangular glasses navy tee. Top left: Only the girl in profile smiling points with one index finger offscreen to the left along the sunny river promenade, behind her tree shadows over white stone paving. Upper right: close on the boy turning to look at the girl (only back of her head visible, foreground left), sincere happy surprised smile, blue river and palm-sized sparkles in background, no hands or sticks. Lower two shots change to a deserted classroom, orange sunset, only the boy with glasses wearing the white jacket with navy stripes as in first reference. Lower left: three quarter waist-up side view of the boy crouched down and reaching into a wooden desk shelf, his hands hidden by the desk, a yellow sticky note on top of desk with a transparent set square and two pens, no bottle visible yet. Lower right: in profile the same boy holds a smartphone upright photographing a cold transparent plastic water bottle with a blue lid standing on the desk, in warm light from classroom windows. No additional people.",
+    "segments": [
+      {
+        "file": "endPoint.png",
+        "clip": {
+          "left": 0,
+          "top": 0,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endYes.png",
+        "clip": {
+          "left": 839,
+          "top": 0,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endReach.png",
+        "clip": {
+          "left": 0,
+          "top": 474,
+          "width": 833,
+          "height": 467
+        }
+      }
+    ]
+  },
+  "friends": {
+    "prompt": "Generate a production asset sheet of exactly FOUR separate wide 16:9 anime CG frames, in a clean 2 columns × 2 rows grid, overall landscape 16:9, exact equal halves edge-to-edge NO borders, no text, no UI. Each cell is an independent cinematic illustration for our original Chinese visual novel. Match the supplied character design guide precisely, warm painterly detailed Japanese animation backgrounds, sharp delicate ink outlines, luminous believable shadows, individual hair highlights, subtle sincere acting. Frame faces near center slightly high in each individual cell. Correct anatomy, no superfluous hands. Two friendly teenage classmates: Lin has messy dark short hair and black rectangular glasses. Zhou has short crewcut dark hair and thick straight eyebrows, no glasses. Both wear matching white school track jackets with navy sleeve stripes as in top right reference. Top left: Zhou standing alone outdoors by school gate in late afternoon sunlight, with a clear bottle of cold water with a blue cap tucked under one arm, looks down at his smartphone smiling as he sends a message to Lin. Top right: Lin kneels looking along the seams of the terrazzo floor in a classroom, afternoon warm light, looking up with a wry smile at Zhou whose trouser legs are visible near the door with a broom, background inverted chairs on desks. Bottom left: a teasing friendly moment, in same classroom, Lin with rectangular glasses puts his hand over his chest and lifts his chin playacting a bossy class monitor. Zhou over his shoulder in foreground watching him, no fighting. Bottom right: macro detail of tip of ONE adult index finger entering from right wiping a partial fingerprint off the clear plastic sleeve of a photograph, on simple honey brown wooden desk lit by streaks of warm light. Macro bokeh shows only abstract soft blurred blobs of blue white school uniforms in the photograph underneath. Focus on the finger pad and shiny plastic.",
+    "segments": [
+      {
+        "file": "endInvite.png",
+        "clip": {
+          "left": 0,
+          "top": 0,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endLook.png",
+        "clip": {
+          "left": 977,
+          "top": 0,
+          "width": 584,
+          "height": 304
+        }
+      },
+      {
+        "file": "endChief.png",
+        "clip": {
+          "left": 0,
+          "top": 474,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endWipe.png",
+        "clip": {
+          "left": 839,
+          "top": 474,
+          "width": 833,
+          "height": 467
+        }
+      }
+    ]
+  },
+  "closing": {
+    "prompt": "Generate a production asset sheet of exactly FOUR separate wide 16:9 anime CG frames, in a clean 2 columns × 2 rows grid, overall landscape 16:9, exact equal halves edge-to-edge NO borders, no text, no UI. Each cell is an independent cinematic illustration for our original Chinese visual novel. Match the supplied character design guide precisely, warm painterly detailed Japanese animation backgrounds, sharp delicate ink outlines, luminous believable shadows, individual hair highlights, subtle sincere acting. Frame faces near center slightly high in each individual cell. Correct anatomy, no superfluous hands. All frames feature Lin, messy black hair and rectangular black glasses wearing a white tracksuit jacket with navy stripes. Top left: Fill the foreground with an ordinary small SINGLE-USE DISPOSABLE CLEAR PET PLASTIC BOTTLE OF MINERAL WATER WITH A SMALL SIMPLE BLUE SCREW CAP, NO LOOP, NO HANDLE, ridged sides, condensation glinting in orange sunset, standing on a school desk at center left, with Lin smiling and photographing it from behind with a black smartphone showing the BACK ONLY at his eye level, wide composition. Upper right: Lin reaches to lock a blue classroom door in afternoon in a sunlit school corridor, side view waist-up, he turns his head to look at a small green chalkboard with out-of-focus white chalk strokes on wall nearby. Bottom left: during summer holiday, Lin in navy T-shirt and glasses with dark blue backpack, Qiao girl (short cropped black hair as top left of reference, athletic, mint short-sleeve T shirt) in profile casually brushes a speck of white chalk dust off his backpack in the shade of a leafy street. Bottom right: no people. Macro of an open thin sage green photo album with ivory paper on two adjoining wooden classroom desks in sunlight, one picture affixed to right page depicting a sunlit EMPTY classroom with school desks, absolutely no people or portraits. No text anywhere.",
+    "segments": [
+      {
+        "file": "endSnap.png",
+        "clip": {
+          "left": 0,
+          "top": 0,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endLock.png",
+        "clip": {
+          "left": 839,
+          "top": 0,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endDust.png",
+        "clip": {
+          "left": 0,
+          "top": 474,
+          "width": 833,
+          "height": 467
+        }
+      },
+      {
+        "file": "endAlbum.png",
+        "clip": {
+          "left": 839,
+          "top": 474,
+          "width": 833,
+          "height": 467
+        }
+      }
+    ]
+  }
+}

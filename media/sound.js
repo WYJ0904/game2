@@ -1,102 +1,50 @@
-// After the Bell • one finite source per cue, generated only after user input.
-let context
-const rate = 22050
-const lengths = { bell: 2.1, desk: .8, glasses: 1.25, shutter: .31, steps: 2.1, tap: .14, crowd: 3, rain: 3.8 }
+// Audio belongs to a single game instance. Tracks keep their playhead across
+// lines. A change of play state invalidates only the current foreground cues.
+const voicePath = shot => shot?.voice?.replace(/^\.\/media\//, '')
+const fxPath = shot => shot?.sfx && shot.sfx !== 'none' ? 'audio/'+shot.sfx+'.mp3' : null
+const musicPath = shot => shot?.music && shot.music !== '00' ? 'music/'+shot.music+'.mp3' : null
+const roomPath = shot => shot?.ambient && shot.ambient !== 'none' ? 'audio/'+shot.ambient+'.mp3' : null
 
-function synthesize(id, samples) {
-  // Each impact has a short attack, decaying resonance and optional filtered friction.
-  function hit(at, duration, level, hz, noise = false, sweep = 0) {
-    const start = Math.round(at * rate)
-    const end = Math.min(samples.length, start + Math.round(duration * rate))
-    let phase = 0, low = 0
-    for (let i = start; i < end; i++) {
-      const t = (i - start) / rate
-      const envelope = Math.min(1, t * 600) * Math.exp(-5 * t / duration)
-      const frequency = hz + sweep * t / duration
-      phase += 2 * Math.PI * frequency / rate
-      low += (Math.random() * 2 - 1 - low) * Math.min(1, frequency / 4500)
-      samples[i] += level * envelope * (noise ? low : Math.sin(phase))
-    }
-  }
+export function createMixer(initialContext) {
+  let context=initialContext, master, duck, settings, scene, unlocked=false, visible=true
+  let voice, effect, current, fadeEnd=0, waking=false
+  const music={}, ambient={}, bus={}, buffers=new Map(), requests=new Map()
+  const budget=64*1024*1024
+  let memory=0
+  const enabled=()=>unlocked && settings && !settings.muted && settings.volume>0
+  const valid=()=>enabled() && visible && master
+  const voiceFlag=status=>{document.documentElement.dataset.voice=status}
 
-  switch (id) {
-    case 'bell':
-      for (const t of [0, .09, .18, .27, .36, .45, .54, .63]) {
-        hit(t, 1.31, .09, 880)
-        hit(t, .68, .05, 1961)
-        hit(t, .27, .04, 3348)
-        hit(t, .044, .11, 4100, true)
-      }
-      break
-    case 'desk':
-      for (let i = 0; i < 14; i++) {
-        hit(i * .033, .12, .26, 1670, true)
-        hit(i * .033, .12, .085, 198 + i * 14, false, 35)
-      }
-      hit(.48, .28, .32, 121, false, -35)
-      hit(.48, .19, .23, 1200, true)
-      break
-    case 'glasses':
-      for (const [t, k] of [[0, 1], [.173, .69], [.29, .39], [.37, .21]]) {
-        hit(t, .088, .19 * k, 3600, true)
-        hit(t, .54, .12 * k, 2794)
-        hit(t, .91, .065 * k, 4612)
-        hit(t, .18, .12 * k, 689)
-      }
-      break
-    case 'shutter':
-      hit(0, .092, .55, 3700, true)
-      hit(.018, .12, .3, 574, false, -210)
-      hit(.095, .12, .46, 2300, true)
-      hit(.109, .19, .25, 240, false, -91)
-      break
-    case 'steps':
-      for (const [i, t] of [0, .42, .88, 1.32, 1.76].entries()) {
-        const k = 1 - i * .17
-        hit(t, .24, .35 * k, 122 + i % 2 * 9, false, -34)
-        hit(t + .036, .25, .29 * k, 1440, true)
-        hit(t + .14, .16, .12 * k, 850, true)
-      }
-      break
-    case 'tap':
-      hit(0, .062, .17, 2940, true)
-      hit(0, .136, .21, 554, false, -240)
-      break
-    case 'rain':
-      for (let i = 0; i < 109; i++) hit(i * .035, .43, .085, 2750, true)
-      for (let i = 0; i < 54; i++) hit(Math.random() * 3.7, .042, .027, 1200 + Math.random() * 2340, false, 531)
-      break
-    case 'crowd':
-      // Overlapping bands of diffuse corridor noise, without recorded voices.
-      for (let i = 0; i < 115; i++) {
-        const t = Math.random() * 2.87
-        hit(t, .67, .111, 522 + Math.random() * 478, true)
-        hit(t, .45, .028, 2150, true)
-      }
-      break
+  function adjust(node,value,span=.05) {
+    const {gain}=node, now=context.currentTime
+    if(span===0){gain.value=value;return}
+    const previous=gain.value
+    gain.cancelScheduledValues(now)
+    gain.setValueAtTime(previous,now)
+    gain.linearRampToValueAtTime(value,now+span)
   }
-  for (let i = 0; i < samples.length; i++) {
-    samples[i] = Math.tanh(samples[i]) * Math.min(1, (samples.length - i) / 1400)
+  function levels(initial=false) {
+    const delay=initial?0:.055
+    adjust(master,enabled()?settings.volume:0,initial?0:.024)
+    adjust(bus.music,settings.musicVolume*.68,delay)
+    adjust(bus.ambient,settings.ambientVolume*.42,delay)
+    adjust(bus.voice,settings.voiceVolume,delay)
+    adjust(bus.sfx,settings.sfxVolume*.6,delay)
   }
-}
-
-// Four independent buses share one master. Slow decodes cannot restart an old cue.
-export function createMixer() {
-  let master,duck,settings,unlocked=false,visible=true,turn=0,voice=null
-  const bus={},loops={},cache=new Map(),activeEffects=new Set(),tails=new Set()
-  function ramp(node,value,seconds=.06){
-    const now=context.currentTime
-    const old=node.gain.value
-    node.gain.cancelScheduledValues(now)
-    node.gain.setValueAtTime(old,now)
-    node.gain.linearRampToValueAtTime(value,now+seconds)
+  function wake() {
+    if(!valid() || waking || !['suspended','interrupted'].includes(context.state))return
+    waking=true
+    context.resume().catch(()=>{ /* An interaction may still be required. */ }).finally(()=>{
+      waking=false
+      if(!visible && context.state==='running')pauseClock()
+    })
   }
-  function init(){
-    if(!unlocked || !visible || settings.muted || !settings.volume)return false
-    if(!context){
-      const Audio=globalThis.AudioContext || globalThis.webkitAudioContext
-      if(!Audio)return false
-      context=new Audio()
+  function init() {
+    if(!enabled()||!visible)return false
+    if(!master){
+      const Audio=globalThis.AudioContext||globalThis.webkitAudioContext
+      if(!context&&!Audio)return false
+      try {context??=new Audio()} catch {return false}
       master=context.createGain()
       master.connect(context.destination)
       duck=context.createGain()
@@ -105,146 +53,297 @@ export function createMixer() {
         bus[key]=context.createGain()
         bus[key].connect(key==='music'?duck:master)
       }
-      applyLevels()
+      levels(true)
+      context.addEventListener('statechange',()=>{
+        if(context.state==='running'){
+          if(!visible)pauseClock()
+          else startVoice()
+        }
+      })
     }
-    if(context.state==='suspended')context.resume().catch(()=>stopAll())
+    wake()
     return true
   }
-  function applyLevels(){
-    if(!master)return
-    ramp(master,settings.muted?0:settings.volume,.025)
-    ramp(bus.music,settings.musicVolume*.68)
-    ramp(bus.ambient,settings.ambientVolume*.52)
-    ramp(bus.voice,settings.voiceVolume)
-    ramp(bus.sfx,settings.sfxVolume*.76)
-  }
-  function buffer(path){
-    if(cache.has(path)){
-      const hit=cache.get(path)
-      cache.delete(path);cache.set(path,hit)
-      return hit
+
+  // Only successful decoded buffers enter the LRU. An expired request cannot
+  // poison the cache or make the next visit reuse a rejected promise.
+  function buffer(path,priority='auto') {
+    const hit=buffers.get(path)
+    if(hit){
+      buffers.delete(path)
+      buffers.set(path,hit)
+      return Promise.resolve(hit)
     }
-    const p=fetch(new URL(path,import.meta.url),{priority:path.startsWith('voice/')?'high':'low'})
-      .then(r=>{if(!r.ok)throw Error(path);return r.arrayBuffer()})
-      .then(bytes=>context.decodeAudioData(bytes))
-      .catch(()=>null)
-    cache.set(path,p)
-    // Long tracks are streamed through the decoder one at a time. Active nodes own their buffers.
-    if(cache.size>8)cache.delete(cache.keys().next().value)
-    return p
+    if(requests.has(path))return requests.get(path)
+    const controller=new AbortController()
+    let timer
+    const deadline=new Promise((_,reject)=>{
+      timer=setTimeout(()=>{controller.abort();reject(Error('timeout'))},path.startsWith('music/')?10000:3500)
+    })
+    const download=async()=>{
+      const response=await fetch(new URL(path,import.meta.url),{
+        priority,signal:controller.signal,
+        // Earlier builds used the same cue names for different recordings.
+        cache:path.startsWith('voice/')?'no-cache':'default'
+      })
+      if(!response.ok)throw Error('HTTP '+response.status)
+      return context.decodeAudioData(await response.arrayBuffer())
+    }
+    const pending=Promise.race([download(),deadline]).then(data=>{
+      const bytes=data.length*data.numberOfChannels*4
+      if(bytes>budget)return data
+      while(memory+bytes>budget && buffers.size){
+        const oldest=buffers.keys().next().value,old=buffers.get(oldest)
+        buffers.delete(oldest)
+        memory-=old.length*old.numberOfChannels*4
+      }
+      memory+=bytes
+      buffers.set(path,data)
+      return data
+    }).catch(()=>null).finally(()=>{
+      clearTimeout(timer)
+      requests.delete(path)
+    })
+    requests.set(path,pending)
+    return pending
   }
-  function endSource(source) {
-    source.onended=null
-    source.stop()
-    source.disconnect()
+
+  function source(data,channel,gainValue) {
+    const node=context.createBufferSource(),gain=context.createGain()
+    node.buffer=data
+    gain.gain.value=gainValue
+    // A 24 ms delay holds the last samples while the source stops immediately.
+    // Fade that tail downstream, before the next voice reaches the output.
+    const delay=channel===bus.voice?context.createDelay(.1):null
+    if(delay){
+      delay.delayTime.value=.024
+      node.connect(delay)
+      delay.connect(gain)
+    }else node.connect(gain)
+    gain.connect(channel)
+    node.onended=()=>{node.disconnect();delay?.disconnect();gain.disconnect()}
+    return {node,gain}
   }
-  function retire(entry,immediate){
-    if(!entry?.source)return
-    const {source,gain}=entry
-    const release=()=>{source.disconnect();gain.disconnect();tails.delete(entry)}
-    if(immediate){endSource(source);release();return}
-    tails.add(entry)
-    source.onended=release
-    ramp(gain,0,.55)
-    source.stop(context.currentTime+.57)
-    if(tails.size>2)retire(tails.values().next().value,true)
+  function release(entry,span) {
+    if(!entry)return
+    adjust(entry.gain,0,span)
+    entry.node.stop(context.currentTime+span+.004)
   }
-  async function loop(key,path){
-    if(loops[key]?.path===path)return
-    const old=loops[key]
-    const entry=loops[key]={path}
-    retire(old,false)
-    if(!path)return
-    const data=await buffer(path)
-    if(!data || loops[key]!==entry || !visible)return
-    const gain=entry.gain=context.createGain()
-    const source=entry.source=context.createBufferSource()
-    source.buffer=data
-    source.loop=true
-    source.connect(gain)
-    gain.connect(bus[key])
-    gain.gain.value=0
-    ramp(gain,1,.7)
-    source.start()
+  // The old track remains connected until the replacement has decoded.
+  // A later request invalidates both the pending decode and its retry timer.
+  function track(slot,key,path) {
+    if(slot.wanted===path && (slot.active?.path===path||slot.pending||slot.timer))return
+    clearTimeout(slot.timer)
+    slot.wanted=path
+    slot.pending=null
+    slot.timer=null
+    if(!path){
+      release(slot.active,.48)
+      slot.active=null
+      return
+    }
+    if(slot.active?.path===path)return
+    const job=slot.pending={}
+    async function load(attempt) {
+      const data=await buffer(path)
+      if(slot.pending!==job)return
+      if(!valid()){slot.pending=null;return}
+      if(!data){
+        if(attempt<3)slot.timer=setTimeout(()=>load(attempt+1),[240,950,2600][attempt])
+        else {slot.pending=null;slot.timer=null}
+        return
+      }
+      slot.pending=null
+      slot.timer=null
+      const next=source(data,bus[key],0)
+      next.path=path
+      next.node.loop=true
+      next.node.start()
+      const span=key==='music'?1.15:.72
+      adjust(next.gain,1,slot.active?span:.44)
+      release(slot.active,span)
+      slot.active=next
+    }
+    load(0)
   }
-  function stopVoice(){
+  function stopVoice() {
     if(!voice)return
-    const prior=voice
+    const old=voice
     voice=null
-    if(prior.source)endSource(prior.source)
-    if(duck)ramp(duck,1,.28)
-    document.documentElement.dataset.voice='idle'
-    prior.resolve()
+    clearTimeout(old.timer)
+    if(old.output){
+      old.output.node.onended=null
+      old.output.node.stop()
+      adjust(old.output.gain,0,.014)
+      setTimeout(old.cleanup,48)
+      fadeEnd=context.currentTime+.02
+    }
+    if(duck)adjust(duck,1,.26)
+    voiceFlag('idle')
+    old.first?.()
+    old.resolve()
   }
-  function stopLine(){
-    turn++
+  function startReply(job) {
+    if(voice!==job || !job.shown || !job.waiting)return
+    const path=job.waiting
+    job.waiting=null
+    job.timer=setTimeout(()=>{if(voice===job)speak(job,path)},120)
+  }
+  function finishTake(job) {
+    if(voice!==job)return
+    job.output=null
+    job.data=null
+    if(!job.reply){
+      stopVoice()
+      if(job.failed)voiceFlag('failed')
+      return
+    }
+    // Both dialogue parts share the cancellation ticket and auto-advance gate.
+    job.waiting=job.reply
+    job.reply=null
+    job.first()
+    voiceFlag('pending')
+    startReply(job)
+  }
+  function startVoice() {
+    const job=voice
+    if(!job?.data || job.output || !valid() || context.state!=='running')return
+    const output=job.output=source(job.data,bus.voice,0)
+    const when=Math.max(context.currentTime,fadeEnd)
+    const end=when+.024+job.data.duration
+    const envelope=output.gain.gain
+    envelope.setValueAtTime(0,when)
+    envelope.linearRampToValueAtTime(1,when+.006)
+    envelope.setValueAtTime(1,Math.max(when+.006,end-.016))
+    envelope.linearRampToValueAtTime(0,end)
+    adjust(duck,.44,.09)
+    job.cleanup=output.node.onended
+    output.node.onended=()=>{
+      job.timer=setTimeout(()=>{
+        job.cleanup()
+        finishTake(job)
+      },32)
+    }
+    voiceFlag('speaking')
+    output.node.start(when)
+  }
+  async function speak(job,path,attempt=0) {
+    const data=await buffer(path,'high')
+    if(voice!==job)return
+    if(!data){
+      if(attempt<2){job.timer=setTimeout(()=>speak(job,path,attempt+1),attempt?480:140);return}
+      job.failed=true
+      finishTake(job)
+      return
+    }
+    job.data=data
+    wake()
+    startVoice()
+  }
+  function stopEffect() {
+    if(effect){
+      release(effect,.026)
+      effect=null
+    }
+  }
+  async function playEffect(shot,ticket) {
+    const path=fxPath(shot)
+    if(!path || !settings.sfxVolume)return
+    const now=performance.now()
+    const data=await buffer(path,'high')
+    // Drop stale foley. For example a late paper rustle over a different shot.
+    if(!data||ticket!==current||!valid()||!settings.sfxVolume||performance.now()-now>650)return
+    stopEffect()
+    const sound=effect=source(data,bus.sfx,shot.sfxLevel??1)
+    const done=sound.node.onended
+    sound.node.onended=()=>{done();if(effect===sound)effect=null}
+    sound.node.start()
+  }
+  function stopLine() {
+    current=null
     stopVoice()
-    for(const fx of activeEffects)endSource(fx)
-    activeEffects.clear()
+    stopEffect()
+    voiceFlag('idle')
   }
-  function stopAll(){
+  function stopAll() {
     stopLine()
-    for(const key of ['music','ambient']){
-      retire(loops[key],true)
-      delete loops[key]
-    }
-    for(const item of tails)retire(item,true)
+    track(music,'music',null)
+    track(ambient,'ambient',null)
   }
-  async function effect(id,token){
-    if(!id || id==='none'|| !settings.sfxVolume)return
-    let data
-    if(Object.hasOwn(lengths,id)){
-      data=context.createBuffer(1,Math.ceil(rate*lengths[id]),rate)
-      synthesize(id,data.getChannelData(0))
-    }else data=await buffer('audio/'+id+'.mp3')
-    if(!data || token!==turn)return
-    const source=context.createBufferSource()
-    source.buffer=data
-    source.connect(bus.sfx)
-    activeEffects.add(source)
-    source.onended=()=>{source.disconnect();activeEffects.delete(source)}
-    source.start()
-  }
-  function update(next,shot,allow=false){
+  function update(next,shot,allow=false) {
+    const change=settings!==next, old=scene
     settings=next
+    scene=shot
     unlocked ||= allow
-    applyLevels()
-    if(!init()){stopAll();return}
-    if(!settings.voiceVolume)stopVoice()
-    loop('music',shot.music==='00'||!settings.musicVolume?null:'music/'+shot.music+'.mp3')
-    loop('ambient',shot.ambient==='none'||!settings.ambientVolume?null:'audio/'+shot.ambient+'.mp3')
+    if(master&&change)levels()
+    if(!enabled()){stopAll();return}
+    if(!init())return
+    if(!next.voiceVolume)stopVoice()
+    if(!next.sfxVolume)stopEffect()
+    if(change||old?.scoreLevel!==shot.scoreLevel)adjust(bus.music,next.musicVolume*.68*(shot.scoreLevel??1),.45)
+    if(change||old?.roomLevel!==shot.roomLevel)adjust(bus.ambient,next.ambientVolume*.42*(shot.roomLevel??1),.45)
+    track(music,'music',next.musicVolume?musicPath(shot):null)
+    track(ambient,'ambient',next.ambientVolume?roomPath(shot):null)
   }
-  function line(shot,restored,warning){
-    stopLine()
-    const token=turn
-    let begun=false
-    if(!restored && !warning && init())effect(shot.sfx,token)
-    const canSpeak=shot.voice && !restored && init() && settings.voiceVolume
-    const voiceDone=canSpeak?new Promise(resolve=>{
-      voice={resolve}
-      document.documentElement.dataset.voice='pending'
-    }):Promise.resolve()
-    const textReady=async ({fast}={})=>{
-      if(begun || turn!==token)return
-      begun=true
-      if(fast || !init())return stopVoice()
-      if(warning && !restored)effect(shot.sfx,token)
-      const job=voice
-      if(!job || !canSpeak)return
-      const data=await buffer(shot.voice.replace(/^\.\/media\//,''))
-      if(voice!==job || turn!==token)return
-      if(!data || context.state!=='running')return stopVoice()
-      ramp(duck,.33,.08)
-      const src=job.source=context.createBufferSource()
-      src.buffer=data
-      src.connect(bus.voice)
-      src.onended=()=>{if(voice===job)stopVoice()}
-      document.documentElement.dataset.voice='speaking'
-      src.start()
+  function warm(shots) {
+    if(!valid() || globalThis.navigator?.connection?.saveData)return
+    const paths=new Set()
+    let nextTrack=false,voices=0
+    for(const [i,shot] of shots.entries()){
+      const spoken=voicePath(shot),fx=fxPath(shot),bgm=musicPath(shot),room=roomPath(shot)
+      if(spoken&&settings.voiceVolume&&voices<2){paths.add(spoken);voices++}
+      if(i<2&&fx&&settings.sfxVolume)paths.add(fx)
+      if(i<2&&bgm&&settings.musicVolume&&bgm!==music.wanted&&!nextTrack){
+        paths.add(bgm)
+        nextTrack=true
+      }
+      if(i===0&&room&&settings.ambientVolume&&room!==ambient.wanted)paths.add(room)
     }
-    return {voiceDone,textReady,stopVoice}
+    for(const path of paths)buffer(path,path.startsWith('voice/')?'high':'low')
   }
-  function suspend(){ visible=false;stopAll() }
-  function resume(){ visible=true }
-  return {update,line,stopAll,suspend,resume}
+  function line(shot,restored,warning,upcoming=[]) {
+    stopLine()
+    const ticket=current={}
+    let begun=false
+    const path=voicePath(shot), reply=voicePath(shot.reply)
+    const audible=path&&enabled()&&master&&settings.voiceVolume
+    let first
+    const firstDone=audible&&reply?new Promise(resolve=>{first=resolve}):Promise.resolve()
+    const voiceDone=audible?new Promise(resolve=>{
+      voice={resolve,first,reply}
+      voiceFlag('pending')
+      if(!warning&&visible)buffer(path,'high')
+    }):Promise.resolve()
+    function showReply(){
+      if(ticket!==current||!voice||!reply)return
+      voice.shown=true
+      startReply(voice)
+    }
+    function begin({fast=false}={}) {
+      if(begun || ticket!==current)return
+      begun=true
+      if(fast || !init()){stopVoice();return}
+      if(voice){
+        speak(voice,path)
+        if(reply)buffer(reply,'high')
+      }
+      if(!restored)playEffect(shot,ticket)
+      warm(upcoming)
+    }
+    return {voiceDone,firstDone,showReply,begin,stopVoice:stopLine}
+  }
+  function pauseClock() {
+    if(context?.state==='running')context.suspend().catch(()=>{if(!visible)stopAll()})
+  }
+  function suspend(){
+    visible=false
+    stopEffect()
+    pauseClock()
+  }
+  function resume(){
+    visible=true
+    if(scene)update(settings,scene)
+    startVoice()
+  }
+  return {update,line,stopLine,stopAll,suspend,resume,wake}
 }

@@ -61,7 +61,7 @@ function credits(main, v) {
   main.append(paper)
 }
 
-function toolbar(main, v, state) {
+function toolbar(main, v, state, prompt) {
   const header = el('header')
   const heading = el('span', 'chapter', chapter(v.scene.id))
   heading.append(el('span', '', v.scene.title))
@@ -70,6 +70,7 @@ function toolbar(main, v, state) {
   review.setAttribute('aria-label', '章节回顾 · ' + v.scene.title)
   header.append(review)
   const hide = button('hide', '隐藏界面')
+  hide.disabled=prompt
   hide.title = '查看完整画面，轻点或按 H 恢复'
   hide.setAttribute('aria-keyshortcuts', 'H')
   header.append(hide)
@@ -79,6 +80,13 @@ function toolbar(main, v, state) {
   fast.disabled = !v.read || state.blocked
   const auto = toggle('auto', '自动', state.mode === 'auto')
   auto.disabled = state.blocked
+  if(v.shot?.voice && !prompt){
+    const listen=button('voice','重听')
+    listen.title='重听 · '+v.voiceName
+    listen.setAttribute('aria-label',listen.title)
+    listen.disabled=v.settings.muted||!v.settings.volume||!v.settings.voiceVolume
+    nav.append(listen)
+  }
   nav.append(button('history', '回看'), auto, fast, button('slots', v.replay ? '读档' : '存读档'), button('settings', '设置'))
   main.append(header)
   return nav
@@ -89,7 +97,7 @@ function stage(main, v, state) {
   const prompt = !!line.warning && line.warning !== state.accepted
   state.blocked = !!(prompt || line.seat || choices.length)
   if (state.blocked || (state.mode === 'fast' && !v.read)) state.mode = ''
-  const tools = toolbar(main, v, state)
+  const tools = toolbar(main, v, state, prompt)
   const wrap = el('section', 'dialogue')
   if (choices.length) wrap.classList.add('branch')
   if (choices.length === 4) wrap.classList.add('four')
@@ -116,6 +124,9 @@ function stage(main, v, state) {
       wrap.classList.add('truth-game')
       wrap.append(el('p', 'speaker', line.choice === 'D06' ? '真心话' : '真心话大冒险'))
     } else if (line.who) wrap.append(el('p', 'speaker', line.who))
+    else if(v.shot?.spoken && v.shot.say===line.text.replace(/[“”]/g,'')){
+      wrap.append(el('p','speaker',v.shot.spoken))
+    }
     const text = el('p', 'line', line.text)
     text.setAttribute('aria-live', 'polite')
     wrap.append(text)
@@ -244,6 +255,7 @@ function staff(body) {
     ['视觉与交互', 'B'],
     ['剧本', 'C · D · E'],
     ['声音与镜头表', 'F'],
+    ['中文角色配音', 'Gemini'],
     ['角色与场景', 'ChatGPT Images · Codex'],
     ['美术基准', '《下课见》C08-02'],
     ['测试', 'G'],
@@ -294,6 +306,20 @@ function timing(main, v, state, act) {
   const chars = Array.from(v.line.text || ' ')
   const fast = state.mode === 'fast'
   const { signal } = state.events
+  if(v.shot?.voice)v.voiceDone.then(()=>{
+    if(signal.aborted||document.documentElement.dataset.voice!=='failed')return
+    const retry=main.querySelector('[data-action=voice]')
+    if(retry){
+      retry.textContent='重试'
+      retry.title='语音加载失败，重试播放 · '+v.voiceName
+      retry.setAttribute('aria-label',retry.title)
+    }
+  })
+  const begin=()=>{
+    if(state.ready)return
+    state.ready=true
+    v.begin?.({fast})
+  }
   const finish = () => {
     text.textContent = v.line.text
     text.style.minHeight = ''
@@ -301,15 +327,31 @@ function timing(main, v, state, act) {
     main.classList.remove('typing')
     state.finish = null
     state.shown = true
-    if (!state.ready) {
-      state.ready = true
-      v.textReady?.({ fast })
-    }
+    begin()
+    v.showReply?.()
     if (!state.mode || state.blocked) return
-    state.timer = setTimeout(async () => {
-      if (!fast) await v.voiceDone
-      if (!signal.aborted && !document.hidden) act('next')
-    }, fast ? 150 : 1400 + chars.length * 88)
+    const spoken=v.shot?.voice && !v.settings.muted && v.settings.volume && v.settings.voiceVolume
+    const readTime=spoken?Math.max(600,chars.length*61):1400+chars.length*88
+    state.timer=setTimeout(async()=>{
+      if(!fast) {
+        await v.voiceDone
+        if(signal.aborted || document.hidden)return
+        if(document.documentElement.dataset.voice==='failed'){
+          state.mode=''
+          main.querySelector('[data-action=auto]')?.setAttribute('aria-pressed','false')
+          return
+        }
+        // A slow download must not make auto mode skip the closing drawing.
+        if(state.actionDone){
+          await state.actionDone
+          if(signal.aborted || document.hidden)return
+          await new Promise(resolve=>setTimeout(resolve,460))
+        }
+      }
+      if(signal.aborted || document.hidden)return
+      if(!fast&&spoken)state.timer=setTimeout(()=>{if(!signal.aborted&&!document.hidden)act('next')},v.replyGap??180)
+      else act('next')
+    },fast?150:readTime)
   }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   if (fast || state.shown || state.blocked || reduced || v.restored) return finish()
@@ -317,15 +359,26 @@ function timing(main, v, state, act) {
   text.style.minHeight = text.getBoundingClientRect().height + 'px'
   main.classList.add('typing')
   text.setAttribute('aria-busy', 'true')
-  let count = 0
-  const write = () => {
+  // Embedded dialogue starts as the quoted words appear. The mixer has
+  // already prefetched the take. Revealing the whole line still starts it once.
+  const quote = v.shot?.say ? v.line.text.indexOf(v.shot.say) : 0
+  const reply=v.shot?.reply?v.line.text.indexOf(v.shot.reply.say):-1
+  let count = state.revealed || 0
+  const write = async () => {
     if (!v.settings.speed) return finish()
+    if (count === reply) {
+      await v.firstDone
+      if(signal.aborted || state.shown)return
+    }
     text.textContent = chars.slice(0, ++count).join('')
+    state.revealed = count
+    if (text.textContent.length > quote) begin()
+    if (reply>=0 && count>reply)v.showReply()
     if (count >= chars.length) finish()
     else state.timer = setTimeout(write, 38 / v.settings.speed)
   }
   state.finish = () => { clearTimeout(state.timer); finish() }
-  if (pause) {
+  if (pause && !count) {
     text.textContent = ''
     state.timer = setTimeout(write, pause)
   } else write()
@@ -359,9 +412,9 @@ function shot(v) {
     protect: protect || !!(v.frame && !v.frame.sprite && !v.frame.path.includes('/campus/')),
     tone: fx.tone ?? (virtual ? 'mono' : year >= 12 ? 'late' : year >= 7 ? 'middle' : year ? 'early' : ''),
     angle: fx.angle ?? (close ? 'close' : front ? 'front' : side ? 'side' : ''),
-    blur: fx.blur ?? broken,
+    blur: fx.blur ?? (!v.shot && broken),
     time: fx.time ?? ((id === 'C02' && i === 34) || (year && i === 0)),
-    freeze: fx.freeze ?? v.line.sfx === 'shutter',
+    freeze: fx.freeze ?? (v.shot?.sfx || v.line.sfx) === 'shutter',
     leave: fx.leave ?? ((id === 'E7' && i === 10) || (id === 'E1' && i === 26)),
   }
 }
@@ -415,6 +468,48 @@ function cast(state, v, animate) {
   }
 }
 
+// A reduced-motion cut still needs both drawings to tell the story.
+// History and restored games use the closing drawing.
+function clearAction(state) {
+  clearTimeout(state.actionTimer)
+  if(!state.actionImage)return
+  state.actionImage.remove()
+  state.actionImage=null
+  state.endAction()
+  state.endAction=state.actionDone=null
+  if(state.matte.isConnected)state.matte.src=state.photo.getAttribute('src')
+}
+function showAction(state,v,changed,reduced) {
+  const {cinema}=state
+  const locked=v.screen==='play'&&v.line.warning&&v.line.warning!==state.accepted
+  const revealing=cinema.classList.contains('withheld')&&!locked
+  cinema.classList.toggle('withheld',!!locked)
+  const skip=v.screen!=='play'||v.restored||state.hidden||state.mode==='fast'
+  if(changed||locked||skip)clearAction(state)
+  if(locked||skip||(!changed&&!revealing)||!v.shot?.introPath)return
+  const image=el('img','action-frame')
+  image.alt=''
+  image.draggable=false
+  image.fetchPriority='high'
+  image.src=v.shot.introPath
+  state.actionImage=image
+  state.actionDone=new Promise(resolve=>{state.endAction=resolve})
+  cinema.append(image)
+  state.actionTimer=setTimeout(()=>{if(state.actionImage===image)clearAction(state)},6500)
+  const closing=state.photo.decode().catch(()=>{})
+  image.decode().then(()=>{
+    if(state.actionImage!==image)return
+    clearTimeout(state.actionTimer)
+    state.actionTimer=setTimeout(async()=>{
+      await Promise.race([closing,new Promise(resolve=>setTimeout(resolve,3000))])
+      if(state.actionImage!==image)return
+      if(reduced)return clearAction(state)
+      image.classList.add('closing')
+      const fade=image.animate({opacity:[1,0]},{duration:140,fill:'forwards'})
+      fade.onfinish=()=>{if(state.actionImage===image)clearAction(state)}
+    },v.shot.hold)
+  },()=>{if(state.actionImage===image)clearAction(state)})
+}
 function project(state, v, changed) {
   const { cinema, photo } = state
   const cue = shot(v)
@@ -461,7 +556,9 @@ function project(state, v, changed) {
       }
     })
   }
+  showAction(state,v,changed,reduced)
   const frame = state.photo
+  frame.classList.toggle('mirrored',!!v.shot?.mirror)
   frame.dataset.asset = v.frame?.id || ''
   const focus = mode ? null : v.frame?.focus
   frame.classList.toggle('reframed', !!focus)
@@ -483,10 +580,11 @@ function project(state, v, changed) {
       state.actor=actor
     }
   }
-  const protect = mode ? mode === 'cg' || mode === 'insert' || (mode === 'memory' && !v.actors?.length)
+  const protect = mode ? !v.actors?.length && (mode!=='chat'||v.shot.bg.startsWith('event/'))
     : cue.protect && v.screen === 'play'
   if (protect) {
-    if (state.matte.getAttribute('src') !== cue.src) state.matte.src = cue.src
+    const src=state.actionImage?.getAttribute('src')||cue.src
+    if (state.matte.getAttribute('src') !== src) state.matte.src = src
     if (cinema.firstChild !== state.matte) cinema.prepend(state.matte)
   } else state.matte.remove()
   cinema.classList.toggle('protected', protect)
@@ -542,10 +640,12 @@ function init(root) {
 export function render(root, v, act) {
   const state = instances.get(root) || init(root)
   const { main, dialog, notice } = state
-  const lineKey = JSON.stringify([v.screen, v.scene.id, v.scene.lineIndex, v.history.length, v.line.text, v.replay])
+  const lineKey = JSON.stringify([v.screen, v.scene.id, v.scene.lineIndex, v.frame?.id, v.history.length, v.line.text, v.replay])
   const changed = lineKey !== state.lineKey
+  const newCue = v.begin && v.begin!==state.view?.begin
+  if(newCue)state.ready=false
   // A late illustration must not restart typing, steal focus or reset the auto timer.
-  const artArrived = !changed && v.art && v.art !== state.view?.art
+  const artArrived = !changed && !newCue && v.art && v.art !== state.view?.art
   state.view = v
   if (artArrived) {
     project(state, v, false)
@@ -558,6 +658,7 @@ export function render(root, v, act) {
   const { signal } = state.events
   if (changed) {
     state.ready = false
+    state.revealed = 0
     state.shown = false
     state.hidden = false
   }
@@ -600,6 +701,7 @@ export function render(root, v, act) {
 
   function dispatch(action, value) {
     if (v.prepare && !['staff','close','dismiss'].includes(action)) return v.prepare(action,value)
+    if(action==='hide' && main.querySelector('.dialogue.warning'))return
     if (action === 'hide' || action === 'restore') {
       state.hidden = action === 'hide'
       state.shown = true
@@ -618,16 +720,25 @@ export function render(root, v, act) {
     } else if (Object.hasOwn(headings, action)) {
       state.menu = action
       redraw()
+    } else if (action === 'voice') {
+      state.mode=''
+      state.shown=true
+      act('voice')
     } else if (action === 'auto' || action === 'fast') {
+      const wasFast=state.mode==='fast'
       state.mode = state.mode === action ? '' : action
       if (state.mode === 'fast') v.stopVoice?.()
       state.shown = true
-      redraw()
+      if(wasFast && v.shot?.voice)act('voice')
+      else redraw()
     } else if (action === 'next' && v.line.warning && !state.accepted) {
       state.accepted = v.line.warning
       redraw()
     } else if (action === 'next' && state.finish) {
+      clearAction(state)
       state.finish()
+    } else if (action === 'next' && state.actionImage) {
+      clearAction(state)
     } else if (action === 'back' || (action === 'save' && v.slots[value])) {
       state.pending = { action, value: Number(value) }
       redraw()

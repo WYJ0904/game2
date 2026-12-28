@@ -1,0 +1,568 @@
+{
+ "yard": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Summer graduation day, sun dazzling through leaves, grassy athletic field, wooden chairs, red track, white school in distance. Students in white and navy Chinese track uniform. Our male lead Lin has short spiky black hair, slim rectangular black glasses. His cheerful boy friend Xu has short fluffy brown-black hair, wide friendly gray eyes, NO glasses (top right in first reference). TOP panel: medium wide cinematic view at an angle of the class squeezing into three rows for a photo, laughing middle aged teachers seated on chairs front, uniformed teens behind, some still shuffling, off to right standing woman teacher from first reference with dark low bun, wire glasses and olive cardigan calling to the class and pointing left, students turning their faces toward her. BOTTOM panel close two-shot: moments later Lin left and Xu right lean toward each other studying a single black smartphone held horizontally at chest level in Lin's hands with its back facing us. Xu playfully grins pointing at his own face with a bent thumb, Lin looks down amused. No girl lead in either shot.",
+  "segments": [
+   {
+    "file": "y3yard0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3yard1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "shoot": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Two film stills. Graduation day sunny summer, leafy shadows, green athletic field, white school building red track distant, empty wooden chairs. Students in matching white and navy Chinese track uniform, navy track pants. Top: medium two shot. Qiao, athletic girl from FIRST reference, SHORT sporty tousled black pixie haircut ears exposed, brown eyes, absolutely NO ponytail. She leans forward bending to tie white laces on a white sneaker resting on low rung of wooden chair at right. Her head lowered, concentrating. Left a cheerful teen boy Xu, short fluffy brown-black hair, friendly gray eyes, NO glasses (top right third reference), stands offering an empty palm toward us, smiling, asking to take a picture with our phone. Bottom: Same cheerful Xu boy, now ALONE in a waist up cinematic shot facing viewer lifting black smartphone horizontally to eye level to take the photo of us. Hands grip naturally near edges, phone back toward viewer with camera lenses unobstructed. His mouth open calling out. No words.",
+  "segments": [
+   {
+    "file": "y3shoot1.png",
+    "clip": {
+     "left": 0,
+     "top": 715,
+     "width": 1182,
+     "height": 615
+    }
+   }
+  ]
+ },
+ "board": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Chinese school open-air corridor on a rainy October morning, shiny wet floor, bright drizzly blue garden beyond rail, classroom doorway. White navy tracksuits and navy pants as ref, both panels same two teenagers and their teacher. Lin, short spiky black hair rectangular dark glasses boy. Qiao, athletic girl from second reference with BLACK SPORTY PIXIE CUT, no ponytail, amber eyes. Teacher Lu, woman in olive cardigan wire glasses low black bun white blouse. TOP: dynamic oblique medium full shot, Lin on left and Qiao right carrying a blank portable small dark green blackboard wood frame (80x55cm) BETWEEN them over threshold; each holds own end with two hands. Qiao startled, looks down at feet and lowers her end. Lin has vivid yellow laces on white sneakers. Teacher watching amused in doorway behind. BOTTOM: Medium shot. Same small board now propped up and held steady by Lin left. Teacher Lu right in profile finishing writing in white chalk exactly THREE simplified Chinese characters \"免作业\" horizontally centered on board, large clear strokes, no other text. Teacher has a tiny white chalk stub in her raised right hand just to right of the writing, amused. Lin and Qiao looking at board in disbelief, Qiao by doorframe. Ensure exact 免作业. No subtitles.",
+  "segments": [
+   {
+    "file": "y3board0.png",
+    "clip": {
+     "left": 80,
+     "top": 0,
+     "width": 1038,
+     "height": 484
+    }
+   },
+   {
+    "file": "y3board1.png",
+    "clip": {
+     "left": 0,
+     "top": 666,
+     "width": 1182,
+     "height": 664
+    }
+   }
+  ]
+ },
+ "labor": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Two independent September shots. TOP: In sunny Chinese physics classroom, Lin the boy in bottom left of cast sheet wearing black rectangular glasses and white navy tracksuit leans sideways to press one ear flat ONTO clean wooden surface of lab table, listening with astonished eyes open behind glasses. A second student hand with white navy cuff reaches from right edge, lightly scratching the same tabletop with a fingernail. Mint shirt young male teacher with glasses as in top right stands slightly blurred behind, leaning forward watching attentively. BOTTOM: Later, in sunlit school corridor beside closed staff-room door waiting for a technician. Shot from behind tall young adult male teacher in pale mint buttondown shirt, a subtle dark sweat stain down back of mint shirt. Lin in same school uniform with rectangular glasses standing further back on right looking at that teacher's BACK, chagrined and hunched, one hand gripping strap of backpack. No wiring, no technical equipment.",
+  "segments": [
+   {
+    "file": "y3labor0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3labor1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "gather": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Bright summer midday class graduation meal in a private Chinese restaurant room. Wood lattice screens right, leafy sunlit windows by river at left, round table with ivory tablecloth, glass lazy Susan with small plates of green edamame, normal scale white china, tall glasses dark red plum juice. Green upholstered chairs. White navy tracksuit uniforms. Lin boy rectangular black glasses spiky dark hair, Su girl straight blunt black shoulder length bob and TWO yellow hairpins, Fang girl fluffy short brown bob RED hairclip, Zhou boy sturdy tan buzz cut. Distinct actors only as directed. TOP: Zhou left seated beside Lin who is sliding his chair over and looking questioningly at Zhou. Zhou smiling points to empty chair on Lin's right. BOTTOM: At the table, Fang on right squeezing through carrying two dark red plum juices in clear drinking glasses, one in each hand, placing one next to seated Su, who looks up at her with quiet thanks. Lin edge of left foreground in profile. No Zhou in bottom.",
+  "segments": [
+   {
+    "file": "y3gather0.png",
+    "clip": {
+     "left": 12,
+     "top": 0,
+     "width": 907,
+     "height": 426
+    }
+   },
+   {
+    "file": "y3gather1.png",
+    "clip": {
+     "left": 0,
+     "top": 665,
+     "width": 1182,
+     "height": 665
+    }
+   }
+  ]
+ },
+ "listen": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Bright summer midday class graduation meal in a private Chinese restaurant room. Wood lattice screens right, leafy sunlit windows by river at left, round table with ivory tablecloth, glass lazy Susan with small plates of green edamame, normal scale white china, tall glasses dark red plum juice. Green upholstered chairs. White navy tracksuit uniforms. Lin boy rectangular black glasses spiky dark hair, Su girl straight blunt black shoulder length bob and TWO yellow hairpins, Fang girl fluffy short brown bob RED hairclip, Zhou boy sturdy tan buzz cut. Distinct actors only as directed. NO Zhou in either panel. Top: Lin seated on left turning to listen to Su in middle, who has just pulled up green chair and is leaning toward Lin speaking quietly, Fang sits to right of Su and stops a dish of edamame pods from turning away with fingertips on edge of lazy Susan, gaze down at dish. Bottom: intimate confidential shoulder close-up over Lin's shoulder, his glasses and cheek just visible at left, Su's face centered gazing up at Lin with a serious and slightly guarded expression, mouth barely open asking him to respect her privacy. A soft dark blur of other students passing in the background, focus sharply on her expression, gentle dignity. No tears. No devices or imagery.",
+  "segments": [
+   {
+    "file": "y3listen0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3listen1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "reply": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Bright summer midday class graduation meal in a private Chinese restaurant room. Wood lattice screens right, leafy sunlit windows by river at left, round table with ivory tablecloth, glass lazy Susan with small plates of green edamame, normal scale white china, tall glasses dark red plum juice. Green upholstered chairs. White navy tracksuit uniforms. Lin boy rectangular black glasses spiky dark hair, Su girl straight blunt black shoulder length bob and TWO yellow hairpins, Fang girl fluffy short brown bob RED hairclip, Zhou boy sturdy tan buzz cut. Distinct actors only as directed. NO Zhou, NO Fang. TOP: Over shoulder close-up from behind Su on right, Lin on left in 3/4 profile answering Su quietly with empathy, brows furrowed. He has put his black phone flat face down on table and rests his hand gently on its back. BOTTOM: Su framed from the front, gently pushing a white saucer containing precisely SIX small individual peeled edamame green beans neatly in a row towards the viewer with one hand, mouth just opening to speak, calm and trusting look. The beans clearly visible on white saucer near center. A glass of dark red plum juice beside her. No tears.",
+  "segments": [
+   {
+    "file": "y3reply0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3reply1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "quiet": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Bright summer midday class graduation meal in a private Chinese restaurant room. Wood lattice screens right, leafy sunlit windows by river at left, round table with ivory tablecloth, glass lazy Susan with small plates of green edamame, normal scale white china, tall glasses dark red plum juice. Green upholstered chairs. White navy tracksuit uniforms. Lin boy rectangular black glasses spiky dark hair, Su girl straight blunt black shoulder length bob and TWO yellow hairpins, Fang girl fluffy short brown bob RED hairclip, Zhou boy sturdy tan buzz cut. Distinct actors only as directed. NO Zhou. TOP close-up of Lin in profile alone, silent and uncomfortable, holding an empty CLEAR glass soda bottle resting against closed lips, eyes down and unfocused, soft background blur. Bottom: Fang soft reassuring smile leaning toward Su to invite her to go sing together. Both girls rising from table facing aisle, Fang half step ahead, Su calm and reserved carrying one glass dark red plum juice, shoulder of seated Lin blurred edge left.",
+  "segments": [
+   {
+    "file": "y3quiet0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3quiet1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "plates": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Bright summer midday class graduation meal in a private Chinese restaurant room. Wood lattice screens right, leafy sunlit windows by river at left, round table with ivory tablecloth, glass lazy Susan with small plates of green edamame, normal scale white china, tall glasses dark red plum juice. Green upholstered chairs. White navy tracksuit uniforms. Lin boy rectangular black glasses spiky dark hair, Su girl straight blunt black shoulder length bob and TWO yellow hairpins, Fang girl fluffy short brown bob RED hairclip, Zhou boy sturdy tan buzz cut. Distinct actors only as directed. NO Zhou NO Fang. TOP: Lin standing greeting another classmate, smiling and gesturing toward a small cream cake on side table to ask for help. Stack of disposable white paper plates in other arm. Su in background looks across table, grateful. BOTTOM: Lin seated alone with empty green chair beside him, close medium waist up shot. He is quietly concentrating on tearing the very thin transparent shrinkwrap on his personal set of white porcelain teacup nested in bowl stacked on white saucer, wrapped as one. Wooden chopsticks still in a paper sleeve to the side.",
+  "segments": [
+   {
+    "file": "y3plates0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3plates1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "warn": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Late September sunny Chinese classroom, wood desks, dappled shadows, chalkboard, indistinct chalk marks. Lin male student with slim rectangular black glasses and spiky short black hair, white navy Chinese track jacket. TOP: Math teacher stern receding hairline, round glasses white shirt and blue knitted vest exactly at top left of first reference, stands beside seated Lin's desk, speaking firmly to him in a serious warning, resting one palm on desk, Lin looks down contrite in profile. BOTTOM: same classroom after teacher left. Lin alone absorbed in writing tiny doodles in margin of open thick textbook on wooden desk, other hand turning page with faint vintage map printed, his overstuffed dark navy backpack open beside books. Different camera angle, quiet and playful expression. No legible text.",
+  "segments": [
+   {
+    "file": "y3warn0.png",
+    "clip": {
+     "left": 160,
+     "top": 0,
+     "width": 994,
+     "height": 510
+    }
+   },
+   {
+    "file": "y3warn1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "sign": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Late September sunny Chinese classroom, warm wood desks, white and navy zipped track jackets. Lin boy slim black rectangular glasses spiky tousled short black hair and Qiao girl short sporty black pixie cut, amber eyes (see first reference lower left). Top: Qiao sitting at right copying a note onto loose white paper with a ballpoint pen, open history book with little map print in front, glancing sideways mildly annoyed at Lin on left packing textbooks into an overstuffed navy schoolbag. Bottom: another morning, Qiao smiling teasingly offering a pen in her right hand toward Lin, pointing at white paper on his desk with her left forefinger, Lin standing on left with a very full large navy backpack on shoulders, bemused. New angle. No legible writing.",
+  "segments": [
+   {
+    "file": "y3sign0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3sign1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "early": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Two separate homes on a bright winter day. No screens visible, only backs of small black smartphones seen (one per frame), natural grips. Lin, boy spiky short black hair and rectangular black glasses, simple dark navy crewneck sweatshirt by sunny window in own bedroom, desk and books. Qiao, sporty girl with short black pixie cut exactly like top of first reference, NO ponytail, amber eyes, cream cable knit sweater without jacket in her own family dining room, warm soft lamplight, Chinese home cooking on table. Both framed at chest height, eyes and phones in UPPER TWO THIRDS of each panel as lower third will have dialogue overlay. Top panel: Lin alone left of center with intense expression squinting with concentration as he types on his phone with his thumbs, nervous but hopeful. Bottom panel: Qiao alone right of center, eyebrows raised in delighted surprise as she reads invitation on her phone in one hand, supporting white porcelain bowl of lotus root soup with other hand.",
+  "segments": [
+   {
+    "file": "y3early0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 662
+    }
+   },
+   {
+    "file": "y3early1.png",
+    "clip": {
+     "left": 0,
+     "top": 666,
+     "width": 1182,
+     "height": 664
+    }
+   }
+  ]
+ },
+ "slow": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Two separate homes on a bright winter day. No screens visible, only backs of small black smartphones seen (one per frame), natural grips. Lin, boy spiky short black hair and rectangular black glasses, simple dark navy crewneck sweatshirt by sunny window in own bedroom, desk and books. Qiao, sporty girl with short black pixie cut exactly like top of first reference, NO ponytail, amber eyes, cream cable knit sweater without jacket in her own family dining room, warm soft lamplight, Chinese home cooking on table. Both framed at chest height, eyes and phones in UPPER TWO THIRDS of each panel as lower third will have dialogue overlay. Top: Lin sitting very still on a chair against wall in profile looking down at phone held in both hands, white charging cable from its bottom to wall socket; tense, pensive, having to make a difficult decision. Bottom: close-up of Qiao quietly considering her reply, gentle thoughtful downcast eyes looking at her phone, thumbs resting on phone, no smile, faint concern. Glowing winter light.",
+  "segments": [
+   {
+    "file": "y3slow0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3slow1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "joke": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Two separate homes on a bright winter day. No screens visible, only backs of small black smartphones seen (one per frame), natural grips. Lin, boy spiky short black hair and rectangular black glasses, simple dark navy crewneck sweatshirt by sunny window in own bedroom, desk and books. Qiao, sporty girl with short black pixie cut exactly like top of first reference, NO ponytail, amber eyes, cream cable knit sweater without jacket in her own family dining room, warm soft lamplight, Chinese home cooking on table. Both framed at chest height, eyes and phones in UPPER TWO THIRDS of each panel as lower third will have dialogue overlay. Top: Qiao laughing with eyes curved, bent forward typing one-handed reply to a joke at the table. Bottom: Lin pulling a wooden chair over near white wall, grinning at screen, phone in his other hand with white charging cable plugged into phone dangling naturally. At his desk a small pale green table fan, books.",
+  "segments": [
+   {
+    "file": "y3joke0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3joke1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "pose": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Sunny summer graduation day, lush tree shadows, green athletic field, red track, white school, wooden chairs, white and navy tracksuits. Lin boy with spiky short black hair and slim black rectangular glasses and Qiao athletic girl with short sporty black pixie cut amber eyes absolutely NO PONYTAIL. TOP: Lin left, nervous and hopeful asking Qiao a question, a black phone in his own hand. Qiao right has paused leaning forward tying a shoe, looking up at him curiously, hands below frame. Bottom: the two standing side by side facing us preparing for a photo, Lin left with NO PHONE raising index finger of right hand to push glasses up on nose bridge, Qiao right glancing up at his glasses and smiling speaking to him. Her head reaches his eye level. Gentle wind. No other foreground characters.",
+  "segments": [
+   {
+    "file": "y3pose0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3pose1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "steak": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Match TOP reference restaurant shots very closely: bright winter riverside steakhouse windows bare trees, dark green booth, wooden table, carnations in water glass, low winter sunlight. Lin, spiky short black hair slim rectangular black glasses and dark navy crewneck sweatshirt. Qiao, athletic girl with short black pixie cut, amber eyes, cream cable knit and blue winter coat, NO ponytail. TOP: Qiao facing us suppresses a playful smile as she looks down and gently tests edge of small silver dining knife on a piece of bright green broccoli on her plate beside a steak and roast potatoes. Right hand holds table knife, left hand resting on table. BOTTOM: Reverse closeup of Lin sitting opposite Qiao by the window, empty plate in front of him with cutlery flat beside it. Seen over her out of focus blue shoulder. His eyes serious and searching meeting hers, slight blush, mouth just open trying to speak honestly about something important and difficult.",
+  "segments": [
+   {
+    "file": "y3steak0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3steak1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "tie": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Two NEW action frames same time, location, characters and uniforms, shoes. TOP: The sporty short black pixie haired girl is crouching on the wet corridor floor tying a bright yellow shoelace double knot on the white sneaker of her classmate who stands in front of her (only his navy tracksuit legs and white shoes visible on left), medium side shot focused on the kind gesture, no teacher in shot. The blank portable board leans against wall behind. Bottom: Cut to a medium waist up of the same boy supporting portable blackboard with his hand resting on top edge and girl bracing a palm on doorframe, BOTH bent over laughing hard eyes shut, rainy background and trees as reference. Teacher in background turned to other class to call out. Crop out writing on board. Do not repeat original shots.",
+  "segments": [
+   {
+    "file": "y3tie0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 662
+    }
+   },
+   {
+    "file": "y3tie1.png",
+    "clip": {
+     "left": 71,
+     "top": 666,
+     "width": 1096,
+     "height": 503
+    }
+   }
+  ]
+ },
+ "after": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Match TOP reference restaurant shots very closely: bright winter riverside steakhouse windows bare trees, dark green booth, wooden table, carnations in water glass, low winter sunlight. Lin, spiky short black hair slim rectangular black glasses and dark navy crewneck sweatshirt. Qiao, athletic girl with short black pixie cut, amber eyes, cream cable knit and blue winter coat, NO ponytail. TOP: close-up of relieved Lin from above carefully wiping handle of ordinary blunt silver butter knife lying flat on a wooden table beside empty white plate with crumpled white paper tissue, glancing down with a small wry smile. His hand is seen in foreground holding paper tissue. Bottom: exterior, wide shot in bright winter sunshine in front of glass restaurant with no signage. Lin wearing dark navy winter jacket walking off to LEFT. Qiao blue winter jacket cream scarf beige backpack walking AWAY in opposite direction RIGHT. They are back to back at distance of a few steps, neither looking back. Quiet and bittersweet, no melodrama.",
+  "segments": [
+   {
+    "file": "y3after0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3after1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "move": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Summer graduation, warm sun through leaves on sports field, wooden chairs, red track, white school building. Lin boy short spiky dark hair black rectangular glasses, and Qiao athletic girl short SPORTY PIXIE CUT BLACK HAIR absolutely no ponytail, amber eyes. White navy tracksuits like refs. TOP: Waist up, teacher Lu with olive cardigan white blouse wire glasses low bun smiling and waving Lin over. A tiny visible white chalk stub held between fingers of her lowered other hand. Lin looking at her from left foreground, NO other students in focus. BOTTOM: Lin carrying a wooden classroom chair back with both hands while walking and smiling wryly, Qiao beside him laughing as they chat about staying in touch, no phones. Grounded movement natural hands.",
+  "segments": [
+   {
+    "file": "y3move0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3move1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "missing": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Bright summer midday class graduation meal in a private Chinese restaurant room. Wood lattice screens right, leafy sunlit windows by river at left, round table with ivory tablecloth, glass lazy Susan with small plates of green edamame, normal scale white china, tall glasses dark red plum juice. Green upholstered chairs. White navy tracksuit uniforms. Lin boy rectangular black glasses spiky dark hair, Su girl straight blunt black shoulder length bob and TWO yellow hairpins, Fang girl fluffy short brown bob RED hairclip, Zhou boy sturdy tan buzz cut. Distinct actors only as directed. No Zhou. TOP: Lin on left rear three quarter view leans over and turns around searching the table for someone, his hand extended halfway toward empty chair beside him, on seat the missing unopened porcelain white dinner set in shrinkwrap, pointing toward empty place. BOTTOM: Su seated facing Lin (who is partially visible as a blurred sliver of glasses edge of shot), responding to him with guarded sad expression, Fang static and pensive listening just beside her. Both girls seated, glasses of plum juice. No phones.",
+  "segments": [
+   {
+    "file": "y3missing0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3missing1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "greet": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. TWO distinct new panels in SAME graduation field, white navy track jackets. Only two teenage students. Qiao the short black pixie athletic girl with amber eyes with one foot resting on lower rung of wooden chair. Lin male with short spiky black hair and rectangular black glasses. Top: medium close-up of Qiao turning as if called, smiling gently and raising one open hand in greeting to Lin (glasses barely visible near left edge foreground). Bottom: alternate frame. Side on close two shot. They face each other with slight hesitant smiles and politely nod to each other, her hands now lowered out of frame. Gentle awkwardness, friends distant lately. Nobody else, no phones.",
+  "segments": [
+   {
+    "file": "y3greet0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3greet1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "school": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Warm October daylight in classroom, white navy school tracksuits. Top: two boys at recently vacated wooden desk. Zhou sturdy buzz cut tanned boy is laughing as he finds a small pocket packet of tissues in desk compartment, Xu (boy with short fluffy dark hair, gray eyes, NO glasses in top right of second reference) texting with one hand and holding three slim black gel pens in the other hand. No Lin or glasses. Bottom: Qiao (short sporty black pixie cut, amber eyes as first reference) alone outside classroom by corridor railing, holding black phone and laughing to herself as she types a reply with her thumbs. Rain streaks on railing. Focus on eyes and expression. No visible screens, no words.",
+  "segments": [
+   {
+    "file": "y3school0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3school1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "give": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Summer green athletic field graduation day, wooden chairs under shade, blue sky, white school and track. White navy track jackets navy pants. Top: medium two shot, Lin with short spiky black hair slim rectangular glasses handing a small black smartphone to his friend Xu short fluffy brown-black hair boy NO glasses friendly gray eyes (first reference of boy on top right third sheet). Each holds opposite end of the same phone, fingers naturally separated. Bottom: Qiao short athletic black pixie haircut girl amber eyes like first reference after tying shoes brushing dust from her knee with one hand, looking up with a playful grin, Lin shoulder left blurred edge only. No device in this shot.",
+  "segments": [
+   {
+    "file": "y3give0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3give1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ },
+ "rung": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Make two NEW shots, same field. TOP: GIRL ALONE at right of frame, NO boy. Side view. Qiao stands bending forward, tying her white sneaker resting on low horizontal crossbar BETWEEN LEGS OF A WOODEN CHAIR (foot visibly BELOW the seat). Left foot on ground, right foot on that support rung, hands working to undo knot on white laces. Short athletic black pixie, exact white and navy tracksuit. Nobody waving. Bottom: the short fluffy haired boy Xu alone at left, friendly smile, one hand extended asking for phone with palm upwards like in top reference. NO device yet, empty hand. Behind at right Qiao is still looking down, bending over, medium framing with her feet out of view.",
+  "segments": [
+   {
+    "file": "y3rung0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3rung1.png",
+    "clip": {
+     "left": 45,
+     "top": 667,
+     "width": 1105,
+     "height": 531
+    }
+   }
+  ]
+ },
+ "river": {
+  "prompt": "Create a production art sheet for an original visual novel. Square-ish canvas 8:9 containing EXACTLY TWO separate widescreen 16:9 full bleed event paintings stacked vertically, touching at exact horizontal midpoint, no borders, no lettering, no graphic elements. Match the attached original anime cast references, ignore sheet layout. Premium Japanese theatrical anime, very clean fine ink, painted detail, luminous natural light and atmospheric depth. Grounded, age-appropriate Chinese middle school nostalgia. Correct limbs and fingers. Each panel independent, faces and key actions in middle 70%. Two separate moments. Both feature only Lin, spiky short black hair and rectangular black glasses from bottom right. TOP WINTER daytime at riverside urban promenade blue rail, bare trees, Lin alone in a dark navy hooded winter jacket holding a black phone at eye height looking at windblown wildly disheveled hair using screen as mirror, quiet wry half-smile. BOTTOM SUMMER after graduation, Lin in a dark navy short sleeve casual T-shirt sitting outdoors at a noodle stall on a pedestrian street with red brick facades, leaning toward a new friend (out of focus back of male head and shoulder, right edge). Lin has just put down a single EMPTY clear glass soda bottle on tabletop, hand still resting around it and looking up intently at his friend, listening with empathy, mouth closed. Dappled afternoon shade, everyday atmosphere. No school uniforms in either panel.",
+  "segments": [
+   {
+    "file": "y3river0.png",
+    "clip": {
+     "left": 0,
+     "top": 0,
+     "width": 1182,
+     "height": 663
+    }
+   },
+   {
+    "file": "y3river1.png",
+    "clip": {
+     "left": 0,
+     "top": 667,
+     "width": 1182,
+     "height": 663
+    }
+   }
+  ]
+ }
+}

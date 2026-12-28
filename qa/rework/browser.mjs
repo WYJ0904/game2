@@ -280,8 +280,24 @@ async function play(ending,index) {
     } else if (cue.choice) {
       if (cue.choice==='D06') await action('choose','you').waitFor();
       if (ending==='E1' && cue.choice==='D06') await changeMind();
+      if(cue.choice==='D04'){
+        assert.equal(await action('choose','strike').textContent(),'自己喊他还纸');
+        assert.equal(await action('choose','ask').textContent(),'请同学喊班主任');
+        if(index<2)await screenshot(ending+'-D04');
+      }
       chosen[cue.choice] = answers[cue.choice];
       await click('choose',chosen[cue.choice]);
+      if(cue.choice==='D04' && index<2) {
+        const label=chosen.D04==='strike'?'自己喊他还纸':'请同学喊班主任';
+        assert.equal((await slot()).choices.D04,chosen.D04);
+        await click('history');
+        const entry=page.locator('[data-action=back]:visible').last();
+        await entry.waitFor();
+        assert.ok((await entry.textContent()).endsWith('› '+label));
+        await screenshot(ending+'-D04-history');
+        await click('close');
+        report.checks.push('D04 '+chosen.D04+' button and history '+label);
+      }
     } else if (ending==='E1' && i===0) {
       await page.evaluate(()=>document.activeElement?.blur());
       await page.keyboard.press('Space');
@@ -300,7 +316,13 @@ async function play(ending,index) {
   assert.equal(await page.locator('.credits .chapter').innerText(),
     ending==='E7'?'退出模拟':ending==='E1'?'回忆原线':'另一种可能');
   await screenshot(ending+'-credits');
-  report.completed[ending] = {title,viewport,read,skips,chosen};
+  const profile = await page.evaluate(()=>JSON.parse(localStorage.getItem('after-the-bell:v1:profile')));
+  assert.deepEqual(profile.album[ending],chosen,ending+' 通关记录与实际选择不符');
+  if(index<=1){
+    assert.deepEqual(Object.keys(profile.album).sort(),index===0?['E1']:['E1','E2']);
+    await writeFile(join(out,ending+'-profile.json'),JSON.stringify(profile,null,2)+'\n');
+  }
+  report.completed[ending] = {title,viewport,read,skips,chosen,album:Object.keys(profile.album)};
   await saveReport();
   console.log(ending,title,read,'lines',skips,'skips');
   await click('title');

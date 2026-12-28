@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {copyFileSync,existsSync,lstatSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,renameSync,unlinkSync,writeFileSync} from 'node:fs'
 import {basename,extname,join,resolve} from 'node:path'
-import {dialogue,readBoards,readJSON,sha} from './dialogue.js'
+import {dialogue,readBoards,readJSON,sha,r5Takes} from './dialogue.js'
 import {readScenes} from '../qa/routes.mjs'
 
 const [directory,...flags]=process.argv.slice(2)
@@ -17,10 +17,12 @@ const rows=dialogue(await readScenes('.'),readBoards())
 const receipt=resolve('performance/recording/imports.json')
 const previous=existsSync(receipt)?readJSON(receipt):{}
 const manifest=join(root,'任务清单.json')
+const locked=existsSync('performance/recording/r5.json')?r5Takes(rows):null
 let expected
 if(existsSync(manifest)){
   assert(lstatSync(manifest).isFile(),'清单应为普通文件')
-  const {records}=readJSON(manifest)
+  const {records,edition}=readJSON(manifest)
+  if(locked)assert.equal(edition,'44708e055632040f','R5 清单版本不符')
   expected=new Map(records.map(r=>[r.id,r]))
   assert(expected.size===records.length,'清单编号重复')
 }
@@ -51,6 +53,13 @@ function collect(dir){
 }
 collect(root)
 assert(batch.size,'没有找到按台词编号命名的 WAV / MP3')
+if(locked){
+  assert(expected?.size===rows.size && batch.size===rows.size,'R5 仅允许全量母版及正式清单')
+  for(const [id,item] of batch){
+    assert(item.ext==='wav'&&item.source===locked[id].source,id+' 不是 R5 正式母版')
+    if(item.same)assert.equal(item.current,locked[id].sha256,id+' 现有 R5 编码不符')
+  }
+}
 mkdirSync('out',{recursive:true})
 const work=mkdtempSync(resolve('out/voice-import-'))
 const run=(bin,args)=>execFileSync(bin,args,{timeout:30000,maxBuffer:10*1024*1024,windowsHide:true,stdio:['ignore','pipe','pipe']})
@@ -92,6 +101,7 @@ for(const item of batch.values()){
     const encoded=measure(decode(dest,'mp3'),id)
     assert(Math.abs(original.seconds-encoded.seconds)<.05&&encoded.peak<0,'编码后时长漂移或过载')
     const digest=sha(readFileSync(dest))
+    if(locked)assert.equal(digest,locked[id].sha256,id+' 编码与 R5 预检不符')
     const action=current?'替换':'新增'
     report.push({id,who:row.who,action,original,encoded,source,sha256:digest,signature:row.signature,state:'待内容听审'})
     changes.push({...item,dest,digest})

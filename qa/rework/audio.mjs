@@ -5,7 +5,8 @@ import assert from 'node:assert/strict'
 import {createStory} from '../../dist/engine/story.js'
 import {routes,readScenes} from '../routes.mjs'
 import spec from '../../dist/contract.json' with {type:'json'}
-const dir=process.argv[2], url='http://127.0.0.1:4174/'
+const dir=process.argv[2], url=process.env.QA_URL||'http://127.0.0.1:4174/'
+assert.match(url,/^http:\/\/127\.0\.0\.1:\d+\/$/)
 mkdirSync(dir,{recursive:true})
 const settings={volume:.7,musicVolume:.65,ambientVolume:.43,voiceVolume:.98,sfxVolume:.65,muted:false,hints:false,speed:0}
 const story=createStory(Object.values(await readScenes('dist')),spec)
@@ -25,7 +26,7 @@ try {
  p.on('response',r=>{if(r.status()>=400)report.errors.push(r.status()+' '+r.url())})
  await p.addInitScript(()=>{
    const links=new WeakMap(),live=new Set(),paths=new WeakMap()
-   window.stats={peak:0,voices:[],stopped:0,live:()=>[...live].filter(x=>paths.get(x.buffer)?.includes('/voice/')).length}
+   window.stats={peak:0,voices:[],stopped:0,now:()=>[...live].flatMap(n=>paths.get(n.buffer)?.includes('/voice/')?[paths.get(n.buffer).split('/').at(-1)]:[]),live:()=>[...live].filter(x=>paths.get(x.buffer)?.includes('/voice/')).length}
    const original=Response.prototype.arrayBuffer
    Response.prototype.arrayBuffer=async function(){const bytes=await original.call(this);paths.set(bytes,this.url);return bytes}
    const decode=AudioContext.prototype.decodeAudioData
@@ -57,10 +58,15 @@ try {
  await p.goto(url)
  const click=(a,n)=>p.locator('[data-action='+a+']'+(n==null?'':'[data-value="'+n+'"]')).first().click()
  const snapshot=async tag=>{
-   const item=await p.evaluate(()=>({voice:document.documentElement.dataset.voice,active:stats.live(),gain:stats.chain()}))
+   const item=await p.evaluate(()=>({voice:document.documentElement.dataset.voice,active:stats.live(),files:stats.now(),stopped:stats.stopped,gain:stats.chain()}))
    report.levels.push({tag,...item});return item
  }
- const voice=async()=>p.waitForFunction(()=>document.documentElement.dataset.voice==='speaking'&&stats.live()===1,null,{timeout:7000})
+ const voice=async (key='C01-008')=>{
+   await p.waitForFunction(key=>document.documentElement.dataset.voice==='speaking'&&stats.now().includes(key+'.mp3'),key,{timeout:7000})
+   const heard=await snapshot(key)
+   assert.deepEqual(heard.files,[key+'.mp3'])
+   return heard
+ }
  await click('slots');await click('load',1)
  await p.locator('.play').waitFor()
  await p.waitForFunction(()=>stats.chain().length>=3)
@@ -75,17 +81,22 @@ try {
  const c=await snapshot('after')
  assert.ok(c.gain.at(-2)>.96)
  report.checks.push('BGM gain duck and restore during actual voice')
- await click('next');await click('next');await voice()
+ await click('next');await voice('C01-009')
+ await click('next');await voice('C01-010')
  await click('slots');await click('load',1)
  assert.equal((await snapshot('load')).active,0)
- await click('next');await voice()
+ await click('next');const beforeNext=await voice()
  await click('next')
- assert.equal((await snapshot('next')).active,0)
- await click('next');await voice()
+ const lin=await voice('C01-009')
+ assert.equal(lin.stopped,beforeNext.stopped+1)
+ await click('next');const xu=await voice('C01-010')
+ assert.equal(xu.stopped,lin.stopped+1)
  await click('history')
  await p.locator('[data-action=back]').last().click()
  await click('confirm')
- assert.equal((await snapshot('rewind')).active,0)
+ const back=await voice('C01-009')
+ assert.equal(back.stopped,xu.stopped+1)
+ report.checks.push('R5 Xu to Lin to Xu; rewind restarts Lin alone after stopping Xu')
  await click('slots');await click('load',1)
  await click('next');await voice()
  await click('fast')
@@ -110,6 +121,7 @@ try {
    await ctx.close()
    return results
  },all)
+ assert.equal(report.audio.filter(x=>x.file.startsWith('media/voice/')).length,405)
  assert.ok(report.audio.every(f=>f.status===200&&f.energy&&f.duration>0))
  assert.deepEqual(report.errors,[])
  report.pass=true

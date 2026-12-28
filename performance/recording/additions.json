@@ -1,0 +1,342 @@
+{
+  "edition": "180e590fc87c8b95",
+  "baseline": "44708e055632040f",
+  "records": [
+    {
+      "id": "C09-031A",
+      "anchor": "C09-032",
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "text": "怕个屌！",
+      "signature": "64f7a8f4ded090fe78c13d3ee7458187267a132a53285d446a9376c7287dfa9d"
+    },
+    {
+      "id": "C01-000",
+      "anchor": "C01-000",
+      "who": "走廊同学",
+      "actor": "Iapetus",
+      "text": "里头还有位子，往里头走！",
+      "signature": "bfc7c5556e41d9d7a058b6ff3c1ebf0a654d1bac04da510d056f0866743ffe1d"
+    },
+    {
+      "id": "C02-002",
+      "anchor": "C02-002",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "咱俩要是把家里那箱水拖来卖，军训完能有好久不用找家里要钱。",
+      "signature": "179fcc137e25b8a150317e23a93cf95c0f8f7fe109a86105837af49c56af86f3"
+    },
+    {
+      "id": "C02-005",
+      "anchor": "C02-005",
+      "who": "宿舍同学",
+      "actor": "Iapetus",
+      "text": "哎哟哎哟",
+      "signature": "76eb0939301548cf909e3f34deb89e11b60c682012d162a776a9a3325b42cd11"
+    },
+    {
+      "id": "C02-009A",
+      "anchor": "C02-009",
+      "who": "军训同学",
+      "actor": "Iapetus",
+      "text": "鸡巴",
+      "signature": "d3897600ad828e78c8078a7fc70645f96acceb150e79c4494bb960d2082429b9"
+    },
+    {
+      "id": "C03-003",
+      "anchor": "C03-003",
+      "who": "听力录音男声",
+      "actor": "Algieba",
+      "text": "周末过得愉快吗？",
+      "signature": "c050995faa8e487222717f0cb4aaa30cc2a5f26746f0c67f546b485a6576b536"
+    },
+    {
+      "id": "C03-005",
+      "anchor": "C03-005",
+      "who": "英语班主任",
+      "actor": "Leda",
+      "text": "周末这两个人到底去哪儿了。",
+      "signature": "0a52cb860c62d878559fc0f78cb44deaff212beb0388b59aa25054093781add3"
+    },
+    {
+      "id": "C04-016A",
+      "anchor": "C04-016",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "我扫完了",
+      "signature": "666b00a3c54fe50ceb99c201295fb1332f8fa0ff489ed18a3f6c7df17bde231a"
+    },
+    {
+      "id": "C04-016B",
+      "anchor": "C04-016",
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "text": "没扫干净",
+      "signature": "7aac3618c90266dda8b7ee610c3fb9678cfe4f07e5db0344582e92189b8b9280"
+    },
+    {
+      "id": "C05-000",
+      "anchor": "C05-000",
+      "who": "门口同学",
+      "actor": "Achird",
+      "text": "又是赵凯？",
+      "signature": "71a0bdd52a87bd1839cfa5e41ffe4303df41c691808c30fb7bcca6bbf09ef17e"
+    },
+    {
+      "id": "C05-003",
+      "anchor": "C05-003",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "一个楼上一个楼下，你们看的是同一场吗？",
+      "signature": "6422730ded34f9a3bd1c376753e5deffba84545ce01cec58066a343b389e7174"
+    },
+    {
+      "id": "C05-024",
+      "anchor": "C05-024",
+      "who": "英语班主任",
+      "actor": "Leda",
+      "text": "有没有还手",
+      "signature": "a74b6cadf8ed91e3dfc4388f298e2ff1007966a435a8f74e686eefdb569171c9"
+    },
+    {
+      "id": "C05-035",
+      "anchor": "C05-035",
+      "who": "英语班主任",
+      "actor": "Leda",
+      "text": "从下午开始写就行。",
+      "signature": "6b132a3557f42470b0a21822aee8866e00624109e0bd1f5985e30a9b7c0d5a19"
+    },
+    {
+      "id": "C06-025",
+      "anchor": "C06-025",
+      "who": "沈亦辰",
+      "actor": "Puck",
+      "text": "下一拨出站的人里有几把遮阳伞。",
+      "signature": "f9c385ac01b7bac5904f652174cdc9864bc861875806f53bd3ba2002adc70e70"
+    },
+    {
+      "id": "C06-027A",
+      "anchor": "C06-027",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "怎么舍得出来",
+      "signature": "9c01e2f55f4e0561ba2a8d2b09a490560986d7745d173f6792892b96affc7059"
+    },
+    {
+      "id": "C06-027B",
+      "anchor": "C06-027",
+      "who": "顾明轩",
+      "actor": "Sadaltager",
+      "text": "有人叫啊。",
+      "signature": "b8878730f3b88417884f909b22a4e9d48c7de30f6e8a05d021cb28b7ac747937"
+    },
+    {
+      "id": "C06-031",
+      "anchor": "C06-031",
+      "who": "沈亦辰",
+      "actor": "Puck",
+      "text": "一碗不放葱，两碗多醋。",
+      "signature": "f2d8222611f8c1f84e193312b587d8a6aa7e887369c85f792017748502c69eb2"
+    },
+    {
+      "id": "C06-035",
+      "anchor": "C06-035",
+      "who": "顾明轩",
+      "actor": "Sadaltager",
+      "text": "刚才谁赢了？",
+      "signature": "e114a42eef3fc2e5db942804bd8ed207137ee45b525874eb623018437283007c"
+    },
+    {
+      "id": "C06-037",
+      "anchor": "C06-037",
+      "who": "顾明轩",
+      "actor": "Sadaltager",
+      "text": "作文里得写片名。",
+      "signature": "bc42a1446b9af8aa6975e162a4ecd0c2b5ee5b65d0541d8e18bc9d788305a60f"
+    },
+    {
+      "id": "C06-043A",
+      "anchor": "C06-043",
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "text": "以后就跟大家一起玩，行不行？",
+      "signature": "0503c4714b3e9bfbea415e7113aeb36b7e869b02b3db635a5cd524d27513173f"
+    },
+    {
+      "id": "C06-043B",
+      "anchor": "C06-043",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "行。",
+      "signature": "1d895543744e27cab5b89df565ca27fe50b46ab5d781a151bf509f48a862408c"
+    },
+    {
+      "id": "C07-034",
+      "anchor": "C07-034",
+      "who": "顾明轩",
+      "actor": "Sadaltager",
+      "text": "衣领翻好了没。",
+      "signature": "13e369aa3c623751518bf1752fbfaa1906cf1475f06a2e56d8b6f84f11b1e6bf"
+    },
+    {
+      "id": "C07-041A",
+      "anchor": "C07-041",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "这算不算谈上了",
+      "signature": "df59b0bd43e90f19f25fd38afb0bf33086c9d3fe68eb35083b9a7122b51e5d51"
+    },
+    {
+      "id": "C07-041B",
+      "anchor": "C07-041",
+      "who": "顾明轩",
+      "actor": "Sadaltager",
+      "text": "莫到处瞎讲。",
+      "signature": "6976b591904b9c173c51b1739a988104f3597eda8223d6878ffd693499cd9afa"
+    },
+    {
+      "id": "C07-046",
+      "anchor": "C07-046",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "等老师一进门你就举手，举到他点你为止。",
+      "signature": "fbb185e968e9591f45e5fb60c41ae2eac8ec4103ec5f74e937d3eab8f568176b"
+    },
+    {
+      "id": "C09-018A",
+      "anchor": "C09-018",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "眼镜又断了，这回是您给我配的那副。",
+      "signature": "64a20222c2ddf857b5ae00f8efc95198d8b173e491d895681f3ad8a9b4c82072"
+    },
+    {
+      "id": "C09-018B",
+      "anchor": "C09-018",
+      "who": "外公",
+      "actor": "Schedar",
+      "text": "眼睛没事吧？",
+      "signature": "88a80c1f8dcc477cfc2acda97d8571c9deeea909c6e5b7ef513023d342a2a986"
+    },
+    {
+      "id": "C09-022",
+      "anchor": "C09-022",
+      "who": "田径队员",
+      "actor": "Algenib",
+      "text": "到底去不去？",
+      "signature": "433beb1191bd604ccc35d3742ca113a2698a8a2698e9f9401422cd956c103173"
+    },
+    {
+      "id": "C09-024",
+      "anchor": "C09-024",
+      "who": "楼梯口同学",
+      "actor": "Iapetus",
+      "text": "没听清",
+      "signature": "f4f0d36f81f64c1f79128a94cc0264627ecbfa911ba4887382b1c9ff1a31447e"
+    },
+    {
+      "id": "C09-027",
+      "anchor": "C09-027",
+      "who": "值班老师",
+      "actor": "Umbriel",
+      "text": "怎么了。",
+      "signature": "0c38242ce1941fe285cb0c159a228130e87277b9c34585be5456bfc600fc7c1d"
+    },
+    {
+      "id": "C09-049",
+      "anchor": "C09-049",
+      "who": "爸爸",
+      "actor": "Charon",
+      "text": "还有没有课。",
+      "signature": "13744c54ea3bff9f4fb61a98ec463ba8046dea5d4f70acc45de40b1895c47ae2"
+    },
+    {
+      "id": "C10-029",
+      "anchor": "C10-029",
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "text": "谈恋爱要不要每天说晚安。",
+      "signature": "5f78b86c8179fc10db6554dd311fc7df1ddab48855a0336b9c1dbf4b658d0f29"
+    },
+    {
+      "id": "C10-054",
+      "anchor": "C10-054",
+      "who": "全班同学",
+      "actor": "Achird",
+      "text": "老师再见",
+      "signature": "db59fd80b7f2298e774f8a429cd093bb1549047e13d205fc7c6ef1e954bf3259"
+    },
+    {
+      "id": "C11-005",
+      "anchor": "C11-005",
+      "who": "顾明轩",
+      "actor": "Sadaltager",
+      "text": "颜色行不行。",
+      "signature": "4f461f5e21d9becd4f793f1f8b72f96a40bf68339a90c01fc46df14437b21f5c"
+    },
+    {
+      "id": "C11-013",
+      "anchor": "C11-013",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "要四串，一串多加辣。",
+      "signature": "0003e8cba2e602d1cd13726f3b0dc933441c07e481322a6e7ea51c12caa56ffb"
+    },
+    {
+      "id": "C11-022",
+      "anchor": "C11-022",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "票我来买",
+      "signature": "f1c16579d61c4846b39f0d8d1971a58f9d0ee1686a2b806020a42192cbce8b8d"
+    },
+    {
+      "id": "C11-029",
+      "anchor": "C11-029",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "家里条件蛮好，怎么出去一趟总要先算一笔账。",
+      "signature": "9f12628de9b59e90f2b69a161c2572e563043f4792225732d318d73dbf51a90c"
+    },
+    {
+      "id": "C12-039",
+      "anchor": "C12-039",
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "text": "要上课了，下课见。",
+      "signature": "e6c9d59e76c6ca96d32663201e59a1669b3b2c9f7dfa4dbdc53199ff62b7d4e9"
+    },
+    {
+      "id": "C15-007",
+      "anchor": "C15-007",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "听乔宁讲过，您有专用的小黑板啦。",
+      "signature": "6ab5263d5599f72a3ddbbeedf1962066fde0683e2c685cb0b02372aab6d8a9b2"
+    },
+    {
+      "id": "C15-029",
+      "anchor": "C15-029",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "好久没见，近况我不清楚。",
+      "signature": "2f67e5cb157247b85b2e37023f644e5fee68eda0675975d6732c731decb2b441"
+    },
+    {
+      "id": "C15-030",
+      "anchor": "C15-030",
+      "who": "林远",
+      "actor": "Enceladus",
+      "text": "蛋糕谁来分。",
+      "signature": "3741fe02e9cfd8828e5675d8aa91b2b643daaa0751c5bd29c5d356c552c38682"
+    },
+    {
+      "id": "E1-008",
+      "anchor": "E1-008",
+      "who": "过街同伴",
+      "actor": "Iapetus",
+      "text": "下回出来挑个晴天。",
+      "signature": "00bbeced771c129d9892502144fb9dd19335374569c8a58f3f544a7d4264266e"
+    }
+  ]
+}

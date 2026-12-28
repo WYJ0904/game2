@@ -9,7 +9,7 @@ const manifest = JSON.parse(readFileSync(process.argv[3] || 'out/game-manifest.j
 const problems = []
 const counts = {files:0,textHashes:0,scenes:0,lines:0,warningLines:0,shots:0}
 const review = {cityOrStreet:[],groupName:[],familyRole:[],debtSummary:[],fetchSites:[]}
-const names = new Set('林远 乔宁 周子轩 沈亦辰 顾明轩 苏雨桐 陈浩 徐嘉诚 李明哲 赵凯 许知夏 方可欣 陆老师 物理老师 道法老师 体育老师 数学老师 爸爸 德育组长'.split(' '))
+const names = new Set('林远 乔宁 周子轩 沈亦辰 顾明轩 苏雨桐 陈浩 徐嘉诚 李明哲 赵凯 许知夏 方可欣 陆老师 物理老师 道法老师 体育老师 数学老师 爸爸 德育组长 英语班主任 军训同学 值班老师 劝架同学 外公 妈妈 田径队员 拍照同学 走廊同学 宿舍同学 听力录音男声 门口同学 楼梯口同学 全班同学 过街同伴'.split(' '))
 const files = new Set()
 const texts = new Map()
 const expected = new Set([
@@ -17,7 +17,7 @@ const expected = new Set([
   'engine/app.js','engine/illustrations.js','engine/storage.js','engine/story.js','media/sound.js',
   'story/y1/scenes.json','story/y2/scenes.json','story/y3/scenes.json',
 ])
-const media = /^(?:sunset\.webp|media\/(?:music\/(?:0[1-9]|10)|audio\/(?:chair|click|crack|door|dorm|message|night|page|plate|rain|restaurant|room|street|yard)|voice\/(?:C\d{2}|E[1-7]|P00)-\d{3})\.mp3|media\/cel\/[\w-]+\/[\w-]+\.[a-f0-9]{16}\.webp)$/
+const media = /^(?:sunset\.webp|media\/(?:music\/(?:0[1-9]|10)|audio\/(?:bell|glasses|desk|steps|shutter|tap|chair|click|crack|door|dorm|message|night|page|plate|rain|restaurant|room|street|yard)|voice\/(?:C\d{2}|E[1-7]|P00)-\d{3}[AB]?)\.mp3|media\/cel\/[\w-]+\/[\w-]+\.[a-f0-9]{16}\.webp)$/
 const fail = (at,category)=>problems.push({at,category})
 const network = /(?:https?|wss?|ftp):\/\/|(?:['"(=]\s*\/\/)[\w.-]+\.[a-z]{2,}|\/api\/|mailto:|tel:|\b(?:XMLHttpRequest|WebSocket|WebTransport|EventSource|sendBeacon|RTCPeerConnection|geolocation|getUserMedia|serviceWorker|postMessage)\b|document\.cookie/i
 const identifiers = /[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:^|\D)(?:1[3-9](?:[ -]?\d){9}|0\d{2,3}-?\d{7,8}|\d{17}[\dX])(?:$|\D)|(?:微信号?|QQ号?|学号|身份证号?|手机号|账号|群号|姓名)\s*[:：=]\s*[\w\u4e00-\u9fff-]{2,}|(?:[a-z]:[\\/]+Users[\\/]|\/Users\/|\/home\/)|(?:api[_-]?key|access[_-]?token|password|secret)\s*[:=]\s*["'][^"']+/i
@@ -84,13 +84,22 @@ for (const year of [1,2,3]) {
 if (counts.scenes!==23) fail('story','incomplete scene list')
 for (const shot of JSON.parse(texts.get('illustrations.json') || '[]')) {
   counts.shots++
-  for (const path of [shot.path,...shot.actors.map(a=>a.src)].filter(Boolean)) {
+  for (const path of [shot.path,shot.shot.introPath,...shot.actors.map(a=>a.src)].filter(Boolean)) {
     if (!/^\.\/media\/cel\/[\w-]+\/[\w-]+\.[a-f0-9]{16}\.webp$/.test(path) || !files.has(path.slice(2)))
       fail('shot #'+counts.shots,'missing or nonlocal illustration')
   }
+  if(shot.shot.spoken&&!names.has(shot.shot.spoken))fail('shot #'+counts.shots,'unknown role')
+  const key=shot.scene+'-'+String(shot.from).padStart(3,'0')
+  if(shot.shot.reply && !shot.shot.voice)fail(key,'reply without primary')
   if (shot.shot.voice) {
-    const key=shot.scene+'-'+String(shot.from).padStart(3,'0')
-    if(shot.shot.voice!=='./media/voice/'+key+'.mp3' || !files.has(shot.shot.voice.slice(2)))fail(key,'invalid voice binding')
+    const pair=['C04-016','C06-027','C06-043','C07-041','C09-018'].includes(key)
+    const ids=key==='C09-032'?['C09-031A',key]:pair?[key+'A',key+'B']:[key==='C02-009'?key+'A':key]
+    const parts=[shot.shot,shot.shot.reply].filter(Boolean)
+    if (ids.length!==parts.length||key==='C02-010')fail(key,'voice sequence mismatch')
+    for(const [i,part] of parts.entries()){
+      if(i&&!names.has(part.spoken))fail(key,'unknown replying role')
+      if(part.voice!=='./media/voice/'+ids[i]+'.mp3'||!files.has(part.voice.slice(2)))fail(key,'invalid voice binding')
+    }
   }
   if (!shot.path || !seen.has(shot.scene)) fail('shot #'+counts.shots,'invalid shot')
 }

@@ -1,0 +1,776 @@
+{
+ "C01-008": {
+  "state": "已有·独听可用",
+  "note": "「是不是」从抬眼接到姓名，问得很快，名字清楚。",
+  "sha256": "494caa743e9480d877f2b73fe64cc7d430ad6c245eb83927477b6e68445e5606",
+  "signature": "63e51528e37550ff88123765299198948c5ecae870e8a0124a464fb0b1c7bf48"
+ },
+ "C01-010": {
+  "state": "已有·独听可用",
+  "note": "自报家门后才说隔壁班，语气熟，音色接上问名。",
+  "sha256": "9ccb773fd656700949f05aa221576691749aa342e843329bc316e01f1270a36d",
+  "signature": "a71be24c577cda45a29e363f341af666565101fef8e2384ae9e9a887b66b0ba5"
+ },
+ "C01-012": {
+  "state": "已有·独听可用",
+  "note": "「喊完就跑」带着笑，末尾一眼啊往上挑，气息连贯。",
+  "sha256": "9fdea0f3ec7b58428c99fbb710b607917fea1094592e2c1e39b0bcff2731465b",
+  "signature": "6dcb8d20681a17e00bda2e3b33b2349a8bf40c967455259df89fd0c4eafcf3a7"
+ },
+ "C01-015": {
+  "state": "已有·独听可用",
+  "note": "「我的」和「腿」之间留了等反应的空。",
+  "sha256": "6e7d094b8cf9c8ed4a55812936286bbf92d2d07123409eaa0efac39bb0ef8158",
+  "signature": "bd3edfa1d50474a5cd606ea7dc04e34e5c53df4607296a4df91e1004b23c0c45"
+ },
+ "C01-018": {
+  "state": "已有·独听可用",
+  "note": "「也认识」上扬能听出意外，末尾很轻的语气音。",
+  "sha256": "1352174af712eef32268426d8475f136926251b2b904a622eb14642ca2bbae66",
+  "signature": "fe240a8dc390eced90f6edda315756be90f80c8840ca772a33d40ea330d8265d"
+ },
+ "C01-020": {
+  "state": "已有·独听可用",
+  "note": "「留个位子」比上一句稍慢，疑问清晰。",
+  "sha256": "ba4bebd6de04b2498093780948521752e9ac5f8255d24c8de05ce93f6951173f",
+  "signature": "f01a19dfae62a8c9d12bfa2e562a576f9126df8c55c6de955bf44791ea0e8b08"
+ },
+ "C01-028": {
+  "state": "已有·问题待复核",
+  "note": "「刚那句」声音投射偏大，和贴近耳朵的小声确认不完全一致。",
+  "sha256": "37814b0af5a94147719cc4db39ae6b4ccdd12b209ccce2315319aa3241e3c1bc",
+  "signature": "42b1f15cc61d10ff6f92556eb85d13114b43dc2ef569a3157a8253e45053b642"
+ },
+ "C02-015": {
+  "state": "已有·独听可用",
+  "note": "「五块」独立停顿，先解释再委屈，能听清三个短意群。",
+  "sha256": "602c6be2cc633e3250ebb87947efe6eded424f4f4defbf2a3ae7a1365fdac62e",
+  "signature": "d4115fee450d40161ec1d84eb0250290a58e88894c7c90976aeccb48aed268dc"
+ },
+ "C02-017": {
+  "state": "已有·问题待复核",
+  "note": "「那你咋」很快，接「我就剩这点钱了」略生硬，核对剪接和同角色音色。",
+  "sha256": "3f76aa057d34dd24611fd5f9cfe7a6fa737c40b29361e7082fb42a87efe6204a",
+  "signature": "b8eaee4613ad8883baa5e81d70b9941ca8d400beb4ecff551f97bc3a472a1ea7"
+ },
+ "C02-021": {
+  "state": "已有·问题待复核",
+  "note": "「莫扯我」听感近「摸扯我」，两声申辩间停得偏长，需按武汉口音复核。",
+  "sha256": "5598bdb8f98bab161e51025eb353c77efeb4c2e497fa846d7f8c9462881caa6c",
+  "signature": "4cb8359752f7965c962fc2d2f1b5ca58c6368e1836137c045b20212242391191"
+ },
+ "C02-025": {
+  "state": "已有·独听可用",
+  "note": "「真是十块」落得低，后面「抓紧点」换为关切。",
+  "sha256": "532ff3ea5f741ed5253c8e374681e78371ee936382aae60d45db9e552b8d76e9",
+  "signature": "8807c095dd41c8cfad645cfd13f92bdedd0b922307f1d276674c0c55ccb358cf"
+ },
+ "C02-028": {
+  "state": "已有·独听可用",
+  "note": "「行」后有吸气，「别拆封」接得急，语意完整。",
+  "sha256": "81ad032b8cf662125266a6900a85a00ee274fac3397307f750b224f4ff7a4793",
+  "signature": "d68bb33d4a06ee77d8db03ed632d92bd1b362a09536628f8b25ecb099c288d30"
+ },
+ "C02-030": {
+  "state": "已有·独听可用",
+  "note": "「吃」后转成认命的笑，生日两个字说全。",
+  "sha256": "6b357774c154fd6c73589f5681ce3fd09b33da44874af94c81edb6bd0b78b7d3",
+  "signature": "34300ad7b749fbaa08bf516c4fe98faa578e2ca199c03112d7649f30a6a79ec6"
+ },
+ "C02-033": {
+  "state": "已有·问题待复核",
+  "note": "「隔壁寝室，陈浩」比核价支前句亮而紧，地名人名分得很开，口吻有报到感。",
+  "sha256": "c5ce12619563d472275702deda1f20dcae9d4ee928a9c50e106c605b831038be",
+  "signature": "4394ae8f6fb3c3248ca27aca21dd6e44d5472f8276f28cd6ace2a2603c2df6d4"
+ },
+ "C02-044": {
+  "state": "已有·独听可用",
+  "note": "「还在查」先一本正经，暑假作业后再放笑点。",
+  "sha256": "944be9a31e4b6030a4146890cf9dff0d868afa1b4a6a0c4d8264dc9b337fc305",
+  "signature": "d492b2ab1910cf07fbee4ef0061967a240140ba5ab480f5fe9c25e25372f6ec6"
+ },
+ "C03-002": {
+  "state": "已有·问题待复核",
+  "note": "「轻点」音量偏亮，第二句吐字好，但教室里不像压低声说。",
+  "sha256": "8b7c1fd80f6b8bcbd857bbccb0fb1a422b43c5d49a51fa08df53f7e67e236736",
+  "signature": "0d011fdc783923c91412b7fc1c6ffecbf1dba04c93b71366391063d7d655b3f2"
+ },
+ "C03-006": {
+  "state": "已有·独听可用",
+  "note": "短促蒙答「医院」尾音上挑，能接听力笑点。",
+  "sha256": "2b6f60b4f23a068284beed9ad0941c1fa00a7dc09af96d4a6502b1814d41f255",
+  "signature": "0580db158e5c12d3de8bef685cb2204cda049d7c09ad48eae6456768074a5047"
+ },
+ "C03-009": {
+  "state": "已有·独听可用",
+  "note": "「正好」带笑，后句检查转认真。",
+  "sha256": "e772aba2751457ae2a574dbbb2d56645d8dbb16b5ddaeffeddff36a048171c3e",
+  "signature": "288c98df0ccbbdf964619d7ff0884c5584eeaf2d1cec122120449b15fc473f0c"
+ },
+ "C03-013": {
+  "state": "已有·独听可用",
+  "note": "「两个我」一笑带过，像临场接话。",
+  "sha256": "bd93bf6e8568dfd3470116bbf60824f2c921e8c4a8a357375178d3297f2a3723",
+  "signature": "a3340d960d9f33cbee81c9008862353902bceb4445024e366ef8b8fd5f6ad287"
+ },
+ "C03-018": {
+  "state": "已有·问题待复核",
+  "note": "「家长」听起来近「家常」，家长后停得很开，单独复核声调。",
+  "sha256": "5ff4c8c7e853b92d4eee460a4ea05475b93b532723970fd673ed2c4e30064430",
+  "signature": "895dd8a494a3793f011ea651d318582d454cd0a0b9586ff27349731185908bb0"
+ },
+ "C03-020": {
+  "state": "已有·独听可用",
+  "note": "「刚」先停，后面三个字连得稍快，隔窗口型可用。",
+  "sha256": "460284177271498f889c05b92013786c9e903f57cdfa9e2aedaa7b784e8486da",
+  "signature": "f6e9b9b62dcffef83c01bec3fdf8b8d3c3f3636e4e4371561a8fbb47b9d6db50"
+ },
+ "C03-024": {
+  "state": "不合格·需重录",
+  "note": "「和面」听成 hé miàn，和揉面动作不符，重录时读 huó miàn。",
+  "sha256": "cb4fe397a4dd3f4450a1a8616898c188ef9a134cb3d0430b7caab7768886bcc6",
+  "signature": "6e6bde2fb4ea3d10af0d473c9cbb99972b355053558be3f5ebb88f7ffcbce54e"
+ },
+ "C03-035": {
+  "state": "已有·独听可用",
+  "note": "那字后犹豫，再转向袖口，问尾完整。",
+  "sha256": "ffde3d5a424e11f9ad70bddbe76ac17644b2c9af5cb37b0490e236a539862506",
+  "signature": "a5ebc4167266a77255817b7fd980e45dfbdecf8f9d3f097684e8ff658beefc8b"
+ },
+ "C04-004": {
+  "state": "已有·独听可用",
+  "note": "「等下」后停，再说扫一遍，像在检查。",
+  "sha256": "723a75d8f34bc77c6f30bf4251accb4cabc4a0920572738e85afee9b60922ac6",
+  "signature": "18c5f392c7a62454be1b0bcecf4e6d6078a95a6857a044e2f0b534a281876004"
+ },
+ "C04-007": {
+  "state": "已有·独听可用",
+  "note": "「我这边」自然连读，短句清楚。",
+  "sha256": "5128d07c0023a7bf3010fca81827c4b9100f7aa42f0469d5f7cadc00da7348c4",
+  "signature": "fcfe1960b0439f376062df405dfb211f4cd9d9afc9ea6bd5347237adf62ffe16"
+ },
+ "C04-012": {
+  "state": "已有·独听可用",
+  "note": "「没挪」和第二次「再扫」明显加强，较真能听出来。",
+  "sha256": "314a3803ecd2718de0504fdb6a8d20cacdf478fca41549c9d1720ee9ed83d88a",
+  "signature": "b8c1da1b8d087a6ad534c2766c479377b223fe42aaa5e760dab57058cd887c4d"
+ },
+ "C04-015": {
+  "state": "已有·问题待复核",
+  "note": "「我说了」起得急，「谁喊你」时音色突然变得厚硬，查与前两句是否同一听感。",
+  "sha256": "ce26a0d26cea1e9be42209afd60298aaece97beb463b4d4c63839dfd099da7b0",
+  "signature": "1e36d50ee3e82a25e8fc0c838258f5a8929dbb3a5c02c3f21283dc2206c0d104"
+ },
+ "C04-022": {
+  "state": "已有·问题待复核",
+  "note": "「看，我就说吧」声区明显上窜近假声，需与检查卫生的前句同听。",
+  "sha256": "0fd2909a7f0e579bbb87f116cf7772b5a3ba99cf5555b506f3a1097be3e00379",
+  "signature": "fd68da4aa34afb3a8c61e01e9311914a6fb225bd60ea5fd761d4643549b8af6c"
+ },
+ "C04-029": {
+  "state": "已有·独听可用",
+  "note": "先答门锁了，隔一下转问唱的什么，能听到找话的变化。",
+  "sha256": "f1d3371022912b97dfcf8568efc7e1cc6d0e23a789529a8bf891595866784ebb",
+  "signature": "c8fb304aaff57223a9269b4335be0771498d0e146918319c9359a315a7f76846"
+ },
+ "C04-035": {
+  "state": "已有·独听可用",
+  "note": "「那」轻停，再说另一包，干脆有包袱。",
+  "sha256": "9d1df43c2f9e155a30453e3fad634652ca24938f701b998f88e577760b61e3d6",
+  "signature": "adc0fcd1668ab41965b7278778729cb2ef89bb45f9b0b73df26f231718e483d8"
+ },
+ "C06-006": {
+  "state": "不合格·需重录",
+  "note": "「出来玩不」句尾的「不」突然截断，紧接长空，再起放心。需完整问尾。",
+  "sha256": "e831cd11cf3915a200b7d658d196297b4826bcbaffce9ceae1e17baf7a4250fa",
+  "signature": "dbdeecd9dcc22e2b116f43c9886c222a3a693ade60cec38db68217bb57daa509"
+ },
+ "C06-008": {
+  "state": "不合格·需重录",
+  "note": "「汽水不」的「不」有明显拼接、截尾，和前面气息脱节。",
+  "sha256": "6da05a0ab6c5dc62705c9999afa83defbed8813ff882c633aaf83d0a570a4263",
+  "signature": "0393ebaf36ebaf8a97bfb203f8571bc9687683dc19550cd6a406d47fbbde1452"
+ },
+ "C06-010": {
+  "state": "已有·独听可用",
+  "note": "地点先报得响，姓名读全再说也去，语意明确。",
+  "sha256": "790710efae872c97017b495020ac63f2386d7cb1919fd74e6e50eea53281bfb0",
+  "signature": "10fe2b0fb2fdd133e01fc0d1e71dc17a786171d49ef3ec640e83dbc2960ae8bf"
+ },
+ "C06-015": {
+  "state": "已有·问题待复核",
+  "note": "「你看背面」闷而轻，降调后音头软，和热心领队的基准有距离。",
+  "sha256": "3460f5c10edafe800e0685bc5e6e33b5b45e24f6f1dbec30eb55d8e9eb3b00d8",
+  "signature": "d24c0e385c28d2734aea6a8a70d416982aa176ec1023cb671e69db12dd790822"
+ },
+ "C06-018": {
+  "state": "不合格·需重录",
+  "note": "第一处「亲自擦过」听成「亲自插过」，后面「再擦」清楚，前面来坐分得太开。",
+  "sha256": "3c8f1b821f620923e7f035917bca85c8a84872ecb959e7e1b365b385aa3e7599",
+  "signature": "27c995c93bcc5edb4b9b9c562be3f916eac361e092d5fa0a25da5f5bdf0534ca"
+ },
+ "C06-020": {
+  "state": "已有·独听可用",
+  "note": "先说欠你的，后面像递过饮料再叮嘱。",
+  "sha256": "0d2669feaac5b92268e2a2231fe113195bb1ee78c84be879204cb763ce098372",
+  "signature": "4419bf74641138630fdf38348741badaa72113c6056fc4722687f97892dd4e7b"
+ },
+ "C06-022": {
+  "state": "已有·独听可用",
+  "note": "「齐了」和「走吧」两声短促，能接后面的抗议。",
+  "sha256": "8a5abb9bee44b618ae18ce621b6db82ebce142870011c7e052d9c60c1db20220",
+  "signature": "c375450bad133d10e23f3da4fd5fb4f123e9dbc1cf01b723ad23ca51a6878d26"
+ },
+ "C06-024": {
+  "state": "已有·问题待复核",
+  "note": "「再坐五分钟」字间过匀，稍有读数字的痕迹。",
+  "sha256": "ead1521d73905ed98f7aa9fc2cda829a131784e6417747c703dbd315d65d7ae0",
+  "signature": "ca6291814da8fa669c3e0bdee6be61542272826da7db8befc982bff0664ae7a9"
+ },
+ "C06-028": {
+  "state": "已有·独听可用",
+  "note": "「问谁借作业」带反问笑意，故意装成求教。",
+  "sha256": "dc0af885f2b8d1af276b6e2c48f72247efafe393a224d76d46123b07b7a9bbef",
+  "signature": "2cff8ab4cfc306b5414fdc7c64e5ed3089282430a9419d25f7be548895d07113"
+ },
+ "C06-029": {
+  "state": "已有·独听可用",
+  "note": "抢问「你还要借」落在你字，接前面的包袱顺。",
+  "sha256": "b1520a98d69d70af78fb6574bd48de0793de74c2300c95d49f48d1dd12fbe018",
+  "signature": "17e0f7d0c97cfb84fe8f0a4ad174728e3afad341affe2b2a80b530cb75704835"
+ },
+ "C06-030": {
+  "state": "已有·独听可用",
+  "note": "「语文啊」解释后接实地补作文，冷笑话设定成立。",
+  "sha256": "e83dcf1291f74d3d1573b5dcb058a32a34fa71a6364a08e12bef28056f269720",
+  "signature": "7de3a79921256334b0b27686c5d634f012e3d5b79e6da151df844b5a453802a5"
+ },
+ "C06-034": {
+  "state": "已有·独听可用",
+  "note": "拒绝买票后主动要大杯，前后声线和节拍稳定。",
+  "sha256": "2f45f7d3f8a1975196a5114f4a26631214015a470509e32669f5ad8c3fbb7342",
+  "signature": "61d8280ea0f3dd0f55fbae81ddb14f2b011a88c8f32cca5fa13f09d2185092eb"
+ },
+ "C06-038": {
+  "state": "已有·问题待复核",
+  "note": "「群里有」首字听近 xún，降调后辅音模糊，建群的后半很轻。",
+  "sha256": "306bb17c81b5c3b2ece5f3750da1dbb46673146207bfbc818604502085fd52d6",
+  "signature": "11f11008815cdfa93872a8109614176be023bcf9cc8c610eed3c7a28a77cd0dd"
+ },
+ "C06-045": {
+  "state": "已有·问题待复核",
+  "note": "「下课见」能听清，但尾音柔细、气息收得早，缺走远招呼的投射。",
+  "sha256": "e15b1831f3ff0b53b322b08d960e138eab21389c7ed7b729b99ea0ea11687011",
+  "signature": "6d1299c0815f3df4d5faeaafe5b0ea9a8c364fa88ecee21e6ccfe982611affcc"
+ },
+ "C06-057": {
+  "state": "已有·问题待复核",
+  "note": "「探病」的鼻音偏闷，人名和伤脚交代清楚，仍有改调痕迹。",
+  "sha256": "0a2cc2b2b67297a1ea5cce6c1253e2cd613af06fa2b30c5b4ef68fcb0cda800c",
+  "signature": "c98033480c7b88d38afbfcfec733d2ce26509d911e1f4706e477acee682acd02"
+ },
+ "C06-058": {
+  "state": "已有·独听可用",
+  "note": "两次「本人」刻意装正式，第二次带出藕，反差好。",
+  "sha256": "ab6221d3798f1e7d6046c774d58ca3c421b182b3bd05f4386572da42ee7232ea",
+  "signature": "2e47d27f02cd79429254e73b9bc7b53da122afac4cc7ed7f132dc4f2713720b4"
+ },
+ "C06-061": {
+  "state": "已有·独听可用",
+  "note": "「吃个西瓜」留住笑意，接三份藕自然。",
+  "sha256": "98862568b1057b2c2b0e25486c7b43e3d54e7fbe012e44692d12184f58028238",
+  "signature": "86f86d6cb8f5f5d1dd7f67863db641e2aa722f899a0783e31812b23df8e7b43a"
+ },
+ "C06-063": {
+  "state": "已有·独听可用",
+  "note": "「跟谁」抬起，「报菜单」一气，像在逗人。",
+  "sha256": "e992c72622520034e22b50e7917ff8995c67502c3a0ccc79f898217ad0368bea",
+  "signature": "83b7f5582fa485f1228301e65b7c65e71b0b747379fff4d3eb1a3157ba42adf3"
+ },
+ "C06-064": {
+  "state": "已有·问题待复核",
+  "note": "「苏雨桐」三个字清楚，末句较虚，和周子轩近声切换有距离差。",
+  "sha256": "6f8ec62e0116211e35ac917445b5d94a8e5da23cb27993c0b356a10f7a6a83a8",
+  "signature": "0b9d089d4753db15dfd345989b74fd632ad290847bf9aad78640d8940a97a472"
+ },
+ "C06-067": {
+  "state": "已有·独听可用",
+  "note": "「是不是在谈」试探得轻，收尾等答。",
+  "sha256": "2ef6c3017c362accf7787abd98b2db9fbacff58e50704ed4097488fdb6fd1f88",
+  "signature": "9a318c83385b89e56ffea7738683848314134db64afcc616e1ccedb34baa02fc"
+ },
+ "C06-068": {
+  "state": "已有·问题待复核",
+  "note": "「嗯」后压得太低，后句带轻笑但音色听起来偏软，需同声线重录判断。",
+  "sha256": "3ccefff8b4b9a651a68859f50b65964e549b8356a4b291c9e2301bf02e2a3ae4",
+  "signature": "ac1bb139290ef7784bf4d84b8d1071bf933f7a5f57dd9f1b39c323dbab112527"
+ },
+ "C06-071": {
+  "state": "已有·独听可用",
+  "note": "去字先落下，再卖关子。群聊口吻自然。",
+  "sha256": "5aa059f1bf1ce6431facb9e51a142ce3c57bce600651e034ca0d49a4d874e94c",
+  "signature": "cabc5accf3da79e0dc100232c7d011a976d256684010986062519d66d2ed8e2a"
+ },
+ "C06-072": {
+  "state": "已有·独听可用",
+  "note": "「靠边那个」指向明确，末尾好伸腿单独补一句，听得清。",
+  "sha256": "e85db089a99e0ad2f50c581e3e1d79405d5e04a5977111ce8000bc2f61a1f46b",
+  "signature": "ca4617f68e724397de99b8a8d5ab6cba483dabe17ca1345040df89923447d463"
+ },
+ "C06-074": {
+  "state": "已有·独听可用",
+  "note": "「下学期」带迟疑，问句完整，和初识认名字仍像同一人。",
+  "sha256": "8a3d00c13562d195514d64be04429fb8bf15ea113a5b100d27217212b616614e",
+  "signature": "6b8babe2ecb3ed9edbd73db29cf48d32f9afa6345408f2550dd9c4ff1985e844"
+ },
+ "C07-001": {
+  "state": "已有·问题待复核",
+  "note": "开头「带了这么多年」有很重的鼻腔共鸣和变调痕迹，后面问初一转得很低。",
+  "sha256": "5d871c1789aa32cd5c14ef01e51ec4e2eced847fbdc34e1bd425b5fe266bd268",
+  "signature": "a20ebf5052960e30005280ded285a7b66a21eb13600c08a1177b807cf382adae"
+ },
+ "C07-003": {
+  "state": "不合格·需重录",
+  "note": "「你俩最能闹」的闹明显近 lào，点名和后半句同样带着过强的加工感，建议整句重录。",
+  "sha256": "0b8169fa0edd28b6171ddd8c9caaab62a56ec7eade99f1c0ea2b8fcf645913ca",
+  "signature": "46e284f4c805ed0704fe7412f62fd080d24d95afdd0fe4a8f96110ddba377faf"
+ },
+ "C07-027": {
+  "state": "已有·独听可用",
+  "note": "突然近距离问「笑什么笑」干脆，音量没有过冲。",
+  "sha256": "80ffb770b8a69bf20a8dbfbdd42c464b9cc3f6aa2ce1a6a3143778e2265be758",
+  "signature": "853aae785d764ed1bff54cced44a652fec0bd71d9a815bcd36702fd844ad4383"
+ },
+ "C07-030": {
+  "state": "已有·独听可用",
+  "note": "「哪位老师啊」轻松模仿父亲，和开学时同一个玩笑气口。",
+  "sha256": "53940410b6542e597999a880cf39f3cd8512b77ca2740ff62f583d50803e2af9",
+  "signature": "b93c0541b38f72c2595920daa630f0658bd16c1b3013b8d7dd618a928cf5b95d"
+ },
+ "C07-032": {
+  "state": "已有·独听可用",
+  "note": "「用得着我说」反问先到，停一小口气再说自己找到了，包袱清楚。",
+  "sha256": "55f0a7b4cbfc6efb6c130d5e524f535639db6e18a45cc4703e75afa8b3b4e2d9",
+  "signature": "4e8ba31ce60450bbda180088dcf50b6ff116576b81394c455468008a7354203a"
+ },
+ "C07-036": {
+  "state": "已有·独听可用",
+  "note": "先说「说了」再承认喜欢，句子完整，紧张感有。",
+  "sha256": "9f6e3722404405efe965308c176163ba9a7ad02cc5c68fd0dbf50e3d944e8999",
+  "signature": "f0f677b14624f4c4356d1ecb574cd6714f628ba563b2037b475aa394a9ba7955"
+ },
+ "C07-038": {
+  "state": "已有·独听可用",
+  "note": "两次赶车的重音不同，第二次接着跑到车站，热切。",
+  "sha256": "4fb2880e96f040aa5bc77a1831eb5818a5de8a0c5be20822112ee0af0c49e74e",
+  "signature": "695e3d815141a297cf1ef3d76a643c9854c8a7df5bbf45387597839857d5054e"
+ },
+ "C07-040": {
+  "state": "已有·独听可用",
+  "note": "「公交卡」突然加重，书包里的答案听得清。",
+  "sha256": "4fee0f39795d171f6667f469faa898fb34feb5c2b1f0ff662fee04696ce14fe9",
+  "signature": "2f5d2e9a1f0f4b4f07a0ed2ec9c0bb5c0d8deff3d365beed7c98307cf2b0144b"
+ },
+ "C08-003": {
+  "state": "已有·问题待复核",
+  "note": "「没走错啊」有明显鼻音和转调，后半说两分钟时偏朗读。与雨天黑板的声线对比复核。",
+  "sha256": "f4c7bad1d294fcae52c1bb81a9739e60c97a3369636f341d45b000f45f27b92b",
+  "signature": "138017aeaf58db9e158850cc07b9c806cd5b4c1ccb181983853586040b0c5029"
+ },
+ "C08-006": {
+  "state": "已有·问题待复核",
+  "note": "第一句「钟慢了五分钟」偏硬，「对下表」后有轻微气口，教室里的距离感应再近一些。",
+  "sha256": "4c7a3eedac0bbd07aa31f03cf4e246c12b557acc2f0ce4df7ac5e6ea8a4c00e2",
+  "signature": "61c5f70d89d0a139e23da0995a306d6cb368084705f3d3c07b443f8cd42a7618"
+ },
+ "C09-001": {
+  "state": "已有·独听可用",
+  "note": "排骨呢一口气问，声调上挑，接饭盒场景合适。",
+  "sha256": "267aea93ed360711aedee6f93e12f31cf076def3f22ee8185aa04abd8782cc86",
+  "signature": "09bfa7cd94dc76ae435fa4c0ec670a69cc975ccb3e42d34da97f4d77b7a95ab0"
+ },
+ "C09-003": {
+  "state": "已有·独听可用",
+  "note": "「一块」后停，「生姜」突然收短，包袱能听懂。",
+  "sha256": "da62c155fd911a0688c12f5b38c4126f7203994a923fa0f52a846fdf13cbaf60",
+  "signature": "7e23dba32d8ce09bfd94bca2bdbb6c2b743fd0143ceb9300fe8ee4f3a7e1d789"
+ },
+ "C09-006": {
+  "state": "已有·问题待复核",
+  "note": "「腿放下来」最后的来急收，留尾极短，和后一问的音色不统一。",
+  "sha256": "5676509f3058b31faeb494eda551b25b7614958404d96087f16225f35823c173",
+  "signature": "970790773ffe545850951a690b372fb4289ebe7b5b1712aceb5b747c31f37238"
+ },
+ "C09-008": {
+  "state": "不合格·需重录",
+  "note": "「哪个班的」听成「那个班的」，需要 nǎ ge。两句体育老师音色落差大，建议同场重录。",
+  "sha256": "238a4acb3906b6d423632afcc86034355713aa5e70a5ce214a6bcf2cbd7313d6",
+  "signature": "e318d9eed91a7046d277270b31bb6ad213eeaafa6eb0e7cd129dbdf3142c20bb"
+ },
+ "C09-013": {
+  "state": "已有·独听可用",
+  "note": "先别动低短，我来捡稍扬，转为关心。",
+  "sha256": "632c4946942b779eb2b57694e75eae98ac793eadfd841647bf58cbe545b3431e",
+  "signature": "8165bbd46ee632a911b7eac1588ac8d3551813a8db111df4af88e40d50f3e6e9"
+ },
+ "C09-045": {
+  "state": "已有·独听可用",
+  "note": "「还有什么话」后有等待的感觉，父亲声音厚，音尾稳。",
+  "sha256": "275dbc83328db161ea0805b46fe53a4e31e6d094e3be2f785e06308071eda41e",
+  "signature": "2adc8652465e7388097e0756695b504d8646263b23ea565cdeadab5adbcea4e7"
+ },
+ "C09-051": {
+  "state": "不合格·需重录",
+  "note": "「那你想上自习」比前句音色尖薄，还是后突然换气，「配眼镜」更像另一人。按前后父亲声重录。",
+  "sha256": "b8c720af4bb983e9ec15a5099b251e07307add739c0779e305f13f0bfe0a3b78",
+  "signature": "bfd4460cf5f1ea56dd96845aab92ecfacbac2a73c1a138ad7b97fd2816dc4ce4"
+ },
+ "C09-053": {
+  "state": "已有·问题待复核",
+  "note": "「书包」后停得开，末尾有点硬，音色接近第一句，需和重录版连听。",
+  "sha256": "490d23dafd4d880104cf9cff5f05f05565fd29e90131056c6847d5b2c9e44e85",
+  "signature": "25c201bed1dcb00139144ee6f29db9b55b3d6e2b722e220abfd2e5a0c96736c3"
+ },
+ "C10-001": {
+  "state": "已有·独听可用",
+  "note": "点名后逐个给指令，听清林远在前乔宁在后，语调轻松。",
+  "sha256": "2dae659614c5044d1b992c131b3dc401f56b8156f414108397bac0361b90ff0c",
+  "signature": "1979417d386af6b46fe87a4879439db733f046794ad5687bfb736ae615291045"
+ },
+ "C10-003": {
+  "state": "已有·独听可用",
+  "note": "「班长沈亦辰」和贴表动作衔接清楚。",
+  "sha256": "e389de1a98d8e2018497b097ee9455fbb29660b3d17fa25a9bb0b1f1c70fcdfc",
+  "signature": "c79650003089d7a60b1586bcfe6e783bc5e1000336754e48288e679f414db1b5"
+ },
+ "C10-005": {
+  "state": "已有·问题待复核",
+  "note": "整句降调后较闷，念到藕汤时像读通知，调侃意味偏弱。",
+  "sha256": "2c3330b67caf9a87aed7d2c249748b6a854445151d17148560c234ed9e734450",
+  "signature": "b71be1d62ed604957b38198439f07b94963edb866dd2181c91a544e5ebdc9b8a"
+ },
+ "C10-007": {
+  "state": "已有·独听可用",
+  "note": "「加我一个」后提问，语气自然，衔接统计人数。",
+  "sha256": "8730e6b8f5980a012e22e2568883462ece765bc29b25ebc7d6f3e4ef4ff8f7e5",
+  "signature": "2f170ee5d3cf0ba8448c615b28e8a373190a50f44b689f00272713749a6d6648"
+ },
+ "C10-008": {
+  "state": "已有·问题待复核",
+  "note": "「主位」和「买单方便」之间停得太工整，低声闷钝，接老师时距离突然变了。",
+  "sha256": "01299bb97f3ea623c74aac111973fd164dbcc098fd17502fc252ac6d9efe529a",
+  "signature": "4d211d3fb67a80d85541aa7d33fcf1034cad1a6eac25663a6fe5487f7ffe2ba6"
+ },
+ "C10-047": {
+  "state": "已有·问题待复核",
+  "note": "「来啊」独立停顿后再说让人看，挑衅力度偏低，和上一场同样降调感。",
+  "sha256": "278635f153e6e85eb782d350852913f00a5449b4c6dd0dd0875fb8b634ad74b7",
+  "signature": "39cf2e89333dcd413ccd52a6af9b71a09a1ca6c5e1cdf3a57952ee78d338608d"
+ },
+ "C10-055": {
+  "state": "已有·问题待复核",
+  "note": "「怎么闹起来的」到「看见了的留下来」有过长空档，后半音色偏高、声场变远。",
+  "sha256": "1d644a5f3fe84b6b398da7b961ccaf451c1ac6503b7c554233f83c6dac3ed37c",
+  "signature": "9965594a5d3fb0fb4fc320df682de59090f0380eb7df67f4dc090865e6ba79d6"
+ },
+ "C10-064": {
+  "state": "已有·问题待复核",
+  "note": "「扯着疼」与「今天的笔记」间停顿较长，几段断在词组中间，重听时关注自然度。",
+  "sha256": "947ffefd09a46ea83bd78b4a03842a48f3ab77b3d1f48dc35a7d46fc8cca1bbf",
+  "signature": "f8c75819e7e774e44a4fd0d84ca272091caf1282c3d3f526ced4519ceb967533"
+ },
+ "C10-067": {
+  "state": "已有·问题待复核",
+  "note": "「我这手」稍停，后半能听清，整体音色比同章报数厚暗，需和其他沈亦辰句同场重定。",
+  "sha256": "75fe248e8b8f1a1d8b8503a1f9693f06995ac790ad4868ae171c629c79e28d9e",
+  "signature": "1ec68c1910c41b5668c68ead7700a494d8d7efe51bcc4ad385c9e27350885d85"
+ },
+ "C10-071": {
+  "state": "已有·独听可用",
+  "note": "给你带把勺后停再补漏勺，干脆的两拍。",
+  "sha256": "28329a6dce1bebf2ab8c2ed6594218a001ee3642ad2f1bb7efa9440f2d50397b",
+  "signature": "89351f9941eb9993aa68b7c29355b025d76c557776912bcc19336ee0461870bc"
+ },
+ "C11-003": {
+  "state": "已有·独听可用",
+  "note": "「没封牢」紧张，别给我摔了跟上，音尾干净。",
+  "sha256": "7274295b77fcd4d801cf4c191c43e2ae6e0a4b5679089cbd2967c4bc7a9d3014",
+  "signature": "c3db5f925072a7afc1944c45c3f6860e88826ebc9763dc9566568a495170953b"
+ },
+ "C11-007": {
+  "state": "已有·独听可用",
+  "note": "小台灯后先喘气再说寝室读书，语气贴近。",
+  "sha256": "10d010e7ccab652e3caac90e172abc7076bdc756da04d5e031bfd0319d2ec823",
+  "signature": "cb5d8edf3ccc376bca03e909126a2cab0007cdf8f4532a377ecea6f5e31a6f6b"
+ },
+ "C11-008": {
+  "state": "已有·独听可用",
+  "note": "从换掉那盏讲到「闪三下」中间有自然吸气，像朋友打趣。",
+  "sha256": "19fe7a824a446dc7f910920f92d711e91b61d8c6bd237220234e9e58ee372ba9",
+  "signature": "0612e384808edf91f1ce6226b24078229551c9a9b9e08dfde7257cb421e4ff0a"
+ },
+ "C11-009": {
+  "state": "已有·独听可用",
+  "note": "「踩松了」先抢话，再说用了三年，能听到维护的意思。",
+  "sha256": "4c7376e085fa9f711d719a643e5515f0663af614b22b2ee6222759633b2bf070",
+  "signature": "15e052fa17f58121e2a4f8ad0fe842849cc3a45314c62a23ab9f077d274e3e1d"
+ },
+ "C11-011": {
+  "state": "已有·问题待复核",
+  "note": "「人来了人来了」整体偏低，第二句和前面没有多大起伏，与应该催促大家的气氛不合。",
+  "sha256": "18c5bd1d99321c8ea8d4d413bc92389610472603b8c7488beda5f26b29c9049e",
+  "signature": "952724a02bcf9e6d28a32f90777c525e6225b921bf1ec5e2697851c2250b709d"
+ },
+ "C11-015": {
+  "state": "已有·问题待复核",
+  "note": "「嫌」和「便宜」之间有轻微黏连的声音，虽能辨字，音色较前句发虚，建议复核。",
+  "sha256": "638f7c5daedc3304fe8a156e15b4c5378f3df19308f6db2540a3bbaac412b130",
+  "signature": "da4fc4d1413402f6a174629f9c52065a344a3a6e3d3d0bf8b39da80d179e0e1a"
+ },
+ "C11-017": {
+  "state": "已有·独听可用",
+  "note": "「她说」后自然停，复述语句仍用自己的声音。",
+  "sha256": "177121bffd9f9ad5f983b7cde71f4cb3b6bb0aada22bc914e3664680d20e155a",
+  "signature": "f4da18fc21a216e69a3c76d7f44b9f764763fe18e353ac3c60f98f84a15f71cf"
+ },
+ "C11-019": {
+  "state": "已有·独听可用",
+  "note": "先说算了，音量在「她就走了」下来，能接住难堪。",
+  "sha256": "2d4d8ecdb2bf7dca93f165108fd2024e3ce4cb300ac073d0bb6c67dfbfbff3b6",
+  "signature": "8795bca987172614f9bff64d18f7079e5b48e7d04ef48bfca6287930b854c807"
+ },
+ "C11-023": {
+  "state": "已有·独听可用",
+  "note": "长句「上回」到「带小孩」能分清两层转折，自嘲收在最后。",
+  "sha256": "bb3f14d90d4e77d331fe02bd03d0816f1266325e7a9c936898259fcaf2c0fd76",
+  "signature": "77e91925df4531b1c4b438976494311d9b9300707032a3cd9614747bc8bf250f"
+ },
+ "C11-027": {
+  "state": "已有·独听可用",
+  "note": "请问二字仿采访，后句打趣奖励，节奏对。",
+  "sha256": "3cff2a789e371c675e57b070fed11eb2c2f7b9de7cbf64be5322e5f5c90bf2f2",
+  "signature": "a81d9499c8b9693615264c4c8cc93b1d857b44798410b8d6eeb4d3745dd5ba11"
+ },
+ "C11-028": {
+  "state": "已有·独听可用",
+  "note": "「下次」稍重，直直答考第一，笑点清楚。",
+  "sha256": "d53fc04b92b61a4f90b3fccec16df6c52ab07f6eff972f12acfbc8255c03b649",
+  "signature": "bd1ba32235a9f44cf10cc3a0fe5054cd7ebbefb69606a48b97c6d132333bc76e"
+ },
+ "C11-030": {
+  "state": "已有·独听可用",
+  "note": "「钱又不发给我」和礼拜天喝风衔接自然，较快但明白。",
+  "sha256": "d3719a33b785ff234b3a31fac8185b5abb6724d8b71282582e100a587b396e11",
+  "signature": "391b6189672685d7b7be650a5b2e120daf8b131a6489d421e7dad0bc0b92353b"
+ },
+ "C11-032": {
+  "state": "已有·独听可用",
+  "note": "新片、在家看、莫剧透三层都听得清，仍有想参加的感觉。",
+  "sha256": "7d71c2ddc357cd37a8c59cc8c1db45b3e57a976a8f901e0d613b6e6acb1e1852",
+  "signature": "ea7a66cbfe9594c3faa73a2c8e3638b45ac46323dc6d86440d0d70decc879b91"
+ },
+ "C11-038": {
+  "state": "不合格·需重录",
+  "note": "尾部「别剧透」听近「别剧偷」，透字音量塌下去，句头共鸣也变了，需重录。",
+  "sha256": "504f57a1dcd274138df8fd51740bd5db201874fee9ee451458a81c4de2b7f991",
+  "signature": "82e081af20314281431e315f50520e1caed41215d92fd01cb31f93c1f3ad960c"
+ },
+ "C11-041": {
+  "state": "已有·独听可用",
+  "note": "额外消费的反问稳，像顺着两条腿揶揄。",
+  "sha256": "08fe1f5925f60bb5f2f31497bd4d6feac07d1195d2a47de575aec03d85089c49",
+  "signature": "8e2fbfefbcb40f0edc9cd21c9437386f98a99c4041eb2bc6692c6488fea165dc"
+ },
+ "C11-055": {
+  "state": "已有·独听可用",
+  "note": "「没风」后停一下再反问有空没，沿用早先玩笑，音节完整。",
+  "sha256": "1f4ad2fc21487d84be93c381dab949e158a23632913376bf855e08ffbe0a9af5",
+  "signature": "eadd7bbf16631c3059281e88c576d953a0c04b05eaee92d55c782cd3f7fe0c2d"
+ },
+ "C12-030": {
+  "state": "已有·独听可用",
+  "note": "「充公」故意说得很郑重，尾音放松。",
+  "sha256": "305072e4aae965720958bf4fef26b8c42be88b765aa19d3fb0cdc2fa3a2f8ade",
+  "signature": "4fd2a2798134474cbc487967795671ef12bf4353837491e3868339cdbc001464"
+ },
+ "C12-031": {
+  "state": "已有·独听可用",
+  "note": "「我要」紧跟要不要，像抢走抽屉里笔，字尾清楚。",
+  "sha256": "03232bfed78ba2368a9b60438aebf37e5d0d9e5115dff942d55d7da72464c0d9",
+  "signature": "8720ccaafea7021f02aa8de0503dd85f74be3e3905c4bfafcf8597f25e16e14f"
+ },
+ "C12-033": {
+  "state": "已有·问题待复核",
+  "note": "「报告」后男声共鸣比上句沉、反应刻意。刚才和三支能听清，同人两句要连录复核。",
+  "sha256": "cb0808a304013c0f4afdbf09a8a08fde75fc1b60c0d8d02d0ef6927eb3d11ebb",
+  "signature": "ad707a74debb515116eb14074307c367a63afaa5cdd5c643c737d63bdd66e72a"
+ },
+ "C12-042": {
+  "state": "已有·问题待复核",
+  "note": "「听说我的作业」的音色和 C08 差别大，上扬和拉长很显耳，需统一陆老师声线。",
+  "sha256": "1c0ad86863bb95fdcb645bffab7966a8b7360e3f871b713ba011b9202e351323",
+  "signature": "05f9fbd50118819b8cfe13d942579e418c1f46646e0f3e1be64fd3ce8cb7eaf6"
+ },
+ "C12-049": {
+  "state": "已有·问题待复核",
+  "note": "「免作业」有逐字点读感，尾字偏尖，连上欢呼后看是否过亮。",
+  "sha256": "9eb363c51a986f7e96dfd3343e63aa90d06a56f74c4eceeee8e5560a364294ca",
+  "signature": "e4d2208e5440ad81508188142d75d48a3e956c938dd58d6c1ef9860236767e79"
+ },
+ "C12-051": {
+  "state": "已有·问题待复核",
+  "note": "「哎」和「哪个班」短促，后半声线突然偏稚，和初次登场连听不稳定。",
+  "sha256": "9514dab6b3115f936a1b8b01c0ec07226342a5bacce85ae23945a3a28bf4e0a7",
+  "signature": "93046121fa520a8ca3d19dd9148cda3feda5c673afa89c8dd074586f44b69131"
+ },
+ "C14-003": {
+  "state": "已有·独听可用",
+  "note": "让邻座挪点，简短且有方向。",
+  "sha256": "0a5e111ecbae5088abc84ea53ef92ffca32a25177a38473e0dcc7f74cf2816a2",
+  "signature": "abcadc2888e34613c33436e4283977e1c1bf4463c0d60a7235d50e5c77a9c90e"
+ },
+ "C14-005": {
+  "state": "已有·独听可用",
+  "note": "「齐了」到「自己的碗」有个自然回看，声音清楚。",
+  "sha256": "f1be5bd72819a18eb1bf994d0f8432ac49d90f09b2924eac35a8b885e66ff47c",
+  "signature": "9541024cd48538c8b5da175dcb593418a7e45cffef9f1799d0e1886fcbad9ccc"
+ },
+ "C14-011": {
+  "state": "已有·独听可用",
+  "note": "他没来三个字收得轻，保持了平常说话的距离。",
+  "sha256": "e6ed4e8ca2ce09b4e5aa86c2af10d1599ce97553ab6e3d684545e32a720247f2",
+  "signature": "44f219a79b0303611e55addc6306d31cfee6710b261cec369dd357e7af0515b8"
+ },
+ "C14-014": {
+  "state": "已有·独听可用",
+  "note": "「去年暑假」后有犹豫，听说过吗轻轻问。",
+  "sha256": "e5a2f1b28151f5a1b050b421463f3fa0bdcf54fdf0100e562f734aef72bd10f4",
+  "signature": "c452099a7aa39534b2eea23375d04f3baedbfc8690fb4964419cbe307b7f2f12"
+ },
+ "C14-017": {
+  "state": "已有·独听可用",
+  "note": "人名、借钱、还款约定交代清楚，没有抢情绪。",
+  "sha256": "df24fceefe0a3c5029519bb6a6eee83f1b4968e3ecd1cad39bdec8c37aafa50c",
+  "signature": "23e07cd2eb3118bc11d826ed6ab4adf2a2a8aa8071ed4d222b30dd8dbebd408f"
+ },
+ "C14-018": {
+  "state": "已有·独听可用",
+  "note": "几次之后停，威胁的后半说得稳，音量不夸张。",
+  "sha256": "ad49a91f6b1bbb13145602c3a3240fe90fb5be655df5f2c5397fa412aa98bbdd",
+  "signature": "e787cc7e4804ae2149132303b2ca7c13a6311917daf30c4d3dcc109ffac8b06c"
+ },
+ "C14-020": {
+  "state": "已有·独听可用",
+  "note": "「你在吗」自然嵌进叙述，怕他误解一段慢下来。",
+  "sha256": "a2eba1f961d1250e8d609ecc0d19400902b471ed7533fc9a372c6c26ef8d5aaa",
+  "signature": "724f05430a98d4c1742543bf2613ac42cbea5205d907e4ede1845b9f9c021a74"
+ },
+ "C14-022": {
+  "state": "已有·问题待复核",
+  "note": "「别拿我的事」力量突然很大，接后句轻声时音色差异明显，建议核一下距离。",
+  "sha256": "f39d19fe7847a4d26595872e01da75ceccce0265481ff79a5108e760e372e220",
+  "signature": "fe919e3e0a7adb8933eb41ce4e5c7314e70dc2ea28a7debb6c0fea393f42a5af"
+ },
+ "C14-027": {
+  "state": "已有·问题待复核",
+  "note": "「嗯」很轻，「讲完了」尾音却有些上翘，和前面的重话需要连场判断。",
+  "sha256": "67804392444be32fb14155b5bb697ddf19fe864f4bdd60a50e26ebceb1b5ab1b",
+  "signature": "42754e46dbd13019940c2d3b7bfaf394276bf0cce9aaa9c2855f097bbb5849df"
+ },
+ "C14-030": {
+  "state": "已有·独听可用",
+  "note": "再叮嘱不要学给别人听，开头犹豫，末尾清楚。",
+  "sha256": "e34a08e65309b6c967194478571337967d69e38f3e8e93821367c68e2b2f05c9",
+  "signature": "15ab51bba302585e611373e970afab62bc14b6bfe63b2847a3920e9cf8187730"
+ },
+ "C14-033": {
+  "state": "已有·独听可用",
+  "note": "提到可欣和指甲时语气转为日常，剥不开的剥辨得清。",
+  "sha256": "a8c705e0f04a76b93c52d3fd0d654a7247146e6abd600814afccd77e8959666f",
+  "signature": "12b47766c4fc012b12565a3b2e420893190438354655339c199d509c24f780b1"
+ },
+ "C14-035": {
+  "state": "已有·独听可用",
+  "note": "先说帮忙再给具体要求，后面明确自己会商量，长句接续合理。",
+  "sha256": "591bd77a4e7ebca3ff51a050550713c5c76c9660d2eaf6c9576cbca38da44140",
+  "signature": "0c21014181b1874da3453c03cf22515fba22f1f3f71fcade34f617a382e13284"
+ },
+ "C14-040": {
+  "state": "已有·独听可用",
+  "note": "「走」先轻声招呼，后一小句柔和接住朋友，不抢戏。",
+  "sha256": "05e68b95ba79cd02184068671733cb8be6a2d933e8a5cc6d736b9139f6133810",
+  "signature": "2484172c50a164e698add3c4c107e675f317648769a38502f03c164584e58844"
+ },
+ "C15-002": {
+  "state": "已有·问题待复核",
+  "note": "「我的左」声调特别亮，喊话用力，与历史课初声有一定声线落差。",
+  "sha256": "ff2ec3142b1b0f6a5d00462f83127324c0c1204b83eb6c91780f63079c290f9a",
+  "signature": "827a8db1b2f7064e0e9964b9a414eae1da6e3b980ab2c85aeb5f0841560f8cc4"
+ },
+ "C15-005": {
+  "state": "已有·独听可用",
+  "note": "「就我一个人」的骄傲和下一句的熟悉劲连贯。",
+  "sha256": "3d478659128026cef3f5fee494e864faf4fa84d12e84c67dc60d2d113ef3b0b9",
+  "signature": "b2a42d631712f6e4ed60cfe64529dabe63ce992c5dbd5842d503302abffbffac"
+ },
+ "C15-014": {
+  "state": "已有·独听可用",
+  "note": "手机给我稍停，再问要拍什么，动作清楚。",
+  "sha256": "6e1c1113ad27965afbcb61f7aa9c7c3190e25a52403b87a7dbd00235e0805cbe",
+  "signature": "6eedef4dddd8d71f3d472be05444875cfa6c28bc2d995e7eb788be6429bff3d8"
+ },
+ "C15-018": {
+  "state": "已有·独听可用",
+  "note": "「看这边」字尾提起来，适合接快门。",
+  "sha256": "591ccecf4e384db27d39a69b19467bfc6cb1ed49c85f02900577f5c237859fe7",
+  "signature": "2ae27712e8d57a7b9504a34e5f0c4336d57032a18bab9c95b5134ed664168d8f"
+ },
+ "E3-001": {
+  "state": "已有·独听可用",
+  "note": "问历史书时中间留了想一想的空档，友人称谓感自然。",
+  "sha256": "b55e77d950d960581b13695c518c249b9bdf41501f0da66367fd0a3fbe022660",
+  "signature": "a9b93238f191df82f7b1e184e1821196024ec88c48a070111358dc2c7f13685c"
+ },
+ "E3-003": {
+  "state": "已有·独听可用",
+  "note": "「不干净」接到水仙，再补我画的，断句符合徐嘉诚的小幽默。",
+  "sha256": "3d6bdac9e0b96aabeca635aefb3caeddfff98fda8a95b912ae1cd0ce801e7a50",
+  "signature": "2525345609b9727c444827bf3d8e0ab290e87192021a9708566f41dd7f12a297"
+ },
+ "E5-003": {
+  "state": "已有·独听可用",
+  "note": "「值日组长」有点故意的腔调，第二句转回老同学。",
+  "sha256": "9b8fb02cc0a2e3c56d32a3681b64239a97c56849b3e9885e203d927f8cff5b89",
+  "signature": "359b1c9f072a3be38317633e802b2e82ef678d6feda8c8f204b584c2a276b831"
+ },
+ "E5-007": {
+  "state": "已有·独听可用",
+  "note": "等你这句话接得快，笑着叫人示范，呼应第一年。",
+  "sha256": "25eb6d6d82aa2f9ca24f76e831e3d1150d4afa148e4f126f622d65945be048ef",
+  "signature": "a831ea657d46cdb048637be871945f5b901aeaa8015411c688d7ffb0da2e878c"
+ },
+ "E5-010": {
+  "state": "已有·独听可用",
+  "note": "「橡皮」和「轩」讲得明白，笑点落到最后一字。",
+  "sha256": "43423b9c08a0d79ab4af2bd9badb6520b02ba919f5568556bdd783ea24e43b2e",
+  "signature": "8062376e712489febb509fc7f9ad5dd326d3df3ac094713d657fcb86b69c2bf2"
+ },
+ "E6-001": {
+  "state": "已有·独听可用",
+  "note": "「走不走」爽快，带冰水的好意跟上，音色稳定。",
+  "sha256": "a9867b25442a7c725d064c181e6f4dec413955707d8390528cb12be2a5f1c2d4",
+  "signature": "4911be1fd7589cc605a09f2a9452333568d89253ac4507a2606224e9b9266ef7"
+ },
+ "E6-003": {
+  "state": "已有·独听可用",
+  "note": "「真喝了」是逗人，尾音轻松，没追问。",
+  "sha256": "9d1ec742bdf2aab6118e5133f84f4f5034b028f5ef5596a2645941079b1eda5c",
+  "signature": "9547fcc6fd5a5386f02ce601c362131f156a61b7619f3cbc70a29eb16b9d1c04"
+ },
+ "E6-008": {
+  "state": "已有·独听可用",
+  "note": "「又买了一瓶」说得很近，往里头摸留气，适合作为便签心声。",
+  "sha256": "89a215915697048a157176376020262291437009c3b6600112f59c411971e6d6",
+  "signature": "70fba2823dfdd171ffabcaf8f9044d86e3e9095d9d104219365ca6edb6a4cc73"
+ }
+}

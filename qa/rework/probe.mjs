@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 // grant new answers, edit browser storage or reference legacy sprite URLs.
 export async function assertFrame(page,frame,{settle=false}={}) {
   assert.ok(frame.shot && Array.isArray(frame.actors),'需要新版构建的镜头和人物')
+  if(frame.shot.introPath)await page.locator('.action-frame').waitFor({state:'detached'})
   const state = await page.evaluate(async ({settle,id})=>{
     const current=()=>[...document.querySelectorAll('.ensemble img.actor:not(.leaving)')]
     const bg=document.querySelector('.cinema img.backdrop')

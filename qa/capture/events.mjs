@@ -12,6 +12,8 @@ assert(dir, 'node qa/capture/events.mjs OUTPUT [URL [bed xu qiao duty truth birt
 const events = {
   bed:['C02',4,11], xu:['C01',0,31], qiao:['C07',0,22],
   duty:['C04',0,38], truth:['C08',8,58], birthday:['C13',0,71],
+  dispute:['C02',12,33], office:['C05',12,37], othermath:['C06',44,55], teacher:['C09',0,14],
+  stairs:['C09',15,42], classroom:['C09',37,55], monitor:['C10',46,72], dinner:['C13',8,71],
   street:['C06',17,38], camp:['C02',0,44], smoke:['C02',4,6], choice:['C08',33,38]
 }
 const list = requested.length ? requested : ['bed','xu','qiao','duty','truth','birthday']
@@ -195,7 +197,7 @@ async function take(browser,name) {
   }
 }
 
-const browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,ignoreDefaultArgs:['--mute-audio']})
 try {
   for (const name of list) {
     try {await take(browser,name)}

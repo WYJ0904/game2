@@ -1,0 +1,91 @@
+{
+  "edition": "180e590fc87c8b95",
+  "takes": {
+    "C02-009A": {
+      "signature": "d3897600ad828e78c8078a7fc70645f96acceb150e79c4494bb960d2082429b9",
+      "actor": "Iapetus",
+      "who": "军训同学",
+      "source": "18f058b25846f82923e96d335b21fb8320d57547432a03215067406000186ad4",
+      "sha256": "2624892b35200ee9622bdd44d5fa19fa54e65062e429dfb44ce81a90929c4a0e"
+    },
+    "C05-003": {
+      "signature": "6422730ded34f9a3bd1c376753e5deffba84545ce01cec58066a343b389e7174",
+      "actor": "Enceladus",
+      "who": "林远",
+      "source": "60b40e97acac8b95e8ce7b276e68983c0ec155347c3ad21747a093b8bbb72e4a",
+      "sha256": "882767d40448df4d0f8cdc4462977f3719e7936dd6eaf77362b28110950fd88c"
+    },
+    "C06-018": {
+      "signature": "27c995c93bcc5edb4b9b9c562be3f916eac361e092d5fa0a25da5f5bdf0534ca",
+      "actor": "Fenrir",
+      "who": "周子轩",
+      "source": "8ba5f7074474b8c84e9ea7ae612e3a95f33cf4d3e4dbc35b846773f929768e2c",
+      "sha256": "a3f1a939307c39d8bb27dea139039f9a2b2aed6797835cfc1c153ebdd506a32b"
+    },
+    "C07-041A": {
+      "signature": "df59b0bd43e90f19f25fd38afb0bf33086c9d3fe68eb35083b9a7122b51e5d51",
+      "actor": "Enceladus",
+      "who": "林远",
+      "source": "ed66ea5f238e8eae7e5e04def74a40be2dec6d0589acd4d211e44eb182ca119b",
+      "sha256": "69931e61ab76e4d44e7283d4f52c7c7b1a5ccb826f936728183b6b3ed1ad45ca"
+    },
+    "C07-041B": {
+      "signature": "6976b591904b9c173c51b1739a988104f3597eda8223d6878ffd693499cd9afa",
+      "actor": "Sadaltager",
+      "who": "顾明轩",
+      "source": "7d91357524308fb21666a6f442b00ad55cb11c8d146f885856abfab7981ca833",
+      "sha256": "1bf8c4d0ae4790606e38b739f3485d1540f86b37de248aba2be4052631d2548a"
+    },
+    "C08-014": {
+      "signature": "1878f88d7bbd63545ccd76e940217810bc5eedea30240826c146b210e00b6738",
+      "actor": "Zephyr",
+      "who": "乔宁",
+      "source": "90fa65a497c5cf8d93721a783892ee7139f3e75b2dba77e171d0dc67622fb690",
+      "sha256": "72ef5e024cffa4e8df8d7e9779b0234209c862e571990b9c5421534e33bfdeed"
+    },
+    "C15-029": {
+      "signature": "2f67e5cb157247b85b2e37023f644e5fee68eda0675975d6732c731decb2b441",
+      "actor": "Enceladus",
+      "who": "林远",
+      "source": "a35d331307b6d23488eb0f2cd640a0ebcb52d634198c2532f371d1d4a4f3c2f0",
+      "sha256": "abe7b311b769791cbbe1b3bbb3948b7f4d0f13e0c4c6ff7a0809fab5f7228d8c"
+    },
+    "E2-008": {
+      "signature": "37d8c23f391e2752666007c1fc414adb012d9d630577c017ab504f1170aa495b",
+      "actor": "Zephyr",
+      "who": "乔宁",
+      "source": "eac91d25ee0a04f53de1373e7dccd8ae6bfaaa7a9e8a801facebc9729f929f2f",
+      "sha256": "c4ae628ae7ed22a7cd8c36010793e4e9ebbc86d9b058ac69a2cd941f996f3c4a"
+    }
+  },
+  "levelEdit": {
+    "id": "C06-018",
+    "source": "8ba5f7074474b8c84e9ea7ae612e3a95f33cf4d3e4dbc35b846773f929768e2c",
+    "originalMp3": "d8b2368026e5ba22c8717e1292147cab3a8beca1d0d14565513b9de9b660873e",
+    "sha256": "a3f1a939307c39d8bb27dea139039f9a2b2aed6797835cfc1c153ebdd506a32b",
+    "gain": -1.18,
+    "envelopeMs": [
+      1000,
+      1025,
+      1224,
+      1252
+    ],
+    "db": -48,
+    "interpolation": "raised cosine dB",
+    "frames": 237120,
+    "before": -32.69,
+    "after": -81.89,
+    "encoded": {
+      "sec": 4.94,
+      "rms": -20.96,
+      "peak": -2.44,
+      "active": -18.88,
+      "lead": 0,
+      "tail": 30,
+      "head": -32.34,
+      "end": -51.84
+    },
+    "LUFS": -20,
+    "truePeak": -2.4
+  }
+}

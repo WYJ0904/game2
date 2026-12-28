@@ -27,6 +27,15 @@ async function json(path) {
 
 async function prepare(action,value) {
   if (root.inert) return
+  // Unlock inside the initial gesture, before module and script downloads.
+  let audio
+  const Audio=globalThis.AudioContext||globalThis.webkitAudioContext
+  if(Audio){
+    try {
+      audio=new Audio()
+      if(audio.state==='suspended')audio.resume().catch(()=>{ /* Retry on the next gesture. */ })
+    } catch { /* Playback is optional on devices without a usable audio context. */ }
+  }
   root.inert=true
   root.setAttribute('aria-busy','true')
   try {
@@ -45,8 +54,8 @@ async function prepare(action,value) {
       json('./contract.json'), json('./illustrations.json'),
       ...[1,2,3].map(y=>json('./story/y'+y+'/scenes.json'))
     ])
-    boot(root,action,value,...data)
-  } catch { recover() }
+    boot(root,action,value,audio,...data)
+  } catch { audio?.close().catch(()=>{}); recover() }
   finally {
     root.inert=false
     root.removeAttribute('aria-busy')

@@ -1,0 +1,614 @@
+{
+  "edition": "44708e055632040f",
+  "manifest": "7a52eef4b44be7bfe669fc9e92bae972fd7c6bbb310e2f729d98dc1014da155f",
+  "takes": {
+    "C01-008": {
+      "who": "徐嘉诚",
+      "actor": "Sadachbia",
+      "signature": "63e51528e37550ff88123765299198948c5ecae870e8a0124a464fb0b1c7bf48",
+      "r5": "ec4513d729c7882080c7eb033335cae079dc67ecf46726e43425d5ff0d18610c",
+      "source": "c883059671f6db6a548fa9655735b41f808643f74f1302360df8d2f02b2711fa",
+      "sha256": "747f5391117c747816862e2388796946a8ab39e13aa38b91bcb1c3a3849e3999"
+    },
+    "C01-012": {
+      "who": "徐嘉诚",
+      "actor": "Sadachbia",
+      "signature": "6dcb8d20681a17e00bda2e3b33b2349a8bf40c967455259df89fd0c4eafcf3a7",
+      "r5": "000c5d8e87619aa15b275e2fc0873cac3548b84eda2a5d298a40fd530a59e65f",
+      "source": "4697a03ab11d6cf6eee873f8b970112d3729f1b1b8deec5b8374e3028b266523",
+      "sha256": "f7fd42eb232983a9210daf70b8f494e177f4f04c8bea47dc78d9039fc12e95d0"
+    },
+    "C02-044": {
+      "who": "陈浩",
+      "actor": "Alnilam",
+      "signature": "d492b2ab1910cf07fbee4ef0061967a240140ba5ab480f5fe9c25e25372f6ec6",
+      "r5": "98c1bb5e25a15d4bb7d780ee47c81059e3acd8adfb82f1c4cd0a2b3e60934554",
+      "source": "db61c8c56f1f5b9a6d90b3e1cc658fa7eeb179d3c25e4b591c315c9cbe188d00",
+      "sha256": "220e0834bf3f4623077401fde66f242dc3827afc84600f96bd1c43ccfbe5abaa"
+    },
+    "C03-009": {
+      "who": "徐嘉诚",
+      "actor": "Sadachbia",
+      "signature": "288c98df0ccbbdf964619d7ff0884c5584eeaf2d1cec122120449b15fc473f0c",
+      "r5": "a68a13e170dc3e1026b93b1df1c139be060827b1ca2ec75ae38706e6186cc5f9",
+      "source": "81a3719fb2271a4701123fdfebaacc553971ff8db151a02f0df5a94e40662581",
+      "sha256": "3f366eeab3bcdc91154bce7964d8206949514677138274f6f5524bf624469aa9"
+    },
+    "C03-013": {
+      "who": "徐嘉诚",
+      "actor": "Sadachbia",
+      "signature": "a3340d960d9f33cbee81c9008862353902bceb4445024e366ef8b8fd5f6ad287",
+      "r5": "511e5750276becfbde102dfb65cf905fd84227b8d91bfc764f4dfb36de9eca8c",
+      "source": "dc13744d4ce6f61e78945512834f1d46c45b2c08263610ac53ed363af8a959b0",
+      "sha256": "46974362f319b184683556c828838bbfb7985e612f5cd9758b8965ee400e556d"
+    },
+    "C03-031": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "e606fb2659424f43c04775178e188adc9e0121417adad225c42e47371b22017f",
+      "r5": "73ec7337133083660928b3fec0fc47a9c60860bced1ad322d5f606323709d0a4",
+      "source": "d4c2e1a66d9ca21464074a5738b3c48e6fb961f9770c8a413fab5fe432b6e4cd",
+      "sha256": "aec94e332e6c094be75f25fb60083c46937a4f623b292c7011deb383ad13867c"
+    },
+    "C04-004": {
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "signature": "18c5f392c7a62454be1b0bcecf4e6d6078a95a6857a044e2f0b534a281876004",
+      "r5": "2452d3c998522bf9d33365f035988e1c5b7295c2c6793d46e21cbb98275b2a26",
+      "source": "c4650ca8bf2ae60f08f31c73a8f69f8153c1a553170c4d64e2cdbacf0846f1df",
+      "sha256": "9e6292b714f2ddd8933c9f366f3f98050554640eefd9c1c7ab28b68c801515c1"
+    },
+    "C04-014": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "b54c1f6fe9533f9ca9e8ebf458fc41270fcbf77fcbdb8c7e13daf140960ef476",
+      "r5": "923c8268ec90cc123e37c5d4edd99b4f185665ea915745fc1cd4c3a0f380355f",
+      "source": "d7ec6abc0e2af5583f9a35bfe3aba980e1d43b7c760f0eb1f0d77d9d6db4eeda",
+      "sha256": "0a609309b2c11e07c935378f22ede5f7bacc28d33d3444cee02901ddfce9bf70"
+    },
+    "C06-006": {
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "signature": "dbdeecd9dcc22e2b116f43c9886c222a3a693ade60cec38db68217bb57daa509",
+      "r5": "4e66f18c8ad9c514ab3149f9d644e44e7a62e1dbc5f08f4227bbbf56f79b3ae5",
+      "source": "be68a541b3ea77fd5831b1f593d26dfe5c4ca28f041361d7e5226f8af78ed0eb",
+      "sha256": "2cc8ddb702c86f973e3911b974e25d972319e9202458a0347354e05040dfd116"
+    },
+    "C06-008": {
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "signature": "0393ebaf36ebaf8a97bfb203f8571bc9687683dc19550cd6a406d47fbbde1452",
+      "r5": "a05b21aff2b9cecb5c1a7ade66dd71ceedc64b69f1e748bb66d55422abaa0d74",
+      "source": "069cb71e02dc5a572941ff68122892fa2e47e1942c576c4794926dc9c2888ade",
+      "sha256": "91ac75e590270de81519c07f4e5b4c3356da7bde067fdde3a748c7a51f2d5de8"
+    },
+    "C06-010": {
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "signature": "10fe2b0fb2fdd133e01fc0d1e71dc17a786171d49ef3ec640e83dbc2960ae8bf",
+      "r5": "7abb41431884f8536848776d03c0fc5aef6634d82fae05e7b361cdba0ffa9671",
+      "source": "873c5e360d1dbb5131c6bcd2875d70b2d93569c36b748323c515906768d5de62",
+      "sha256": "c6bc24c48944a9056006d25efa90da782535c727d7dd62a1abfcd86a81ac36dc"
+    },
+    "C06-018": {
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "signature": "27c995c93bcc5edb4b9b9c562be3f916eac361e092d5fa0a25da5f5bdf0534ca",
+      "r5": "599b6b87b1479e091fcc78de38d57ac9b6cb1b10db511e69640cb82c713a3638",
+      "source": "5402bb5dbaf0baff753259f6fdd8c2b1ae9016b657e7f9d3d7d501a67d93befd",
+      "sha256": "98389f7cfa0e2bfda8e7fb1ef5fa1cbe7627f2994f635006ba1606f241b8385f"
+    },
+    "C06-045": {
+      "who": "沈亦辰",
+      "actor": "Puck",
+      "signature": "6d1299c0815f3df4d5faeaafe5b0ea9a8c364fa88ecee21e6ccfe982611affcc",
+      "r5": "fcc7a4b25eb805d9a36bbc135fdc5027b109ad7a4ca088db0bdad75a2fb1ce2d",
+      "source": "b2dbbb62cba890d137368620ce3578644dc9f28a108df543d2dcb84e51038410",
+      "sha256": "bbb18d1cf641eccb2419358db7bef685fd5da4b3b646d04136c8300de137991f"
+    },
+    "C06-063": {
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "signature": "83b7f5582fa485f1228301e65b7c65e71b0b747379fff4d3eb1a3157ba42adf3",
+      "r5": "2b52677c9b7a569e8b176da0eaa2f77b70d7290a9e4831a86b4bcb5e37b70d3f",
+      "source": "e5ab2da657331c76ed88135f260d8f1d596f3cc2dbaf1e0e71efcfb425d4455d",
+      "sha256": "dec79dfd870cc210183c060bd503d0b28674b8323c3078184f4ffcb51b371f1d"
+    },
+    "C06-064": {
+      "who": "沈亦辰",
+      "actor": "Puck",
+      "signature": "0b9d089d4753db15dfd345989b74fd632ad290847bf9aad78640d8940a97a472",
+      "r5": "de5e8f5b19b140c848de93cb0e25829d08f93a09e0aa3ac5e791b54fb099c9b9",
+      "source": "e2b537ec4c32bf33bdd3671ea687894149d38cfdd11dbd436abbf11b01958212",
+      "sha256": "2afc1f4014fbfd0608903cf225d0f5de8543e1d3d3eac82986d3f57afc165858"
+    },
+    "C06-067": {
+      "who": "顾明轩",
+      "actor": "Sadaltager",
+      "signature": "9a318c83385b89e56ffea7738683848314134db64afcc616e1ccedb34baa02fc",
+      "r5": "4248bbf80c0efa8dabacc961c24dc3e4a7876848805e1a49acfc97135979a9a1",
+      "source": "6866e3203588475a5b75e90ae159ca6923e53d275c67a90cc39050268b208855",
+      "sha256": "b5a43b6f304e25c34cc5d34a2eee160bf50bb00abe77a96b0de13d6be0a800d6"
+    },
+    "C06-072": {
+      "who": "顾明轩",
+      "actor": "Sadaltager",
+      "signature": "ca4617f68e724397de99b8a8d5ab6cba483dabe17ca1345040df89923447d463",
+      "r5": "55b5b6422d040d996d152d231dc4c1b5227e35eb4fdbd56255181fa3e0d1b6cc",
+      "source": "00d1d3dd65227de454f3eb5c4b886564213e5301ddfc178defc907b7e41015e1",
+      "sha256": "6a86de57e45959d9e67e95cc1acdeb9dfcb9e23b30d33826ad06fa157d0379be"
+    },
+    "C07-017": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "18a13caff08aee82877b0acc0e534b1e84462f1114bc7fbf9379ce077dbd6b40",
+      "r5": "65ae2fa5b54e187d249cb80a0041a94a787ed25de8ca2097624f734e68b13935",
+      "source": "8adfaa2865ad27e7fab1278a60a534e3a2a02897aa70d16bfe612b73669884ad",
+      "sha256": "92e8d4dfee487ab05c08fc30f4215aaa0ea134a93da5d9ddc527b7bb06173f90"
+    },
+    "C08-005": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "ab0338c745f67c740026450445fdd755584705db1050e50f645adf916d32484b",
+      "r5": "6eec517ef883103d94117c59668dc3374d73c18eb606d7d99e46cf481ab28138",
+      "source": "2725e5b25d989dae1bba32fd00f2d5ac91aefe1296255d9fc5310c43f147b1b5",
+      "sha256": "e795ba3e3965da0b19c8aae7f8854c1e16ab8e74a1ccb9d57b1881b5122d5094"
+    },
+    "C08-006": {
+      "who": "陆老师",
+      "actor": "Vindemiatrix",
+      "signature": "61c5f70d89d0a139e23da0995a306d6cb368084705f3d3c07b443f8cd42a7618",
+      "r5": "11007ce0c69a4eba5720e1b24890b6515a1e83374bb3bad1d4b542afc4f7fbb3",
+      "source": "71271c9aea0b8f84f517010f7730aea617168f4f99d990df3907cfa4c24e7436",
+      "sha256": "b415ea29f324043bda83869edc525cc7775e2abfe54613be947af90696a7bb8e"
+    },
+    "C08-011": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "8db522fc63987652b59fdc1fee179d9a0ab64b8dea96e59d5155e8371d922a5b",
+      "r5": "d0282563f25f44c0d48a6696d3fb9247b096067243f194d5816002f2fb60b5d7",
+      "source": "fe136865bc92593bcf20e0f4fcece73187d42233d0a7b56759f4fc677c975a95",
+      "sha256": "2e66e2a00f0964b5372ec15b9277087fdd1dc67ef914292eb776d135156aca84"
+    },
+    "C08-014": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "1878f88d7bbd63545ccd76e940217810bc5eedea30240826c146b210e00b6738",
+      "r5": "c54b9085577779f888c95753a0485da00efeedd86cfa70f6c766222e8ad05b93",
+      "source": "abec2df0b200082bdb1374d231af5af8ddde4a9291d7cb20e49155b795dc90f5",
+      "sha256": "24707ffb3d10fc42997336e690bca4e9df3a2834012946d58bfb18b94a132309"
+    },
+    "C08-015": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "a7b5f2906a1b8d0c1ad63fc8a385a43b66fbb0c47f3dc09d45489525830ea8a2",
+      "r5": "ea2caaba7e5cf27b480addb084d053b36dfdee88c33ee6743bdb90744b29855d",
+      "source": "017046115fb1491e4419d1565d16959d6ebd400426c2e0731de72a8ebf796dba",
+      "sha256": "389c0699393669b475d8c7a30ca260075ce0ababbd44b3a6eea83e951b445691"
+    },
+    "C08-017": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "4d5cc9335bb2f92a1409d2d717530ce4f5ad3931fa12f4b2fe59cd2845c14772",
+      "r5": "848b1f2ce737605e4ff8fc07c8b943ebbf0cfdcaeebbb5557b2aeec8c6fa4ea8",
+      "source": "84a7cb738863c696b6de19207b4cce15c640bec3e412c6edebc02b54076e78e2",
+      "sha256": "a5e32de195485494e40070708841f93fd96b8534fa6af850f86404677c98c1be"
+    },
+    "C08-019": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "e58bf4553057bd7a78c6cd1bf06919c326407e1f7e9f71a874b7654e100a1456",
+      "r5": "74bee13df4d3c3caf83f705e50b0192601801f6a23c05a49ca8cd5f010b2f1cb",
+      "source": "13981d1bc23b7f59e6ff75a8b0ebb9769e041eecb62d493c9a6de720c7ab13c2",
+      "sha256": "bc127268d618b7beabb15640b0422cce9252515b21259e77b80a7c8d048f7e09"
+    },
+    "C08-045": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "8037d32865360cac437691460ac423bd4bc8e79d7eb257df1413c2540f786fc1",
+      "r5": "95cc4d886bb553b717db55c6bd7bb66e0213ce4838993bd075f6f9c67ff48e54",
+      "source": "058b0f2012fc17ecf7a9619b4fc4c4f8fa5c1acb8a7455d852f662e9c44155a5",
+      "sha256": "4bdbb53481188604eb9c044ba5654aa470a1b6a5bca4a41a0e0b8c9807a2d5eb"
+    },
+    "C09-001": {
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "signature": "09bfa7cd94dc76ae435fa4c0ec670a69cc975ccb3e42d34da97f4d77b7a95ab0",
+      "r5": "9ca2124c0faad3450f72c2920966ae70a8b4ac6a6a55f7ef752da11fb15a42fc",
+      "source": "562e103229d48cb2f30c73f09147246070b8ebab09ce6c21f7fd2abb9d400d15",
+      "sha256": "0cb0f9aa5ebe682c945bf702066fdcb047ffa64be038c96f68823a9715b9109d"
+    },
+    "C09-009": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "d3185ed680acdb3ca77bf6a5c26a96f900c60c8b379129b06f97c6412523e7b7",
+      "r5": "52e91fc1636ffbd0f603846fdc4b0170ecaddd8cd47995970617b01e9524b8cb",
+      "source": "987507a890c9e056f7fe9fc31da174d5ae65d2a3184c955ef52adf41fd319b0b",
+      "sha256": "93568b4eed1500a03d196faf52aa3a5d14ccf857633ad6431c5c0c65748e031a"
+    },
+    "C09-031": {
+      "who": "田径队员",
+      "actor": "Algenib",
+      "signature": "21ee9690dc3b6b0957d538abe79890f4b796a0e3254099b9b270269418bf1f2a",
+      "r5": "93aed05865265c27159b50f1b7021d292ea0f8ee56c49be183feee333ed9926e",
+      "source": "245859f50fe572a6a129eeaa375d5999c4a7a7191a361b78af3d1c102a1ce99c",
+      "sha256": "0ee75843247b223491004ea9efb419e0a8743c88568617a4cb765117c96dfd2d"
+    },
+    "C09-032": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "8b42e365252eed161737bfe8b726f366d8fd0911a4a9519fb027c8d71cf3aa27",
+      "r5": "f0f64c334866b4fd22b9aca7f44e59babb06664495e43e01217bcec1d15f85c3",
+      "source": "db86321eb5a023738fdba7b6e71850ae2d3b794a7074a7acfd921aa01ccee8ce",
+      "sha256": "ef1c31ff78e547c16ee6f8f2a22153062b3965f83eaba97e8129edd37872fff3"
+    },
+    "C09-040": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "e83ab306cc70c48d1c6d9f4cc8dccb8945ed13511f40047a33e84e72cf0e34a6",
+      "r5": "b505404db0f75695616fa59e60598bd8bd3dc10b230d5770d2603fdb4ce9a3b3",
+      "source": "fc89c519fb190d3381f3d899996ccb1b33f4bfd988f8306b0765d8cc555701c8",
+      "sha256": "f22d021fe099dba481adeaa36ea4f614e13d7b3f11fc3d7a1d2dc822e2579656"
+    },
+    "C09-042": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "9e3a2b5cc7ecc297028b910ec73cb98b1595b571caa253e9b701fed13eb21411",
+      "r5": "6b56fc8515213627c2c83e7d250d7750b7add888791e4b98408a306ed2767d53",
+      "source": "cea8443bd9ab3d334fb3a3dbc4ecbcb3e32c82e37ec1efe300adb64b20c936f8",
+      "sha256": "4e88c9d41eed9a596edfffac627f54c4c18fa640eaa11590e57fdc68a5de4f20"
+    },
+    "C09-043": {
+      "who": "爸爸",
+      "actor": "Charon",
+      "signature": "b173a72e85bf1268adfb199b2da4e514f5cc0326380f2d80135c0b0b4d61cc36",
+      "r5": "af9bb12479f924f3bb1ae2d4da251dcc91d4333ba8be014d0edfa83126030784",
+      "source": "d66eda9f7e49b752d0b87ed47423b0abf89fba25c78c346ec2b1fa7478544f22",
+      "sha256": "4e815afa3dbe38295c87b3a47d9dd42c90d8849cf0480b8f62ea8f1702d69a0f"
+    },
+    "C10-008": {
+      "who": "沈亦辰",
+      "actor": "Puck",
+      "signature": "4d211d3fb67a80d85541aa7d33fcf1034cad1a6eac25663a6fe5487f7ffe2ba6",
+      "r5": "22b72238d70aa2755cfdd2acc039565d5c6d6400271698c83b71ba2a5f3aad63",
+      "source": "b2e3db96a232f08d3915b3cee003e2f5a2edb809d521c354a22e894946fccbb3",
+      "sha256": "b7eeb93e948ccf2c1ae59b75709f98667ca402e1bf04f6543a9e5480c4f43bde"
+    },
+    "C10-010": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "acf052abb5a97c50f7d62b18f3e707235ef9805a0a3755636deafe219db1f141",
+      "r5": "be1d39e4c596917cf6fc3df74491eecc3aecf52780b4b4dcbe3d1d24276ed3fc",
+      "source": "322b2ec16e0de4cb0b086a0d1a64e3164bf62aee689e50a3dcaa0200156ba522",
+      "sha256": "897e0bea1bb363b7ef909c2d743bbeec454e400a5f89742193bba959ec053dfa"
+    },
+    "C10-012": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "54e945f3fee18e61182657c974142caffbc20be76ddf5cba7fb9c58af5296e4b",
+      "r5": "74b93e272f0ced5017e622e7979ff6024099399647fde393b98f0ed6e812c0ce",
+      "source": "081f5b6ebfa598986389a007e2c03164ae3d8068d3eaa03d26d4d66c16095a7e",
+      "sha256": "773dc989beffe9629cd1019b78d3460a9bb8c4309171419453d037f39657a7ee"
+    },
+    "C10-032": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "ab0fc536588ef5a778b798cb8dd25daf7c3dcf63cef7e54572fc73249dfba2a4",
+      "r5": "64f68a0b266474beb5b90d6cdf1d300a1c5721189795dc65c3482d4692a404cf",
+      "source": "a4904ae1e55acc05ae7c821d8e3c0a41a4111f4a9bb1c989a5d96899db88fcf7",
+      "sha256": "09668c21892d24647cfcad0bffbb10d1e2daa37c28405ce24a1617b8d144a45c"
+    },
+    "C10-039": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "fd1cf751267661f1d5433003e152988db1f6ae1c1b5aa26e2d4e816770950bb5",
+      "r5": "d8eb76856eda12fb924cd0ad3f9759098e7af6208e34157be8a95f06386f81e0",
+      "source": "687bfc40c263e7b037e38fafe1a8ba73ccb86a47c68a0134d5d132531546e878",
+      "sha256": "e0febfe8d0428e60429dab1f36c2e9babb1dfb529b971f1110124d8e4405c023"
+    },
+    "C10-045": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "1e40af87f89abadb239227c798df15fa58dd86e1283d6ea769635e5826bdd1fd",
+      "r5": "2d00cfa29e663cf44ed3376d78f107e976ca2629788bc09a52e1c25a5a0814f3",
+      "source": "8066e4fa96b2dc979725df119c2f8960d50935634029a893f5f521611ef28038",
+      "sha256": "07b9012e7718e4d062da7cfdd9193f455d098b2a25da7e843d489613826c2ab8"
+    },
+    "C10-055": {
+      "who": "数学老师",
+      "actor": "Gacrux",
+      "signature": "9965594a5d3fb0fb4fc320df682de59090f0380eb7df67f4dc090865e6ba79d6",
+      "r5": "3e16be209c8b95644e609b129107d7126d179ac23ed4a7e890f609775a5c50fd",
+      "source": "96a76d274f640e0508dd9d1260526ed2441fed90720d6d51229b346e72862cf2",
+      "sha256": "b34d300af2382af0d5fe97d2dcaba41c3a048f79c7a52d351d0615e888e4e9b7"
+    },
+    "C10-064": {
+      "who": "赵凯",
+      "actor": "Pulcherrima",
+      "signature": "f8c75819e7e774e44a4fd0d84ca272091caf1282c3d3f526ced4519ceb967533",
+      "r5": "4c2a7131be0263e9130b043851c33e599cceb93e8e640eaf84809ce17fbfd4a0",
+      "source": "4cbe543220e1375a85b1234c88a2bf5f897c441b047064b81e1155396c9e1b93",
+      "sha256": "3cd60e6351769871b57b8ce61dac41ca9fc6e95718da2565358508196a15b4aa"
+    },
+    "C10-067": {
+      "who": "沈亦辰",
+      "actor": "Puck",
+      "signature": "1ec68c1910c41b5668c68ead7700a494d8d7efe51bcc4ad385c9e27350885d85",
+      "r5": "b2a0965711c8efd9434f4c43c8287273dedb9cbb028a6d5c59d05df2a5d24d0d",
+      "source": "84d7c0e8875ad688b97bb7d5a04b3801691895a3e0a7502981ec883378f39afb",
+      "sha256": "c2f96628bd17664020dbdc88aa4ad08c92eb4e0a90041cbdbadcb3bebd5fa0b9"
+    },
+    "C11-003": {
+      "who": "顾明轩",
+      "actor": "Sadaltager",
+      "signature": "c3db5f925072a7afc1944c45c3f6860e88826ebc9763dc9566568a495170953b",
+      "r5": "a13b94a755503c2e7c02a6cfea28f82875b3804f5d78673099a12f030ce64913",
+      "source": "5eb4e6f4bca0bbd7c59660ccb6c3a951229daa7793d68f66cecf7d7fa55eeed7",
+      "sha256": "8208704466e13f0139b87c763cf91a88bd73d9cbb6d9bfdfcda1580525b72c76"
+    },
+    "C11-006": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "6364bcc5968dafec849d45c9c87260ee954eae53fbd754b8e817d03d4016ac6a",
+      "r5": "e685e139ea342566fe4b6576891a359363f9a96c1b5be318cc57f6ca98b14265",
+      "source": "bc63b3b548de3c706cdf566cfbf9e78c8b1bfddc0ef936b995e5c91eaa9d07cc",
+      "sha256": "cde84777ab01a65e73c641f5a0cac34c8cc7eccbc944ff705dc184a32c5f2732"
+    },
+    "C11-007": {
+      "who": "顾明轩",
+      "actor": "Sadaltager",
+      "signature": "cb5d8edf3ccc376bca03e909126a2cab0007cdf8f4532a377ecea6f5e31a6f6b",
+      "r5": "d8c9b47f324028773c6404017b5c50c0f436a6d801945185cdf506aaf31d500d",
+      "source": "20b40bc2d551acfdc4ab05b08ee30ba7fc5008edb04cc1ed3c1b111d94db057f",
+      "sha256": "ea24c80f226b68169d9fcc5a0fdac422097a0c604da52dd0d985807b2475c783"
+    },
+    "C11-011": {
+      "who": "沈亦辰",
+      "actor": "Puck",
+      "signature": "952724a02bcf9e6d28a32f90777c525e6225b921bf1ec5e2697851c2250b709d",
+      "r5": "fb4c31f304d3a3722fbd20451d6be3a886bec7b8fdd3c700a050dc809955700f",
+      "source": "fef71dde4a65f530b55fddd4222c1da1b1afeca72ea07dcddc7203f0f8fb2d47",
+      "sha256": "17f39f37232ceb13ae492228315960d9d1c15780821f693516d94f4cea808a29"
+    },
+    "C11-018": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "5b8c5ddc9dc55cd4210a35b2cd84260fcdb4e7c8e8f26a12fa943ecd1804b2a8",
+      "r5": "0860fda041fdd7a382182b1a7dedaeec3be6924dfbf009340cea9b2d7b3215ea",
+      "source": "3053b3f12a79594eae867b3942aded083a83bdafd7a7e9babf20035b37a564cc",
+      "sha256": "c8a06a5681f4b7267cca516d416befd9ab9b7ed03b4633fd97c4b3004b679044"
+    },
+    "C11-038": {
+      "who": "顾明轩",
+      "actor": "Sadaltager",
+      "signature": "82e081af20314281431e315f50520e1caed41215d92fd01cb31f93c1f3ad960c",
+      "r5": "104ea418025cc3385468de2341d433c2081f9e634524df686d018844e0c785ab",
+      "source": "e0e06257019f51cb8164f736390a6f9140e37fac3ee764d982321f03e1786519",
+      "sha256": "e5d31c780bb94ab8de22f53a1df734d8433b3958c5b9c7d822013f10ef8ab738"
+    },
+    "C11-055": {
+      "who": "顾明轩",
+      "actor": "Sadaltager",
+      "signature": "eadd7bbf16631c3059281e88c576d953a0c04b05eaee92d55c782cd3f7fe0c2d",
+      "r5": "05c46bd3d564c928a1d6c0d5f31335ce916e00555b563b9d07b75d21dad908ba",
+      "source": "d57061a1bd76456d785b10483ec8792dd27e48ebfc6d5937974335d2fd9e9e1d",
+      "sha256": "72909aac8495331cf2968439c06ccb05566c228f33b44e26f301610ff9110896"
+    },
+    "C12-030": {
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "signature": "4fd2a2798134474cbc487967795671ef12bf4353837491e3868339cdbc001464",
+      "r5": "c1e04ef7100015f897e248b2283ef404f95312d60a0fa1ba56d2ba13791201c8",
+      "source": "1e7bdf80861d3e7700b346cae916ce0a6cc522291ad0ce7d71f6495596495cde",
+      "sha256": "9bd9d7932afe59bbd734bf9c132314f7dd16293dbf7687cfdde6acdffaf985e3"
+    },
+    "C12-031": {
+      "who": "徐嘉诚",
+      "actor": "Sadachbia",
+      "signature": "8720ccaafea7021f02aa8de0503dd85f74be3e3905c4bfafcf8597f25e16e14f",
+      "r5": "adeb1cc18a688d2a63e24fea7effa6c9e4f8621e1813f0cd8fb1810a00dd6811",
+      "source": "3d59213373414f89a65f0490231473f7e7b3aa3ed070245419d631124436b656",
+      "sha256": "c51a972958bf89ef4d06ff7f4de51d6fd12402c5be64246d03d9854ee78c3ac4"
+    },
+    "C12-033": {
+      "who": "徐嘉诚",
+      "actor": "Sadachbia",
+      "signature": "ad707a74debb515116eb14074307c367a63afaa5cdd5c643c737d63bdd66e72a",
+      "r5": "93042edeeecb3f805abc447cd4bf36c26acfd20a444fc03a6bfaadfa2eb4e83a",
+      "source": "ea86cc671c2e335d7713b5be491d6d4022f7184bcd545c9affafe69b5cd39deb",
+      "sha256": "e6323eb43e4da917314f82c2765cbff4d197905275f387b7a70cd0519f2f4c60"
+    },
+    "C12-044": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "78d57bff234c26735aca8b4d1bf5e7ce984317195732d19a645748c9b1e123e6",
+      "r5": "4bb4319b96685749634d804e084fb401667613782d641cd54c02296d02e4b222",
+      "source": "093d838c46352c66a12788a72de01cf0b681958efd780905838ebbec5cda3332",
+      "sha256": "0ba4c9a157f11455285f5c3cf9e9067f898b10ab17346235139be7ed3fd8f692"
+    },
+    "C13-009": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "06924204d9ceea15c6af0a5ac528bc6adfd7091c3bd17a0f62f48f050e1daf82",
+      "r5": "6795e002fc961a510abf16d322faef7b325a9c2daa022fb6ec259969fb084ae6",
+      "source": "0f03c21dcbeb7d0179930927476de5428767783767a1d8922e3d8de2961483ba",
+      "sha256": "1ec768480284bae3933803eea8b671e68f95d0c26528355df83fb4e6e2719dc4"
+    },
+    "C13-012": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "db5aeea3278a56269ae4d8347d9838797aadb691c045ac30ea6ef68075c8bcbc",
+      "r5": "77aec80ad7de47ac482663a1631935d9cc6ca79592068983bd866b6d8978a591",
+      "source": "76707acddb81921006f7d513e3bff3d8f311766ca46018ad3f03262b34279848",
+      "sha256": "1048d679f1ab1b4a1a5006fd65f7873e4cee8b4a923ab610daa0d5ec50df3547"
+    },
+    "C13-031": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "ec006dde7445bd135a28f1c30f834dcd0204129f05b6dbf1a58cca3a7ca80467",
+      "r5": "62c4229d2289107a9e1c46c22cc1dd5c7369ed05490f9dcd31f67fa279c3de65",
+      "source": "b0894be2e7bb4471265add36255483eba378dbb1bc1186a75f3e0f800ff55dda",
+      "sha256": "059d93bd80ef1b2136961ea5a0c15d40b520d341bcfbe9ef915ca08371035d02"
+    },
+    "C13-034": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "c24202c88e30313a96ad0c73740c6c7a25edfc58d5b1c434bd4ec1d9d3511eec",
+      "r5": "01b96a94d98416f2c9881aa3d36ab5ce93b6242826ad3684761644b38c4846f7",
+      "source": "c9c56d47b60700b78d3acfe38640b2e1fd70caaa06656ba784834cd4451003c9",
+      "sha256": "9faecbe3101f0472e9b742662f2254238b031418848b6dde36e6eb9af2c12f78"
+    },
+    "C13-058": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "a102642269d24e15bced03416c2d69b45d5aa8156b8cc21b3bd3f499854b835c",
+      "r5": "7ab9f17d7dc115df42826619ab539413d5f18c350453b9825b1a28fcf1b4a67a",
+      "source": "fcfc377230e5ecbb610c7955a43eabeba6c5ca77274dd1f346ad22a9935c1b1c",
+      "sha256": "f83cf9119e9d3e6937024dcf53b00b73d8ac3af0d0e7c21b10e652ac704052b8"
+    },
+    "C14-003": {
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "signature": "abcadc2888e34613c33436e4283977e1c1bf4463c0d60a7235d50e5c77a9c90e",
+      "r5": "035168246ec4166552a29ea4d8bfda618d0fdad4e3a58b1d5e4120886449c40e",
+      "source": "720d6b48da40106af6a8f6a23898460cf9e6da90e168b6c5508feeb72fae34c5",
+      "sha256": "725d10200d9bdaf46306f749625dde49d8f793bd99c49674a8f27d9fd876fe87"
+    },
+    "C14-033": {
+      "who": "苏雨桐",
+      "actor": "Autonoe",
+      "signature": "12b47766c4fc012b12565a3b2e420893190438354655339c199d509c24f780b1",
+      "r5": "e0bd44842b5f3859a46269347b311722685093a09827b5dfdf0d1773b15a506d",
+      "source": "6e98c13163a48122fd10af0683f5359ca9304836673252665352a1d81c79fac7",
+      "sha256": "784b366a5cb4d6e3d3b90417166109696ee7438fc85d136235a7ff1e97d2350a"
+    },
+    "C15-001": {
+      "who": "拍照同学",
+      "actor": "Laomedeia",
+      "signature": "00ca99e9ed90edd777e60a4310a94148a1846880fe5a8e01288644d5341ac6ff",
+      "r5": "fb58284619c72217d12afa89de7a8d5a54f8c69f83a089fabdf92eee5b572c9f",
+      "source": "8660c8f3b754177df763c3cd3eb2738acb906e314be9d19498d6cebf667a6f09",
+      "sha256": "81c69b222067de92e52adaa8c6f85715c0bab8fb84c5d378ccdcc0b7a4ab8637"
+    },
+    "C15-002": {
+      "who": "陆老师",
+      "actor": "Vindemiatrix",
+      "signature": "827a8db1b2f7064e0e9964b9a414eae1da6e3b980ab2c85aeb5f0841560f8cc4",
+      "r5": "8e656128ca0cf50b7d2126250cb4360d9b8924c49990fb41d5c7531a56b25411",
+      "source": "99e3303980976873ca8515b9453f6afae2513db442fee6b9b598be1a7da583af",
+      "sha256": "a6dd0eb85066880872abedd73815f851641c15b784f0e7fcfff6ca9d83a814ad"
+    },
+    "C15-017": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "faf7b7a251fbf16f72da5f0ba74cde3e3075ee1822b7cf505b4eaa59d41c9582",
+      "r5": "c6ce53c05c6da10fea9bcd45a438638ab93736210a4aca82f5fad88497f5676b",
+      "source": "a0b963a0655150356d6eb7404e49112c4e6f15e6d51544745d00e9fd4da95b94",
+      "sha256": "f10ee5151e427ca5e10fb2db54db659bacdf0eb77ae40f304e8ee5961edf51ee"
+    },
+    "C15-026": {
+      "who": "林远",
+      "actor": "Enceladus",
+      "signature": "16f6e59f4b44c6e73b202c4e4af37d4a75a821e113995cfac1650baa09f0906b",
+      "r5": "47a2704424f9d44696586b01f6ce13830083df32b7da1baeddf1c46c4db463c8",
+      "source": "61d5713ec04c44e142fbb9eb51fd80ab680a571ba5fa346acb26896d7363dc37",
+      "sha256": "5abe211736e854e983848fe10c063cca43edfa2faaff51aa9ea1f2e75a7216d3"
+    },
+    "E1-001": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "c9396c325b3f00b2ce7ca7409343e698bde1726457ad4f67af1911f2dceeac49",
+      "r5": "19c74fd30aaa0cb7fbcfa338de164a242afe61753acf2aa939e49bb0f1921335",
+      "source": "227dcbd032748cc2a8e8941dcf5f15f1b41bb64f32922257d53121d1e6499564",
+      "sha256": "bf74a94b6021510b89fe9bdd32fdb55f1bdf0c4191d3431c8dfe7825deee3abf"
+    },
+    "E1-003": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "4fe8b1e66a8c68e52e414f6500057d7c80f414133aca2bf60d9834916e75daef",
+      "r5": "9ea1a9b5e1714ff633da74e9088648aa346c78a96074b011934bf9e87e482800",
+      "source": "8153a183b17f90dc5fbb89d8d9a93a1bf9c0c1be57bdbace5dbfe8e83aeef4cf",
+      "sha256": "c377d900dbb19572d9d1f363eddabd9a8fa7ec252751a2ac8a209645edddf94c"
+    },
+    "E1-005": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "c34b3108720579a4e9c2938b003d7f6990f28f2ffca4beaeedaf915485629075",
+      "r5": "5e2221e7467b6d52a72a36b215addf3c767d351ee417214c8e3b73bc2e058c1c",
+      "source": "0a2f3efd3939c3c43f2a6b9bfe2f3f7540f6473cf4553a61f4fb78ae3e4137dc",
+      "sha256": "7721fa10015ffe1b33f368af04551c6a19ad1daa061d5558d05d56c1b9988ffa"
+    },
+    "E2-001": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "9c1ccb045c8f29678b3581a721b87ad3023516252787b8366792a6aca9d69ff0",
+      "r5": "b5452f59cc08023edde7bc2d53e4eb0432db207e628e53384cd90ce2892cbd22",
+      "source": "d075067b9e2d15babbba2b78242917004ca6c3761db9390b87c157560652ec4a",
+      "sha256": "0a3099b22feb28fcb210c55ceb95d7745a5da36dd725e6d722021e3e2cf5444d"
+    },
+    "E2-002": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "a13c3b81a88089feefa1c8344b0fd07e778d5743edec2775f322e235eae83d26",
+      "r5": "27ccb489e767d6fc98ed23e14c0e6c06cd34f052b6d93ad4fdf1471022ad0e23",
+      "source": "7db09dd15a76448254b83a0fc8626e52fd9d214f1954ecf5e7e26569d76a75ee",
+      "sha256": "321a5625335e1d133e635daa5ee60355b1eb37fff925952ce9978418e503d5f3"
+    },
+    "E2-008": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "37d8c23f391e2752666007c1fc414adb012d9d630577c017ab504f1170aa495b",
+      "r5": "01498ee75e111532901604509dc463765676255eb2aeb8681fcf57b7fdfabab8",
+      "source": "24e6703a9c9cea7dca87229f6ec842aa52a61701a3b2c3cf0b2a97592b0ad6e1",
+      "sha256": "64838763212c04c4f3461cd38a7e4bd470b3697662c75a7cd4209b49f7c1ecb1"
+    },
+    "E2-013": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "5c63c79fa28798d72aa44ed2cc05b1cdc2515323a88a00596852e8b8276fa5da",
+      "r5": "95aaed16e766730a1f3b2e7374c19a3e8433c12f79b5fd63c505aed0436e4e84",
+      "source": "abef9d727fa7577644d9e1227a6b6d891e847c3a4c33f45cfd7ab7a82db6e551",
+      "sha256": "06766fe4b83f79ead721a0cb4c1be2eca0922228debab93ed9da8f74329ed330"
+    },
+    "E3-003": {
+      "who": "徐嘉诚",
+      "actor": "Sadachbia",
+      "signature": "2525345609b9727c444827bf3d8e0ab290e87192021a9708566f41dd7f12a297",
+      "r5": "0b6a7f41e4dbe883b1e01b578e07ee5c70cf66b2f08ed91c2a02e5c85d6b84ca",
+      "source": "e2c51a6a31c52c0bf1446ffd04e13eced2df271d55ad0600035cd90d88f2dc85",
+      "sha256": "ca4e7b074459cba1d303d9e6e6f9a6ffccb1ebc5b90e9d8a5491e5f9ffb3a4aa"
+    },
+    "E3-009": {
+      "who": "乔宁",
+      "actor": "Zephyr",
+      "signature": "a4efac60a0dbff48b36e24c25b55cb1b708d59463256ff8974dbff1de18bb924",
+      "r5": "28a76d748c35cdd0fe049b9eafc2c95a7a94b2c3d98b1388e47b9b4848a9af62",
+      "source": "10b32c48a4165bcdced2bf17d772abec84ea3adc3ecfb34385cafa90345875cf",
+      "sha256": "433b5e487b1e135ed6bfd68ce06953f1e948e78e70c4eba19dfd5e53c5e92df6"
+    },
+    "E5-007": {
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "signature": "a831ea657d46cdb048637be871945f5b901aeaa8015411c688d7ffb0da2e878c",
+      "r5": "fd712d7767741565ad1b8fd4b88aaa1be4462bc1b33985859ca98269c33a10eb",
+      "source": "43ee5b95eb8042076d7222e553b8bc6741c54c98b7a8f40cc51053b686e6b492",
+      "sha256": "4a7dd0042f6f81f0b1331e508284d09fbc0e72209269aa3d58b1f309a7176672"
+    },
+    "E5-010": {
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "signature": "8062376e712489febb509fc7f9ad5dd326d3df3ac094713d657fcb86b69c2bf2",
+      "r5": "4727efd57acea29a05a21846e9b8d01180c4fa2f2e04d4c35049c8ec2dd39d87",
+      "source": "6e5e750dd161a76e7bcc1c4dc2929d575c7a65c22412cffe55c6bc2882ee14ae",
+      "sha256": "1d3666ad5997aea0d5bca934c29f95132440422899d438a3fd1904fae603fae4"
+    },
+    "E6-001": {
+      "who": "周子轩",
+      "actor": "Fenrir",
+      "signature": "4911be1fd7589cc605a09f2a9452333568d89253ac4507a2606224e9b9266ef7",
+      "r5": "439bd5a98d3fb4e0a04774e418b7c9a810b446d32bb803721a74023589905bff",
+      "source": "f594495cc0b59b46306a235efca0a344805febc7949f3a5c554928bd05312760",
+      "sha256": "bec359d3ee266509baa4408e5a67491df41b832454cfec7f9924103496d897ce"
+    }
+  }
+}

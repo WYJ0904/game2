@@ -1,12 +1,27 @@
 # 《下课见》 After the Bell · 视听素材来源
 
-## V1.0 WebP 发行准备版
+> [G4 当前维护说明](../G4.md) · 下文为截至 G3 的版本记录。现行版以 G4 代码、签名清单与发行报告为准。  G4 的人物配音来自 Gemini，场景补绘来自 ChatGPT Images。完整露脸的毕业合影采用原图层，保留其他人物的修订。
 
-游戏剧情随包提供 72 张场景或事件 CG 与 6 张透明独立人物立绘，均按角色设定和现有剧本创作。C08-02 的源文件是用户从 Google Drive 指定的 1672×941 原始 PNG，完整 SHA-256 为 d854787c974ec71102a99a1a04765d307047d0fd5377cb0845438ed1b43384a3。其他 77 张由内置 imagegen 模型按同一基准生成。现有标题封面和门户右侧使用项目早期生成的 sunset.png，门户左侧只在本地集成预览引用原版《裂痕档案》的 hero-opening.webp。主体软件和其他素材的授权由各自权利人决定，不向第三方另授素材许可。
+## 历史版本说明
+
+> G3 的 420 张剧情 WebP 和标题图包含本次独立画面修订。毕业照为项目虚构人物合影，参考照片仅用于站位与视线。V02、E02 局部变更和正式图对应 `V1.0-G/毕业照定稿`，来源及摘要在 `V1.0-G/最新试玩G3/照片与修订来源.json`。G3 的 435 个音频文件与 G 逐一相同。R6 听审摘录只用于返录沟通，未作为游戏配音导入。下文为 G 基线。
+
+## 声画 G 本地候选
+
+在用剧情画面为 419 张 WebP，含 67 张透明角色立绘和 352 张场景或事件图，另有标题图。原创项目美术和修订原画来自项目留存的定妆与生成记录。G 的 143 张图使用过局部校色蒙版。C08-02 由用户从指定 Google Drive 提供，原始 PNG 指纹为 `d854787c974ec71102a99a1a04765d307047d0fd5377cb0845438ed1b43384a3`。标题图来自项目的 sunset.png，旧作门面只在门户引用。源文件与在用版本按构建图片清单和文件指纹查对，原图和过程候选分开保存。
 
 原程序署名保留为 [Original software by WYJ0904](https://www.thewyj.uk)。旧作原程序采用 AGPL-3.0-only 附带署名条款，其独立剧情、影像、品牌另有权利边界。合成预览保留完整 LICENSE、NOTICE、ATTRIBUTION.md、ASSET_LICENSE.md、THIRD_PARTY_NOTICES.md 与 Vite 生成的依赖声明。独立《下课见》ZIP 不含该游戏代码和素材。
 
-全量清单由 node tools/inventory.js 在构建并集成后输出。out/assets.csv 标明来源、使用场次、尺寸、字节和校验值，out/shots.csv 逐段列出原始行号、条件、画面文件和立绘。bell.svg 仅为网页图标，所有剧情场景运行时均使用 WebP。源 PNG 不变，书桌相纸由 tools/photo.js 对毕业原件做透视贴合，合成中间文件不分发。角色立绘的透明度逐像素保留。
+G 构建索引为 `out/cel-manifest.json`、`out/compression.json` 与 `out/game-manifest.json`，封存副本见交付根 `R5/声画G`。修订版使用单独的变更记录。班照由 `tools/photo.js` 透视投影到抽屉相纸内框。
+
+## 实际随包声音
+
+- 人物配音来自用户指定的 [Gemini R5 正式交付](https://drive.google.com/drive/folders/1QHF3aKrEjf45RHPpu3bJbPknzIZulNLb)，剧本版次 `44708e055632040f`。35 卷、405 条单声道 48 kHz、16 位 WAV，26 名角色。在用 405 份 MP3 对应 416 个演出状态，其中 5 份为同角色 R5 剪接。原始交付、直编码和实际剪接哈希分别登记。旧试音未另行混入。
+- 项目 [10 首原创配乐](../performance/music/README.md) 和 [环境、事件资产记录](../performance/audio/README.md) 保留早期 Sound 制作信息。随包以实际文件为准。01、06、08 来自 music，其余 7 首来自 mix。
+- 七段环境循环为 room、yard、dorm、street、restaurant、rain、night。其中 yard、street、restaurant 使用 mix 副本。
+- 十三种独立事件录音为 click、page、crack、message、chair、door、plate 以及 mix 内的 bell、desk、glasses、shutter、steps、tap。Web Audio 负责本地调度和混音。早期合成效果及仅含两条音轨的清单留作历史依据。
+
+本页记录来源与实际用途。项目方保留自身作品的权利，素材独立再分发、商用及对外发行的权利范围仍须按各原始授权核实。此处未作额外许可或生产批准。
 
 ## 历史联调资产，仅保留在源码或原始位置
 
@@ -35,16 +50,3 @@
 | art/street.png | 江汉路，树影、红砖拱廊与四个石墩，四位同学迎着午后阳光并肩走远 |
 | art/street-later.png | 基于上一张原画编辑，保留镜位与服装，提着小花纸袋的同学独自落后 |
 | art/steak.png | 冬日生日午餐，窗边两盏暖灯、两份牛排和放下餐具后停住的手。调整餐盘位置以适配手机竖屏 |
-
-## 随包音频
-
-sound.js 通过浏览器 Web Audio 在本地合成 8 种短音效。bell 校铃、desk 桌脚拖动、glasses 镜腿落地、shutter 快门、steps 走廊脚步、tap 按键、crowd 走廊人群底噪、rain 雨声。
-
-以下音轨由 OpenAI Sound 按项目要求原创生成，经 FFmpeg 编码后随游戏本地播放。无商业曲目、外部录音、配音或联网播放依赖。
-
-| 文件 | 内容及处理 |
-| --- | --- |
-| after-the-bell.mp3 | 48 秒钢琴与吉他器乐。首尾短淡化，用于序幕与部分改写结局。回忆原线最终回答处留白。 |
-| open-window.mp3 | 22.5 秒窗外微风、鸟声与远处环境底噪。原始 24 秒素材调整增益、滤除低频，以 1.5 秒等功率交叉淡化衔接。 |
-
-以上素材专为《下课见》制作，供项目方随该游戏使用、修改、打包和分发。未引入第三方素材、字体、采样、商标或额外署名条款。项目整体授权由项目方另行决定。

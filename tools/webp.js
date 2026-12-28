@@ -2,12 +2,14 @@ import sharp from 'sharp'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
-import {dirname} from 'node:path'
+import {basename,dirname} from 'node:path'
+import {grade} from './uniform.js'
+import masks from '../performance/uniform/masks.json' with {type:'json'}
 import {composeDesk,deskSource,groupSource,corners} from './photo.js'
 
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
 const qualityByName={
-  'graduation/group':94,'graduation/reality':94,'graduation/pair':92,
+  'graduation/group':94,'graduation/backrow':94,'graduation/reality':94,'graduation/pair':92,
   'approved/C08-01':92,'approved/C08-02':92,'approved/C08-03':92
 }
 export async function encodeArt(art,dir) {
@@ -20,7 +22,21 @@ export async function encodeArt(art,dir) {
   const photo={groupSHA256:hash(readFileSync(groupSource)),deskSHA256:hash(readFileSync(deskSource)),compositeSHA256:hash(composite),corners}
   async function encode(asset) {
     const master=readFileSync(asset.source)
-    const raw=asset.source===deskSource?composite:master
+    let raw=asset.source===deskSource?composite:master
+    const name=basename(asset.source)
+    const adjustment=asset.key?.startsWith('event/')&&masks[name]
+    if(adjustment){
+      const mask=readFileSync('performance/uniform/'+name)
+      assert.equal(hash(master),adjustment.master,name+' 校色前原画已变，须复核选区')
+      assert.equal(hash(mask),adjustment.mask,name+' 选区已变')
+      const {data,info}=await sharp(master).removeAlpha().raw().toBuffer({resolveWithObject:true})
+      const area=await sharp(mask).greyscale().raw().toBuffer({resolveWithObject:true})
+      const {width,height,channels}=info
+      assert.equal(channels,3)
+      assert.deepEqual([area.info.width,area.info.height],[width,height],name)
+      grade(data,area.data,adjustment.lift,adjustment.warm)
+      raw=await sharp(data,{raw:{width,height,channels}}).png({compressionLevel:1}).toBuffer()
+    }
     const key=asset.key || asset.source.replace(/^art-source\//,'').replace(/\.png$/,'')
     const quality=qualityByName[key] ?? 87
     const original=await sharp(raw).metadata()
@@ -39,7 +55,7 @@ export async function encodeArt(art,dir) {
     remap.set('./'+asset.file,'./'+file)
     mkdirSync(dirname(dir+'/'+file),{recursive:true})
     writeFileSync(dir+'/'+file,bytes)
-    const info={source:asset.source,sourceSHA256:hash(master),file,sha256,quality,width:meta.width,height:meta.height,alpha:meta.hasAlpha,
+    const info={source:asset.source,sourceSHA256:hash(master),...(adjustment?{maskSHA256:adjustment.mask}:{}),file,sha256,quality,width:meta.width,height:meta.height,alpha:meta.hasAlpha,
       originalBytes:master.length,bytes:bytes.length,reduction:Math.round(10000*(1-bytes.length/master.length))/100}
     reports.push(info)
     Object.assign(asset,info)
@@ -47,6 +63,10 @@ export async function encodeArt(art,dir) {
   for(let i=0;i<input.length;i+=4)await Promise.all(input.slice(i,i+4).map(encode))
   for(const shot of art.active) {
     shot.path=remap.get(shot.path)
+    if(shot.shot.introPath){
+      shot.shot.introPath=remap.get(shot.shot.introPath)
+      assert(shot.shot.introPath,shot.id+' 缺少动作前帧')
+    }
     for(const actor of shot.actors){ actor.src=remap.get(actor.src); assert.ok(actor.src) }
     assert.ok(shot.path)
   }

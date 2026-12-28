@@ -18,7 +18,7 @@ const ids = {林远:'ly',乔宁:'qn',周子轩:'zh',沈亦辰:'sy',顾明轩:'gm
   值班老师:'duty',别班数学老师:'othermath'}
 const main = ['ly','qn','zh','sy','gm','st']
 const outfits = {xj:['school','casual'],ch:['school','camp'],lm:['school'],zk:['school'],fk:['school'],xx:['school']}
-const dorm = {4:1,5:2,6:3,7:4,8:5,11:6}
+const dorm = {4:'cg/dorm1',5:'cg/dorm2',6:'cg/dorm3',7:'cg/dorm4',8:'cg/dorm5',9:'event/g4instructor',10:'event/y1Corner',11:'event/y1Repair'}
 const stage = new Set('campus/classroom campus/desks campus/corridor campus/empty campus/yard buildings/dorm buildings/office buildings/lab buildings/canteen buildings/hospital life/home life/rain life/river life/gather street/street meals/banquet objects/messages classmates/desk'.split(' '))
 const errors = new Map(), reviews = new Map()
 const choices = {}
@@ -54,6 +54,7 @@ function pixels(at,file) {
   return hashes.get(file)
 }
 const rows=[], byScene={}, compiled=[], missing=[]
+const nextFrames=new Map()
 for(const y of [1,2,3]) {
   const path='story/y'+y+'/scenes.json'
   const story=read(path)
@@ -118,7 +119,7 @@ function describe(row,variant,obj) {
     (shot.sfx && !'bell desk glasses shutter steps tap crowd rain door crack message plate page chair click none'.split(' ').includes(shot.sfx)))
     fail(at,'演出状态或音效字段非法')
   if(shot.focus && !Object.values(ids).includes(shot.focus)) review(at,'关注人物代号未知 '+shot.focus)
-  if(scene==='C02' && dorm[i] && shot.bg!=='cg/dorm'+dorm[i]) fail(at,'宿舍关键镜头错序')
+  if(scene==='C02' && dorm[i] && (shot.bg!==dorm[i] || (i===10 && shot.intro!==dorm[9]) || (i===11 && shot.intro!==dorm[10]))) fail(at,'宿舍关键镜头错序')
 
   const cast=Array.isArray(shot.cast)?shot.cast.map(c=>actor(at,c)):[]
   if(cast.length>3 || ['id','pos'].some(k=>new Set(cast.map(a=>a[k])).size!==cast.length)) fail(at,'重复角色或站位冲突')
@@ -126,8 +127,12 @@ function describe(row,variant,obj) {
   const actors=Array.isArray(frame?.actors)?frame.actors:cast
   if(dist) {
     if(!frame?.shot || !frame?.path || !Array.isArray(frame.actors)) fail(at,'缺少有效构建镜头或角色')
-    for(const key of ['bg','mode','action','focus','music','ambient','rewrite','say','spoken','transition','pause','sfx'])
+    for(const key of ['bg','mode','action','focus','music','ambient','rewrite','say','spoken','transition','pause','sfx','intro','hold','gap','scoreLevel','roomLevel','sfxLevel'])
       if(shot[key]!=null && frame?.shot?.[key]!==shot[key]) fail(at,'产物与分镜不同 '+key)
+    if(shot.intro) {
+      if(!frame?.shot?.introPath||frame.shot.introPath===frame.path)fail(at,'缺动作前帧')
+      else pixels(at,frame.shot.introPath)
+    }
     const idsOf=list=>list.map(a=>[a.id,a.mood,a.outfit,a.pos].join(':')).sort()
     if(!isDeepStrictEqual(idsOf(actors),idsOf(cast))) fail(at,'产物人物状态不符')
   }
@@ -155,6 +160,12 @@ function scan(row,depth) {
   const view=row.views.get(key)
   if(row.scene==='C13' && choices.D11==='text' && /meals\/|steak|restaurant|dinner/.test(view.shot.bg)) fail(row.at,'消息分支误用餐厅')
   const prev=trail[depth-1]
+  if(dist&&prev){
+    const index=prev.view.frameIndex
+    let next=nextFrames.get(index)
+    if(!next){next=new Set();nextFrames.set(index,next)}
+    next.add(view.frameIndex)
+  }
   const run=prev?.view.visual===view.visual?prev.run+1:1
   trail[depth]={view,run}
   if(run>view.maxRun)view.maxRun=run
@@ -162,9 +173,9 @@ function scan(row,depth) {
     longest=run
     worst={from:trail[depth-run+1].view.at,to:row.at,choices:{...choices}}
   }
-  if(run===6) {
-    const from=trail[depth-5].view.at
-    if(!runProblems.has(from+'-'+row.at)) runProblems.set(from+'-'+row.at,{lines:trail.slice(depth-5,depth+1).map(t=>t.view.at),choices:{...choices}})
+  if(run===5) {
+    const from=trail[depth-4].view.at
+    if(!runProblems.has(from+'-'+row.at)) runProblems.set(from+'-'+row.at,{lines:trail.slice(depth-4,depth+1).map(t=>t.view.at),choices:{...choices}})
   }
   if(prev && prev.view.shot.mode==='stage' && view.shot.mode==='stage' && prev.view.shot.bg===view.shot.bg &&
     prev.view.who && view.who && prev.view.who!==view.who && prev.view.represented==='角色在场' &&
@@ -214,7 +225,9 @@ if(paths!==165888 || totals.E7!==1)fail('routes','分支数错误')
 const summary={level:dist?'dist':'source',paths,totals,records:rows.length,reachable:rows.filter(r=>r.seen).length,
   missing:missing.length,views:rows.reduce((n,r)=>n+r.views.size,0),assetHashes:hashes.size,
   longest:longest||null,worst,overLimit:runProblems.size,errors:errors.size,reviews:reviews.size}
-const lines=rows.map(r=>({id:r.at,original:r.line,reachable:r.seen,views:[...r.views.values()]}))
+const lines=rows.map(r=>({id:r.at,original:r.line,reachable:r.seen,views:[...r.views.values()].map(view=>({
+  ...view,successors:[...(nextFrames.get(view.frameIndex)||[])]
+}))}))
 mkdirSync(dir,{recursive:true})
 writeFileSync(dir+'/audit.json',JSON.stringify({summary,missing,errors:[...errors.values()],reviews:[...reviews.values()],
   runs:[...runProblems.values()],lines},null,2)+'\n')
@@ -222,7 +235,7 @@ const report=['# 逐句演出审计','',JSON.stringify(summary),'',
   '原始行号从 0 起计。覆盖正常阅读的 14 题完整选择组合和已解锁的独立退出，不含跳过、读档和用户回退。未落地的行会打断计数。源分镜按背景和角色、服装、表情判断，构建版按 WebP 文件内容摘要判断。只把有发言人的实际聊天内容计为消息变化。动作描述、焦点、位置、转场、滤镜和缩放均不参与判重。',
   '文件摘要不同不能证明构图有实质差别。人物在场与动作仅核对配置，不能证明实际像素可辨、发型、表演、音频同步或手机无遮挡。完整条件实例和素材路径见 audit.json。','',
   '## 错误及复核项',...[...errors.values(),...reviews.values()].map(x=>'- '+x.at+' '+x.reason),
-  '','## 连续六句的首次越界窗口',...[...runProblems.values()].map(x=>'- '+x.lines.join(' → ')),
+  '','## 连续五句的首次越界窗口',...[...runProblems.values()].map(x=>'- '+x.lines.join(' → ')),
   '','## 全部原始记录','行号 | 变体 | 说话与表现 | 背景 | 角色状态 | 调度 | 动作 | 最长连续',
   '---|---|---|---|---|---|---|---']
 for(const row of lines) {

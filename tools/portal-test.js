@@ -3,7 +3,7 @@ import {mkdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const dir=process.argv[2]
 mkdirSync(dir,{recursive:true})
-const origin='http://127.0.0.1:4173/'
+const origin='http://127.0.0.1:'+Number(process.env.GAME_PORTAL_PORT||4173)+'/'
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
 const result={errors:[],sizes:[],navigations:[]}
 try {

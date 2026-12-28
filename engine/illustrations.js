@@ -5,7 +5,7 @@ const validPath=/^\.\/media\/cel\/[\w-]+\/[\w-]+\.[a-f0-9]{16}\.webp$/
 export function illustrations(shots,matches,load=decode) {
   const scenes=new Map(),cache=new Map(),failed=new Set()
   for(const s of shots) {
-    if(!validPath.test(s.path) || (s.actors||[]).some(a=>!validPath.test(a.src))) throw Error('图片路径不合法')
+    if(!validPath.test(s.path) || (s.shot?.introPath&&!validPath.test(s.shot.introPath)) || (s.actors||[]).some(a=>!validPath.test(a.src))) throw Error('图片路径不合法')
     if(!scenes.has(s.scene)) scenes.set(s.scene,[])
     scenes.get(s.scene).push(s)
   }
@@ -31,6 +31,7 @@ export function illustrations(shots,matches,load=decode) {
     if (!state) return
     const list=scenes.get(state.scene) || []
     const shot=list.find(s=>s.from<=state.line && s.to>=state.line && matches(s,state.choices))
+    if(shot?.shot?.introPath)request(shot.shot.introPath,'high')
     const current=shot && request(shot.path,'high')
     const present=new Set((shot?.actors||[]).map(a=>a.src))
     for(const src of present)request(src,'high')
@@ -41,7 +42,7 @@ export function illustrations(shots,matches,load=decode) {
     const next=new Set()
     function queue(s){
       if (!matches(s,state.choices)) return
-      for(const path of [s.path,...(s.actors||[]).map(a=>a.src)]) {
+      for(const path of [s.shot?.introPath,s.path,...(s.actors||[]).map(a=>a.src)]) {
         if(path && path!==shot?.path && !present.has(path) && next.size<2) next.add(path)
       }
     }
