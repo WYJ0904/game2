@@ -1,5 +1,11 @@
 # 《下课见》 After the Bell · 视听素材来源
 
+## G4 正式发行
+
+G4 使用 423 张剧情 WebP 和一张标题图，人物配音共 446 个文件、457 次绑定，含已验收的 Gemini 补录。另有[十首配乐](../performance/music/README.md)、[七段环境循环和十三个事件声](../performance/audio/README.md)。美术与音频源文件、演出表、压缩及组合脚本在源码仓库中，运行资源由构建清单逐项校验。虚构毕业合影不提供私人参考照片或真实身份对应表。
+
+本版有权许可的原创内容依照 [CC BY 4.0 授权说明](../ASSET_LICENSE.md) 开放。生成工具和第三方材料保留各自条款。以下早期记录保留当时的来源与制作情况。
+
 > [G4 当前维护说明](../G4.md) · 下文为截至 G3 的版本记录。现行版以 G4 代码、签名清单与发行报告为准。  G4 的人物配音来自 Gemini，场景补绘来自 ChatGPT Images。完整露脸的毕业合影采用原图层，保留其他人物的修订。
 
 ## 历史版本说明
@@ -21,7 +27,7 @@ G 构建索引为 `out/cel-manifest.json`、`out/compression.json` 与 `out/game
 - 七段环境循环为 room、yard、dorm、street、restaurant、rain、night。其中 yard、street、restaurant 使用 mix 副本。
 - 十三种独立事件录音为 click、page、crack、message、chair、door、plate 以及 mix 内的 bell、desk、glasses、shutter、steps、tap。Web Audio 负责本地调度和混音。早期合成效果及仅含两条音轨的清单留作历史依据。
 
-本页记录来源与实际用途。项目方保留自身作品的权利，素材独立再分发、商用及对外发行的权利范围仍须按各原始授权核实。此处未作额外许可或生产批准。
+上文为历史制作记录。本版许可见页首，第三方材料仍须核实各自授权。
 
 ## 历史联调资产，仅保留在源码或原始位置
 
